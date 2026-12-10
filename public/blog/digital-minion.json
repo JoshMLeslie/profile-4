@@ -1,0 +1,27 @@
+{
+	"header": {
+		"title": "Digital Minion"
+	},
+	"content": [
+		{
+			"type": "h2",
+			"text": "Overview"
+		},
+		{
+			"type": "p",
+			"text": "My first software role after App Academy, at a cybersecurity company. I worked on its software products and on its internal security, governance, risk, and compliance work."
+		},
+		{
+			"type": "h2",
+			"text": "Projects"
+		},
+		{
+			"type": "h3",
+			"text": "Products and Compliance"
+		},
+		{
+			"type": "p",
+			"text": "Contributed to the development and maintenance of the company's Angular and TypeScript products, and to internal documentation and policy on security, governance, risk, and compliance."
+		}
+	]
+}

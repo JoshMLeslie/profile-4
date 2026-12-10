@@ -17,12 +17,12 @@
 			{
 				"url": "fashionphile",
 				"name": "Fashionphile",
-				"dateText": "2022.02 + 18"
+				"dateText": "2022.01 + 17"
 			},
 			{
 				"url": "gather-flora",
 				"name": "Gather Flora",
-				"dateText": "2022.01 + 01"
+				"dateText": "2021.11 + 01"
 			},
 			{
 				"url": "amt",
@@ -32,12 +32,17 @@
 			{
 				"url": "dynepic",
 				"name": "Dynepic",
-				"dateText": "2021.01 + 12"
+				"dateText": "2020.11 + 12"
 			},
 			{
 				"url": "osms",
 				"name": "OSMS",
 				"dateText": "2020.03 + 12"
+			},
+			{
+				"url": "munode",
+				"name": "muNode",
+				"dateText": "2020.01 + 62"
 			},
 			{
 				"url": "ny-fed",
@@ -48,6 +53,11 @@
 				"url": "adp",
 				"name": "ADP",
 				"dateText": "2019.06 + 06"
+			},
+			{
+				"url": "digital-minion",
+				"name": "Digital Minion",
+				"dateText": "2018.06 + 12"
 			}
 		]
 	},

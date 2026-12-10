@@ -59,6 +59,166 @@
 			"summary": "Growth engineering across Opendoor's consumer web — search visibility and site infrastructure first, then the experimentation and measurement platform behind onboarding and auth: exposure instrumentation, experiment readout correctness, warehouse-backed analysis, and the migration between experimentation providers. From there the buyer marketplace and the seller landing pages, with the data pipelines that feed them. Owns sign-in and the company's internal hosting platform, with production on-call throughout.",
 			"highlights": [
 				{
+					"id": "opendoor-apple-sign-in",
+					"text": "Architected and oversaw the implementation of Sign in with Apple end to end — a request the company had discussed and deferred for years. Designed and built the server-side primitives it needed (stateless OAuth state that survives Apple's form-post callback, client-secret generation, native token verification), then shipped a non-production harness so the mobile team could exercise the native path before writing any app code, and the web redirect button alongside it.",
+					"resume": "Architected Sign in with Apple end to end, a request deferred for years: OAuth state that survives Apple's form-post callback, native token verification, and a test harness so the mobile team could build before writing app code.",
+					"metric": "long-deferred sign-in method shipped; mobile unblocked before app work began",
+					"skills": [
+						"typescript",
+						"ruby",
+						"react",
+						"technical-writing"
+					],
+					"projects": [
+						"od-auth-platform"
+					]
+				},
+				{
+					"id": "opendoor-auth-modernization",
+					"text": "Turned an audit of decade-old sign-in code into a modernization plan — phone one-time-passcode login, passkeys, phone-or-email as the primary identity — and froze the legacy phone-verification behavior in passing specs before any rewrite could touch it. Then convened a recurring auth working group around the 2027 priorities and delegated its first three scoped spikes to three engineers.",
+					"resume": "Turned an audit of decade-old sign-in code into a modernization plan (phone one-time passcodes, passkeys, phone-or-email identity), pinned legacy behavior in tests before any rewrite, and convened a recurring auth working group, delegating its first three spikes.",
+					"metric": "legacy behavior pinned in specs before the rewrite; first three spikes delegated",
+					"skills": [
+						"technical-writing",
+						"ruby"
+					],
+					"projects": [
+						"od-auth-platform"
+					]
+				},
+				{
+					"id": "opendoor-listing-video",
+					"text": "Built listing video end to end, upload to playback, with a reel playing on staging inside four working days: presigned uploads with storage-enforced content length, deterministic asset IDs frozen by golden-vector tests, an internal uploader app, and the property-page player behind a listing-grained experiment, with a mutually exclusive media-slot registry so no listing sits in two media tests at once. Served through a two-rung media-transform ladder — 6.2× smaller on mobile — with deferred preloading keeping LCP identical to the control arm. Caught before the flag went on that exposures were landing on a grain the readout could not join: correct arms, a playing video, and zero rows on every metric.",
+					"resume": "Built listing video end to end, upload to playback, playing on staging in four working days; mobile media 6.2× smaller with largest contentful paint unchanged against control.",
+					"metric": "6.2× smaller on mobile; LCP unchanged vs. control; upload to playback in four working days",
+					"skills": [
+						"typescript",
+						"react",
+						"aws",
+						"cloudflare-workers",
+						"experimentation",
+						"frontend-performance",
+						"analytics-instrumentation"
+					],
+					"projects": [
+						"od-listing-media",
+						"od-buyer-marketplace"
+					]
+				},
+				{
+					"id": "opendoor-available-soon",
+					"text": "Put coming-soon homes into marketplace search for the first time — a feature discussed internally for years — as a 50/50 listing-grained experiment, three weeks from filing to complete. Caught before launch that the merged UI read its flag through a bare on/off path that would have split production traffic while recording zero exposures, rerouted it through experiment assignment, and extracted a shared assignment hook so the next experiment inherits the guard. Treatment won; promoted to permanent behavior with the experiment scaffolding deleted.",
+					"resume": "Put coming-soon homes into marketplace search as a 50/50 experiment, three weeks from filing to result; the treatment won and became permanent.",
+					"metric": "filing → live experiment → complete in three weeks; treatment won and promoted",
+					"skills": [
+						"experimentation",
+						"analytics-instrumentation",
+						"react",
+						"typescript"
+					],
+					"projects": [
+						"od-buyer-marketplace",
+						"od-experimentation-platform"
+					]
+				},
+				{
+					"id": "opendoor-edge-infra",
+					"text": "Built and shipped Hosted Projects, Opendoor's internal static hosting platform — a Cloudflare Worker that turns a dropped folder into a shareable URL behind company SSO in seconds, on the observation that the cost of building something collapsed while the cost of handing someone a link to it did not. It has passed 1,100 projects from more than 150 internal authors, and the public writeup is mine.",
+					"resume": "Built Hosted Projects, an internal platform that turns a dropped folder into a shareable link behind company sign-in: 1,100+ projects from 150+ authors.",
+					"metric": "1,100+ projects, 150+ internal authors",
+					"skills": [
+						"cloudflare-workers",
+						"typescript",
+						"docker",
+						"technical-writing"
+					],
+					"projects": [
+						"od-hosted-projects"
+					]
+				},
+				{
+					"id": "opendoor-sell-pages",
+					"text": "Rebuilt Opendoor's per-market seller landing pages and the pipeline that keeps their numbers current: ten composable sections including a net-proceeds calculator and a market-trends chart, copy for 517 pages as per-market content files, and a weekly dbt and Airflow bake that regenerates the pages' data and opens its own pull request — auto-merged when values stay in band, held for review when drift is flagged. Added a 51-jurisdiction regulatory claim registry with legal sign-off recorded beside the code, MLS-sourced market stats with per-market source disclosure, and market-level experiment assignment at the edge. Rolled out to 49 markets and 260 pages.",
+					"resume": "Rebuilt per-market seller pages for 49 markets and 260 pages, with a 51-jurisdiction regulatory claim registry kept beside the code and a weekly data pipeline that holds its own pull request for review when values drift.",
+					"metric": "49 markets / 260 pages live; a weekly data bake that merges itself only when values hold",
+					"skills": [
+						"react",
+						"nextjs",
+						"typescript",
+						"dbt",
+						"airflow",
+						"python",
+						"sql",
+						"ci-cd",
+						"experimentation",
+						"data-visualization"
+					],
+					"projects": [
+						"od-sell-pages"
+					]
+				},
+				{
+					"id": "opendoor-inspection-dispatch",
+					"text": "Built the dispatch machinery for a third-party home-inspection program across listed inventory and carried it from laptop script to handoff: a cohort selector committed only after it matched the ad-hoc run row for row, a resumable runner on an append-only ledger, then a steady-state sweep where the suppressions are the deduplication — no dispatch ledger, each tick recomputed, so a crash simply re-runs. Pinned the vendor's newly published OpenAPI spec behind a strict patch overlay and a daily drift check, wrote the monitors' firing rules before their first alert — the first real catch was root-caused 11 minutes after it fired — and handed the program to its new owner with a runbook and a knowledge-transfer session.",
+					"resume": "Carried a third-party inspection program from laptop script to handoff: a resumable runner, the vendor's API pinned behind a daily drift check, monitors written before the first alert, and a runbook for the new owner.",
+					"metric": "selector verified row-for-row before use; first monitor catch root-caused in 11 minutes",
+					"skills": [
+						"go",
+						"sql",
+						"datadog",
+						"incident-response",
+						"technical-writing"
+					],
+					"projects": [
+						"od-inspection-dispatch"
+					]
+				},
+				{
+					"id": "opendoor-experimentation-migration",
+					"text": "Authored the design for migrating a Rails service's experimentation off Amplitude onto GrowthBook, keeping roughly 37 call sites unchanged behind a single client facade by preserving its signatures, grain semantics, and fail-open behavior. Named the two findings that decide the cutover: the new provider records no assignments internally, so a tracking callback has to reach the warehouse or you have flags with no analysis; and in-flight experiments must drain rather than migrate, because the providers hash differently and cutting over re-randomizes enrollment.",
+					"resume": "Designed a Rails service's move between experimentation vendors behind one facade, keeping ~37 call sites unchanged and draining in-flight experiments rather than re-randomizing them.",
+					"metric": "~37 call sites migrated behind an unchanged facade",
+					"skills": [
+						"experimentation",
+						"analytics-instrumentation",
+						"technical-writing",
+						"ruby"
+					],
+					"projects": [
+						"od-experimentation-platform"
+					]
+				},
+				{
+					"id": "opendoor-adversarial-review",
+					"text": "Puts large and security-sensitive pull requests through multi-agent review, in budgeted rounds, before requesting human review. A review-agent pass caught an authorization flaw that let a team admin hard-delete projects belonging to a team they didn't administer; a five-agent adversarial review validated the fix keeping a gated warehouse connector off the public surface; and a standing pass on the sign-in rebuild caught defects three weeks running, among them successful signups reported as errors, a password reset that dead-ended silently, and a dropped conversion event. One teammate asked for a pass from the review agents on their own pull request.",
+					"resume": "Runs security-sensitive pull requests through multi-agent review before human review; it caught an authorization flaw before merge and a run of sign-in defects.",
+					"metric": "authorization flaw caught before merge",
+					"skills": [
+						"agent-orchestration",
+						"application-security"
+					],
+					"projects": [
+						"od-hosted-projects",
+						"od-auth-platform"
+					]
+				},
+				{
+					"id": "opendoor-monitoring-as-code",
+					"text": "Moved the team's Datadog monitors into version-controlled, code-reviewed, CI-validated code rather than console configuration. Built the cross-method authentication funnel monitors — aggregate monitors sliced per method on the dashboard rather than a per-method matrix, so a provider added later inherits coverage instead of multiplying alerts — and converted the initial static threshold to anomaly detection the same day, once it mis-fired against the real traffic baseline. Migrated a service's Kubernetes memory alerting off a legacy generator into code, landing that codebase's first forecast-based monitors on memory usage percentage: forecasting rather than anomaly detection because proximity to the memory limit is what matters, not statistical deviation, and forecast on the aggregate series rather than per-pod ratios because ephemeral pod names leave per-pod series no history. Retuned those from linear to seasonal forecasting when sawtooth memory patterns produced false pages, and found in the process that the CI validator had been silently validating zero files since a repository migration, and fixed it. Separately, while scoping alert downtime for on-call, found one mis-scoped global tag effectively no-op'ing roughly 269 monitors across the organization.",
+					"resume": "Moved the team's Datadog monitors into reviewed, CI-validated code, and found one mis-scoped tag silently disabling ~269 monitors org-wide.",
+					"metric": "monitors moved from console config to reviewed code; ~269 monitors found silently no-op'd by one mis-scoped tag",
+					"skills": [
+						"datadog",
+						"infrastructure-as-code",
+						"kubernetes",
+						"incident-response"
+					],
+					"projects": [
+						"od-telemetry-hygiene",
+						"od-auth-platform"
+					]
+				},
+				{
 					"id": "opendoor-sitemap-validation",
 					"text": "Led a search-visibility initiative against a nine-year-old sitemap system, building an automated XML validator that swept the full public URL corpus with 100 worker threads in under a minute and separated 2,554 healthy URLs from 365 client errors.",
 					"metric": "2,554 URLs validated, 365 errors surfaced, full corpus in ~41s",
@@ -146,21 +306,6 @@
 					]
 				},
 				{
-					"id": "opendoor-edge-infra",
-					"text": "Built and shipped Hosted Projects, Opendoor's internal static hosting platform — a Cloudflare Worker that turns a dropped folder into a shareable URL behind company SSO in seconds, on the observation that the cost of building something collapsed while the cost of handing someone a link to it did not. It has passed 1,100 projects from more than 150 internal authors, and the public writeup is mine.",
-					"resume": "Built Hosted Projects, an internal platform that turns a dropped folder into a shareable link behind company sign-in: 1,100+ projects from 150+ authors.",
-					"metric": "1,100+ projects, 150+ internal authors",
-					"skills": [
-						"cloudflare-workers",
-						"typescript",
-						"docker",
-						"technical-writing"
-					],
-					"projects": [
-						"od-hosted-projects"
-					]
-				},
-				{
 					"id": "opendoor-observability",
 					"text": "Cut roughly 22,000 bot-generated error events out of the error-tracking pipeline and fixed a consumer defect responsible for 13,600 partner webhook failures over thirty days, plus designed composite monitors to suppress false latency alerts caused by third-party rate limiting.",
 					"metric": "~22,000 noise events removed; 13,600 webhook errors fixed",
@@ -238,21 +383,6 @@
 					]
 				},
 				{
-					"id": "opendoor-experimentation-migration",
-					"text": "Authored the design for migrating a Rails service's experimentation off Amplitude onto GrowthBook, keeping roughly 37 call sites unchanged behind a single client facade by preserving its signatures, grain semantics, and fail-open behavior. Named the two findings that decide the cutover: the new provider records no assignments internally, so a tracking callback has to reach the warehouse or you have flags with no analysis; and in-flight experiments must drain rather than migrate, because the providers hash differently and cutting over re-randomizes enrollment.",
-					"resume": "Designed a Rails service's move between experimentation vendors behind one facade, keeping ~37 call sites unchanged, and named the two findings that decide the cutover.",
-					"metric": "~37 call sites migrated behind an unchanged facade",
-					"skills": [
-						"experimentation",
-						"analytics-instrumentation",
-						"technical-writing",
-						"ruby"
-					],
-					"projects": [
-						"od-experimentation-platform"
-					]
-				},
-				{
 					"id": "opendoor-google-identity",
 					"text": "Replaced a deprecated Google sign-in button with Google Identity Services behind FedCM detection and a fallback chain, then owned the production failure that followed — the new API attempted FedCM inside an iframe on iOS Safari, where it is unsupported, and the fallback never engaged. Led the post-mortem and argued its conclusion through: move the flow server-side rather than patch the client library a third time.",
 					"metric": "deprecated sign-in path retired; the failure class closed at the architecture, not the call site",
@@ -260,21 +390,6 @@
 						"typescript",
 						"react",
 						"incident-response",
-						"technical-writing"
-					],
-					"projects": [
-						"od-auth-platform"
-					]
-				},
-				{
-					"id": "opendoor-apple-sign-in",
-					"text": "Architected and oversaw the implementation of Sign in with Apple end to end — a request the company had discussed and deferred for years. Designed and built the server-side primitives it needed (stateless OAuth state that survives Apple's form-post callback, client-secret generation, native token verification), then shipped a non-production harness so the mobile team could exercise the native path before writing any app code, and the web redirect button alongside it.",
-					"resume": "Owns sign-in. Architected Sign in with Apple end to end, a request deferred for years: OAuth state that survives Apple's form-post callback, native token verification, and a test harness so the mobile team could build before writing app code.",
-					"metric": "long-deferred sign-in method shipped; mobile unblocked before app work began",
-					"skills": [
-						"typescript",
-						"ruby",
-						"react",
 						"technical-writing"
 					],
 					"projects": [
@@ -338,22 +453,6 @@
 					]
 				},
 				{
-					"id": "opendoor-monitoring-as-code",
-					"text": "Moved the team's Datadog monitors into version-controlled, code-reviewed, CI-validated code rather than console configuration. Built the cross-method authentication funnel monitors — aggregate monitors sliced per method on the dashboard rather than a per-method matrix, so a provider added later inherits coverage instead of multiplying alerts — and converted the initial static threshold to anomaly detection the same day, once it mis-fired against the real traffic baseline. Migrated a service's Kubernetes memory alerting off a legacy generator into code, landing that codebase's first forecast-based monitors on memory usage percentage: forecasting rather than anomaly detection because proximity to the memory limit is what matters, not statistical deviation, and forecast on the aggregate series rather than per-pod ratios because ephemeral pod names leave per-pod series no history. Retuned those from linear to seasonal forecasting when sawtooth memory patterns produced false pages, and found in the process that the CI validator had been silently validating zero files since a repository migration, and fixed it. Separately, while scoping alert downtime for on-call, found one mis-scoped global tag effectively no-op'ing roughly 269 monitors across the organization.",
-					"resume": "Moved the team's Datadog monitors into reviewed, CI-validated code, and found one mis-scoped tag silently disabling ~269 monitors org-wide.",
-					"metric": "monitors moved from console config to reviewed code; ~269 monitors found silently no-op'd by one mis-scoped tag",
-					"skills": [
-						"datadog",
-						"infrastructure-as-code",
-						"kubernetes",
-						"incident-response"
-					],
-					"projects": [
-						"od-telemetry-hygiene",
-						"od-auth-platform"
-					]
-				},
-				{
 					"id": "opendoor-identity-cookies",
 					"text": "Consolidated eight divergent readers of the anonymous-visitor identity cookies into one shared package, fixing a silent defect that left some visitors unenrollable in listing-grained experiments — no exposure, no error, no log line. Followed it at the edge: cookie jars carrying two different visitor IDs now collapse onto the one server-side bucketing uses, and the displaced ID is emitted as an event so warehouse attribution can be rejoined rather than lost.",
 					"metric": "8 identity readers → 1; split visitor IDs reconciled without moving server-side buckets",
@@ -368,25 +467,6 @@
 					]
 				},
 				{
-					"id": "opendoor-listing-video",
-					"text": "Built listing video end to end, upload to playback, with a reel playing on staging inside four working days: presigned uploads with storage-enforced content length, deterministic asset IDs frozen by golden-vector tests, an internal uploader app, and the property-page player behind a listing-grained experiment, with a mutually exclusive media-slot registry so no listing sits in two media tests at once. Served through a two-rung media-transform ladder — 6.2× smaller on mobile — with deferred preloading keeping LCP identical to the control arm. Caught before the flag went on that exposures were landing on a grain the readout could not join: correct arms, a playing video, and zero rows on every metric.",
-					"resume": "Built listing video end to end, upload to playback, playing on staging in four working days; mobile media 6.2× smaller with page load unchanged against control.",
-					"metric": "6.2× smaller on mobile; LCP unchanged vs. control; upload to playback in four working days",
-					"skills": [
-						"typescript",
-						"react",
-						"aws",
-						"cloudflare-workers",
-						"experimentation",
-						"frontend-performance",
-						"analytics-instrumentation"
-					],
-					"projects": [
-						"od-listing-media",
-						"od-buyer-marketplace"
-					]
-				},
-				{
 					"id": "opendoor-hosted-projects-governance",
 					"text": "Turned Hosted Projects from a file host into a governed platform. Let served pages read Google Sheets as the viewing user without a credential ever reaching page JavaScript — an exclusive sheet binding claimed atomically in D1, because KV has no compare-and-swap; per-viewer tokens held only in Worker custody; an audit dead-letter queue with no TTL, because expiry would reintroduce the loss it exists to close. Then moved access policy out of the admin UI into a checked-in file as its only source of truth, failing asymmetrically by design: unresolvable access denies, while unresolvable permissions strip capabilities and still serve. Launched to the company as Governance for Projects.",
 					"metric": "160 new tests across the governed-access stack; no Google credential observable from page JS",
@@ -398,38 +478,6 @@
 					],
 					"projects": [
 						"od-hosted-projects"
-					]
-				},
-				{
-					"id": "opendoor-available-soon",
-					"text": "Put coming-soon homes into marketplace search for the first time — a feature discussed internally for years — as a 50/50 listing-grained experiment, three weeks from filing to complete. Caught before launch that the merged UI read its flag through a bare on/off path that would have split production traffic while recording zero exposures, rerouted it through experiment assignment, and extracted a shared assignment hook so the next experiment inherits the guard. Treatment won; promoted to permanent behavior with the experiment scaffolding deleted.",
-					"resume": "Put coming-soon homes into marketplace search as a 50/50 experiment, three weeks from filing to result; the treatment won and became permanent.",
-					"metric": "filing → live experiment → complete in three weeks; treatment won and promoted",
-					"skills": [
-						"experimentation",
-						"analytics-instrumentation",
-						"react",
-						"typescript"
-					],
-					"projects": [
-						"od-buyer-marketplace",
-						"od-experimentation-platform"
-					]
-				},
-				{
-					"id": "opendoor-inspection-dispatch",
-					"text": "Built the dispatch machinery for a third-party home-inspection program across listed inventory and carried it from laptop script to handoff: a cohort selector committed only after it matched the ad-hoc run row for row, a resumable runner on an append-only ledger, then a steady-state sweep where the suppressions are the deduplication — no dispatch ledger, each tick recomputed, so a crash simply re-runs. Pinned the vendor's newly published OpenAPI spec behind a strict patch overlay and a daily drift check, wrote the monitors' firing rules before their first alert — the first real catch was root-caused 11 minutes after it fired — and handed the program to its new owner with a runbook and a knowledge-transfer session.",
-					"resume": "Carried a third-party inspection program from laptop script to handoff: a resumable runner, the vendor's API pinned behind a daily drift check, monitors written before the first alert, and a runbook for the new owner.",
-					"metric": "selector verified row-for-row before use; first monitor catch root-caused in 11 minutes",
-					"skills": [
-						"go",
-						"sql",
-						"datadog",
-						"incident-response",
-						"technical-writing"
-					],
-					"projects": [
-						"od-inspection-dispatch"
 					]
 				},
 				{
@@ -470,40 +518,6 @@
 						"infrastructure-as-code"
 					],
 					"projects": []
-				},
-				{
-					"id": "opendoor-auth-modernization",
-					"text": "Turned an audit of decade-old sign-in code into a modernization plan — phone one-time-passcode login, passkeys, phone-or-email as the primary identity — and froze the legacy phone-verification behavior in passing specs before any rewrite could touch it. Then convened a recurring auth working group around the 2027 priorities and delegated its first three scoped spikes to three engineers.",
-					"resume": "Turned an audit of decade-old sign-in code into a modernization plan (phone one-time passcodes, passkeys, phone-or-email identity), pinned legacy behavior in tests before any rewrite, and convened a cross-team working group, delegating its first three spikes.",
-					"metric": "legacy behavior pinned in specs before the rewrite; first three spikes delegated",
-					"skills": [
-						"technical-writing",
-						"ruby"
-					],
-					"projects": [
-						"od-auth-platform"
-					]
-				},
-				{
-					"id": "opendoor-sell-pages",
-					"text": "Rebuilt Opendoor's per-market seller landing pages and the pipeline that keeps their numbers current: ten composable sections including a net-proceeds calculator and a market-trends chart, copy for 517 pages as per-market content files, and a weekly dbt and Airflow bake that regenerates the pages' data and opens its own pull request — auto-merged when values stay in band, held for review when drift is flagged. Added a 51-jurisdiction regulatory claim registry with legal sign-off recorded beside the code, MLS-sourced market stats with per-market source disclosure, and market-level experiment assignment at the edge. Rolled out to 49 markets and 260 pages.",
-					"resume": "Rebuilt per-market seller pages for 49 markets and 260 pages, with a 51-jurisdiction regulatory claim registry kept beside the code and a weekly data pipeline that holds its own pull request for review when values drift.",
-					"metric": "49 markets / 260 pages live; a weekly data bake that merges itself only when values hold",
-					"skills": [
-						"react",
-						"nextjs",
-						"typescript",
-						"dbt",
-						"airflow",
-						"python",
-						"sql",
-						"ci-cd",
-						"experimentation",
-						"data-visualization"
-					],
-					"projects": [
-						"od-sell-pages"
-					]
 				},
 				{
 					"id": "opendoor-email-link-cookies",
@@ -571,20 +585,6 @@
 					],
 					"projects": [
 						"od-hosted-projects"
-					]
-				},
-				{
-					"id": "opendoor-adversarial-review",
-					"text": "Puts large and security-sensitive pull requests through multi-agent review, in budgeted rounds, before requesting human review. A review-agent pass caught an authorization flaw that let a team admin hard-delete projects belonging to a team they didn't administer; a five-agent adversarial review validated the fix keeping a gated warehouse connector off the public surface; and a standing pass on the sign-in rebuild caught defects three weeks running, among them successful signups reported as errors, a password reset that dead-ended silently, and a dropped conversion event. One teammate asked for a pass from the review agents on their own pull request.",
-					"resume": "Runs security-sensitive pull requests through multi-agent review before human review; it caught an authorization flaw before merge and a run of sign-in defects.",
-					"metric": "authorization flaw caught before merge",
-					"skills": [
-						"agent-orchestration",
-						"application-security"
-					],
-					"projects": [
-						"od-hosted-projects",
-						"od-auth-platform"
 					]
 				},
 				{
@@ -716,7 +716,7 @@
 				{
 					"id": "fashionphile-seller-portal",
 					"text": "Enhanced user portal workflows for selling items and obtaining quotes using React, Redux, Next.js, Saga state management, and AWS deployment.",
-					"resume": "Built seller-portal workflows for quotes and consignment on a high-traffic resale platform (React, Redux, Next.js, AWS).",
+					"resume": "Enhanced seller-portal workflows for selling items and getting quotes on a high-traffic resale platform (React, Redux, Next.js, AWS).",
 					"metric": null,
 					"skills": [
 						"react",
@@ -731,7 +731,7 @@
 				{
 					"id": "fashionphile-performance",
 					"text": "Refactored front-end components on a high-traffic luxury resale platform, reducing load times and improving accessibility.",
-					"resume": "Refactored front-end components for load time and accessibility, and built real-time user analytics in Datadog with the data team.",
+					"resume": "Refactored front-end components on a high-traffic resale platform to cut load times and improve accessibility.",
 					"metric": null,
 					"skills": [
 						"frontend-performance",
@@ -758,6 +758,7 @@
 				{
 					"id": "fashionphile-analytics",
 					"text": "Developed Datadog integrations for real-time user analytics, working with the data team to build reports and presentable data summaries.",
+					"resume": "Built Datadog integrations for real-time user analytics, working with the data team on reports.",
 					"metric": null,
 					"skills": [
 						"datadog",
@@ -790,7 +791,7 @@
 				},
 				{
 					"id": "gather-flora-fixes",
-					"text": "Fixed bugs and built small features across the storefront and admin: product-page navigation, profile and shop editing, cart quantities, a date-time mismatch, and the admin UI.",
+					"text": "Fixed bugs and built small features across the storefront and admin: product-page navigation, profile and shop editing, and cart quantities; investigated a date-time mismatch; and worked on the admin UI.",
 					"metric": null,
 					"skills": [],
 					"projects": []
@@ -810,7 +811,7 @@
 				{
 					"id": "dynepic-scheduling",
 					"text": "Led engineering of a scheduling application for job fair and convention demo planning using Angular, TypeScript, Material UI, and Bootstrap.",
-					"resume": "Led engineering of a scheduling application for job fairs and conventions (Angular, TypeScript, Docker, Google Cloud).",
+					"resume": "Led engineering of a scheduling application for job fair and convention demo planning (Angular, TypeScript).",
 					"metric": null,
 					"skills": [
 						"angular",
@@ -874,7 +875,7 @@
 				{
 					"id": "osms-components",
 					"text": "Led development of custom React components for the WordPress site, improving UI/UX for a 74,000+ volunteer network across five time zones.",
-					"resume": "Led web development for a COVID-19 response coalition of 74,000+ volunteers across five time zones, building tools to share designs, techniques, and distribution plans.",
+					"resume": "Led development of custom React components for the site of a COVID-19 response coalition of 74,000+ volunteers across five time zones.",
 					"metric": "74,000+ volunteers across five time zones",
 					"skills": [
 						"react",
@@ -926,6 +927,7 @@
 				{
 					"id": "nyfed-modernization",
 					"text": "Led UI modernization of internal websites using Angular, TypeScript, Bootstrap, Material UI, and jQuery with responsive design implementation.",
+					"resume": "Led UI modernization of internal websites (Angular, TypeScript).",
 					"metric": null,
 					"skills": [
 						"angular",
@@ -955,7 +957,7 @@
 				{
 					"id": "nyfed-stakeholders",
 					"text": "Partnered with stakeholders to gather requirements, translate insights into wireframes using InVision, and deliver brand-consistent designs with CSS/LESS styling.",
-					"resume": "Led UI modernization of internal sites, gathering requirements with economists, analysts, and security teams and turning them into wireframes and shipped interfaces.",
+					"resume": "Partnered with stakeholders to gather requirements, turn them into wireframes, and deliver brand-consistent designs.",
 					"metric": null,
 					"skills": [
 						"product-design",
@@ -981,7 +983,7 @@
 				{
 					"id": "adp-payroll",
 					"text": "Maintained and enhanced payroll and time/clock systems using Angular, TypeScript, and jQuery, serving thousands of users across an estimated 300,000+ lines of code.",
-					"resume": "Built payroll and time-clock interfaces in an estimated 300,000+ line codebase, with real-time validation to reduce payroll errors.",
+					"resume": "Maintained and enhanced payroll and time-clock systems serving thousands of users (Angular, TypeScript).",
 					"metric": "300,000+ lines of code (estimate); ~1/3 of the codebase",
 					"skills": [
 						"angular",
@@ -1185,7 +1187,7 @@
 			"start": "2026-08",
 			"end": null,
 			"blurb": "A public MCP server that serves this career history as structured data, so an AI client can query it directly instead of parsing a PDF.",
-			"resume": "A public MCP server that serves this career history as structured data, which this résumé is generated from.",
+			"resume": "A public MCP server that serves this career history as structured data, so AI clients can query and verify it instead of parsing a PDF.",
 			"detail": "Built on the stateless MCP revision — no initialize handshake, no session id, no held-open stream — so it deploys as a plain POST handler on Cloudflare Workers with no Durable Object. The corpus is bundled JSON behind a storage boundary, with transport-free tool logic above it and a single file that touches HTTP. Skills carry stable ids that experience highlights and projects reference, so a caller can ask where a skill was applied rather than trust a self-reported list.",
 			"url": null,
 			"repo": null,
@@ -1931,7 +1933,7 @@
 			"end": "2017-05",
 			"blurb": "A self-initiated entry to Blank Space's 2017 Driverless Future Challenge, run with the NYC Mayor's Office, arguing that the region's barrier to autonomous transit was governance and funding, not the vehicles.",
 			"resume": "Led an entry to the NYC Driverless Future Challenge (Blank Space with the Mayor's Office): revenue models from Census, MTA budget, and Port Authority data behind a pitch for regional transit governance and funding.",
-			"detail": "Started while living in Brooklyn, as a look at New York's transportation for its own sake, and turned into an entry for the challenge, which NYC DOT, TLC, and EDC took part in. Read through TLC factbooks, MTA adopted budgets and financial plans, PATH ridership reports, the Trans-Hudson Commuting Capacity Study, and NYC DOT's 2016 mobility report, then built the models myself: an income-banded regional transit levy from Census ACS household-income brackets, tested against the MTA operating budget net of fare revenue, and peak and off-peak toll estimates from Port Authority crossing counts. The submission was a three-minute pitch video and a short write-up proposing a regional transportation department for the New York combined statistical area. The figures were rough, and the spreadsheets say so. Secondary research only: no interviews or resident testing.",
+			"detail": "Started while living in Brooklyn, as a look at New York's transportation for its own sake, and turned into an entry for the challenge, which NYC DOT, TLC, and EDC took part in. Read through TLC factbooks, MTA adopted budgets and financial plans, PATH ridership reports, the Trans-Hudson Commuting Capacity Study, and NYC DOT's 2016 mobility report, then built the models: an income-banded regional transit levy from Census ACS household-income brackets, tested against the MTA operating budget net of fare revenue, and peak and off-peak toll estimates from Port Authority crossing counts. The submission was a three-minute pitch video and a short write-up proposing a regional transportation department for the New York combined statistical area. The figures were rough, and the spreadsheets say so. Secondary research only: no interviews or resident testing.",
 			"url": null,
 			"repo": null,
 			"skills": [

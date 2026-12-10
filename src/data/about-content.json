@@ -36,7 +36,7 @@
 		},
 		{
 			"tag": "p",
-			"text": "After two years of traipsing around NYC, not finding the work I wanted, I transitioned into software development. After three months of self-taught coding to meet the bar of applying, then a grueling two months of twelve hour days, six days a week, I completed the AppAcademy course in June of 2018. Since then I have been working in front-end web development. However, with the post-COVID job market crash and my general derision being an engineer in the tech scene, I am looking for new career paths, especially in technical leadership."
+			"text": "After two years of traipsing around NYC, not finding the work I wanted, I transitioned into software development. After three months of self-taught coding to meet the bar of applying, then a grueling two months of twelve hour days, six days a week, I completed the AppAcademy course in June of 2018. Since then I have been working in front-end web development."
 		},
 		{
 			"tag": "h3",
@@ -90,7 +90,7 @@
 		},
 		{
 			"tag": "p-start",
-			"text": "In my most recent position as a Senior Software Engineer at "
+			"text": "As a Senior Software Engineer at "
 		},
 		{
 			"tag": "a",
@@ -192,7 +192,7 @@
 		},
 		{
 			"tag": "p-start",
-			"text": "I've always enjoyed the cold of the north, but after the bay, it really sunk into my bones. What was supposed to be a temporary accommodation of living with my parents has stretched into a trudging pursuit of a job. I've worked some odd-jobs in the meantime. In the past I never went more than two weeks between tech jobs. The post-COVID tech schism has certainly affected me. I've kept busy, somehow. Rebuilding my website to this iteration is one of the ways. In November, I helped put on a production of the "
+			"text": "I've always enjoyed the cold of the north, but after the bay, it really sunk into my bones. What was supposed to be a short stay with my parents stretched on. I worked some odd jobs in the meantime and kept busy, somehow. Rebuilding my website to this iteration was one of the ways. In November, I helped put on a production of the "
 		},
 		{
 			"tag": "a",
@@ -201,7 +201,7 @@
 		},
 		{
 			"tag": "p-continue",
-			"text": ", an experimental, indie-pop group. I've made some new friends here and started volunteering with a group called "
+			"text": ", an experimental, indie-pop group. I made some new friends there and started volunteering with a group called "
 		},
 		{
 			"tag": "a",
@@ -247,8 +247,8 @@
 			"text": " to kick the tires on an MVP for their ECommerce / Content Creation platform."
 		},
 		{
-			"tag": "p",
-			"text": "At the start of August I began working part-time in retail to stave off bills."
+			"tag": "h2",
+			"text": "Seattle, 2025"
 		},
 		{
 			"tag": "p-start",
@@ -261,7 +261,7 @@
 		},
 		{
 			"tag": "p-end",
-			"text": " as a Senior Fullstack Engineer, doing growth engineering on seller-facing web experiences: search visibility first, then the experimentation and measurement platform behind onboarding and sign-in."
+			"text": " as a Senior Fullstack Engineer, doing growth engineering on seller-facing web experiences: search visibility first, then the experimentation and measurement platform behind onboarding and sign-in. I started out remote, and in November I moved to Seattle to work from the office."
 		}
 	],
 	"corporate": [
@@ -301,7 +301,7 @@
 		},
 		{
 			"tag": "p",
-			"text": "After two years of market reconnaissance in NYC with limited role alignment, I executed a career transition into software development. Through a structured three-month self-directed coding program and a two-month intensive bootcamp with twelve-hour workdays, I successfully completed the AppAcademy curriculum in June 2018. Subsequent front-end development engagements allowed for cross-functional collaboration; however, post-COVID market contraction necessitated exploration of strategic opportunities in technical leadership."
+			"text": "After two years of market reconnaissance in NYC with limited role alignment, I executed a career transition into software development. Through a structured three-month self-directed coding program and a two-month intensive bootcamp with twelve-hour workdays, I successfully completed the AppAcademy curriculum in June 2018. Subsequent front-end development engagements allowed for cross-functional collaboration."
 		},
 		{
 			"tag": "h3",
@@ -483,7 +483,7 @@
 		},
 		{
 			"tag": "p",
-			"text": "The fiscal and operational start to 2025 has been marked by incremental progress and ongoing infrastructure support."
+			"text": "The fiscal and operational start to 2025 was marked by incremental progress and ongoing infrastructure support."
 		},
 		{
 			"tag": "p-start",
@@ -512,8 +512,8 @@
 			"text": " to validate MVP functionality for their integrated ECommerce and content production platform."
 		},
 		{
-			"tag": "p",
-			"text": "Beginning in August, I strategically supplemented income streams via part-time retail operations to maintain operational stability."
+			"tag": "h2",
+			"text": "Seattle, 2025"
 		},
 		{
 			"tag": "p-start",
@@ -526,7 +526,7 @@
 		},
 		{
 			"tag": "p-end",
-			"text": " in the capacity of Senior Fullstack Engineer, driving growth engineering for seller-facing web experiences across search visibility, experimentation, and measurement."
+			"text": " in the capacity of Senior Fullstack Engineer, driving growth engineering for seller-facing web experiences across search visibility, experimentation, and measurement. The engagement commenced in a remote capacity, followed by an on-site transition to the Seattle office in November."
 		}
 	],
 	"absurdist": [
@@ -566,7 +566,7 @@
 		},
 		{
 			"tag": "p",
-			"text": "Following a comprehensive two-year market penetration analysis across NYC's competitive landscape with limited synergistic role alignments, I executed a transformational career pivot into software development verticals. Through a mission-critical three-month self-directed coding bootcamp framework and an intensive two-month high-velocity learning sprint featuring twelve-hour daily optimization cycles, I successfully onboarded AppAcademy's disruptive curriculum ecosystem in June 2018. Subsequent front-end development solution implementations enabled cross-functional collaborative methodologies; however, post-COVID market disruption necessitated blue-sky exploration of next-generation technical leadership opportunities."
+			"text": "Following a comprehensive two-year market penetration analysis across NYC's competitive landscape with limited synergistic role alignments, I executed a transformational career pivot into software development verticals. Through a mission-critical three-month self-directed coding bootcamp framework and an intensive two-month high-velocity learning sprint featuring twelve-hour daily optimization cycles, I successfully onboarded AppAcademy's disruptive curriculum ecosystem in June 2018. Subsequent front-end development solution implementations enabled cross-functional collaborative methodologies."
 		},
 		{
 			"tag": "h3",
@@ -748,7 +748,7 @@
 		},
 		{
 			"tag": "p",
-			"text": "The fiscal and operational commencement of 2025 has been characterized by incremental progress optimization and ongoing infrastructure support enhancement methodologies."
+			"text": "The fiscal and operational commencement of 2025 was characterized by incremental progress optimization and ongoing infrastructure support enhancement methodologies."
 		},
 		{
 			"tag": "p-start",
@@ -777,8 +777,8 @@
 			"text": " to validate MVP functionality frameworks for their integrated ECommerce and content production platform solutions ecosystem."
 		},
 		{
-			"tag": "p",
-			"text": "Commencing in August, I strategically diversified revenue stream optimization via part-time retail operational engagement to maintain fiscal stability metrics and operational continuity frameworks."
+			"tag": "h2",
+			"text": "Seattle, 2025"
 		},
 		{
 			"tag": "p-start",
@@ -791,7 +791,7 @@
 		},
 		{
 			"tag": "p-end",
-			"text": " ecosystem as Senior Fullstack Engineer, architecting growth-engineering synergies across seller-facing web experience verticals with end-to-end experimentation and measurement platform optimization frameworks."
+			"text": " ecosystem as Senior Fullstack Engineer, architecting growth-engineering synergies across seller-facing web experience verticals with end-to-end experimentation and measurement platform optimization frameworks. The engagement launched under a fully distributed, remote-first delivery model before a Q4 colocation pivot to Seattle-based office infrastructure."
 		}
 	]
 }

@@ -61,21 +61,39 @@ function which(names: string[]): string | undefined {
 	return undefined;
 }
 
-async function printWithChrome(chrome: string, url: string): Promise<void> {
-	const run = spawnSync(
-		chrome,
-		[
-			'--headless=new',
-			'--no-sandbox',
-			'--disable-gpu',
-			'--no-pdf-header-footer',
-			'--virtual-time-budget=10000',
-			`--print-to-pdf=${OUT}`,
-			url,
-		],
-		{ encoding: 'utf8' }
-	);
-	if (run.status !== 0 || !existsSync(OUT)) throw new Error(`chrome failed: ${run.stderr}`);
+/**
+ * Async on purpose: this process also serves the page Chrome is loading, so a
+ * synchronous spawn would block the server and deadlock the print.
+ */
+function printWithChrome(chrome: string, url: string): Promise<void> {
+	return new Promise((resolve, reject) => {
+		const proc = spawn(
+			chrome,
+			[
+				'--headless=new',
+				'--no-sandbox',
+				'--disable-gpu',
+				'--no-first-run',
+				'--no-pdf-header-footer',
+				'--run-all-compositor-stages-before-draw',
+				'--virtual-time-budget=10000',
+				`--print-to-pdf=${OUT}`,
+				url,
+			],
+			{ stdio: ['ignore', 'ignore', 'pipe'] }
+		);
+		let stderr = '';
+		proc.stderr?.on('data', (chunk) => (stderr += chunk));
+		const timer = setTimeout(() => {
+			proc.kill('SIGKILL');
+			reject(new Error('chrome did not finish printing within 90s'));
+		}, 90_000);
+		proc.on('exit', (code) => {
+			clearTimeout(timer);
+			if (code === 0 && existsSync(OUT)) resolve();
+			else reject(new Error(`chrome exited ${code}: ${stderr.slice(-2000)}`));
+		});
+	});
 }
 
 /** Firefox prints through WebDriver's print command; the snap ships geckodriver. */

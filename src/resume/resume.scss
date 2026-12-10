@@ -151,14 +151,40 @@ $accent: #23475e;
 	}
 }
 
-@media screen and (max-width: 700px) {
+// Phones stack each entry as title, company, then dates and location, rather
+// than squeezing the right-aligned dates beside the heading.
+@mixin stacked {
 	.resume-doc {
 		padding: 0.35in 0.3in;
-	}
 
-	.resume-entry-head {
-		flex-direction: column;
-		gap: 0;
+		.resume-entry-head {
+			flex-direction: column;
+			gap: 0;
+		}
+
+		.resume-org {
+			display: block;
+			font-weight: 500;
+
+			&::before {
+				content: none;
+			}
+		}
+
+		.resume-when {
+			margin-top: 1pt;
+		}
+	}
+}
+
+@media screen and (max-width: 700px) {
+	@include stacked;
+}
+
+// The site flags phones on <body> regardless of width (main.tsx).
+@media screen {
+	body.mobile {
+		@include stacked;
 	}
 }
 

@@ -1,22 +1,21 @@
 import React from 'react';
+import ResumeDocument from '../resume/ResumeDocument.tsx';
 
-const ResumeComponent: React.FC = () => {
-	return (
-		<div className="full-bleed no-scroll">
-			<object
-				data="/josh-leslie-resume.pdf"
-				type="application/pdf"
-				width="100%"
-				height="100%"
-			>
-				<p>
-					Your browser does not support PDFs. Please{' '}
-					<a href="/josh-leslie-resume.pdf">click here</a> to download a
-					copy.
-				</p>
-			</object>
-		</div>
-	);
-};
+const PDF = '/josh-leslie-resume.pdf';
+
+/**
+ * The résumé, rendered from the same career corpus the MCP server serves. The
+ * PDF is not uploaded by hand: the build prints this same document to it.
+ */
+const ResumeComponent: React.FC = () => (
+	<div className="resume-page">
+		<p className="resume-download">
+			<a href={PDF} download>
+				Download PDF
+			</a>
+		</p>
+		<ResumeDocument />
+	</div>
+);
 
 export default ResumeComponent;

@@ -1,5 +1,5 @@
 /**
- * Prints the built résumé page (dist/resume.html) to dist/josh-leslie-resume.pdf,
+ * Prints the built résumé page (dist/resume-print.html) to dist/josh-leslie-resume.pdf,
  * so the downloadable PDF is generated from the career corpus on every build
  * instead of being uploaded by hand.
  *
@@ -11,14 +11,16 @@
  */
 import { spawn, spawnSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
-import { readFile, writeFile } from 'node:fs/promises';
+import { readFile, stat, writeFile } from 'node:fs/promises';
 import { createServer, type Server } from 'node:http';
 import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const DIST = fileURLToPath(new URL('../dist/', import.meta.url));
 const OUT = join(DIST, 'josh-leslie-resume.pdf');
-const PAGE = '/resume.html';
+const PAGE = '/resume-print.html';
+/** A blank or failed render prints a few KB; the real two pages with fonts run ~100 KB. */
+const MIN_BYTES = 40_000;
 
 const TYPES: Record<string, string> = {
 	'.html': 'text/html; charset=utf-8',
@@ -157,7 +159,10 @@ const { server, url } = await serve();
 try {
 	if (chrome) await printWithChrome(chrome, url);
 	else await printWithFirefox(gecko as string, url);
-	console.log(`printed ${url} → dist/josh-leslie-resume.pdf with ${chrome ? 'Chrome' : 'Firefox'}`);
+	// A render error still prints, just blank; don't ship that.
+	const { size } = await stat(OUT);
+	if (size < MIN_BYTES) throw new Error(`printed PDF is only ${size} bytes; the résumé likely failed to render`);
+	console.log(`printed ${url} → dist/josh-leslie-resume.pdf (${Math.round(size / 1024)} KB) with ${chrome ? 'Chrome' : 'Firefox'}`);
 } finally {
 	server.close();
 }

@@ -5,7 +5,7 @@
  * orders, groups, and formats.
  */
 
-import type { Corpus, Experience } from '../career/corpus.ts';
+import { telHref, type Corpus, type Experience } from '../career/corpus.ts';
 
 export interface ResumeEntry {
 	id: string;
@@ -81,7 +81,7 @@ export function buildResume(corpus: Corpus): ResumeModel {
 	const links = profile.links ?? {};
 	const contact: ResumeModel['contact'] = [];
 	if (links.email) contact.push({ label: links.email, href: `mailto:${links.email}` });
-	if (profile.phone) contact.push({ label: profile.phone, href: `tel:${profile.phone.replace(/[^\d+]/g, '')}` });
+	if (profile.phone) contact.push({ label: profile.phone, href: telHref(profile.phone) });
 	for (const key of ['site', 'github', 'linkedin'] as const) {
 		if (links[key]) contact.push({ label: stripScheme(links[key]), href: links[key] });
 	}

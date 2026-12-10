@@ -63,3 +63,9 @@ export interface Corpus {
 }
 
 export const corpus = career as unknown as Corpus;
+
+/** tel: href for a US number written any way ("203.767.1098", "+1 203…"). */
+export function telHref(phone: string): string {
+	const digits = phone.replace(/\D/g, '');
+	return `tel:+${digits.length === 10 ? `1${digits}` : digits}`;
+}

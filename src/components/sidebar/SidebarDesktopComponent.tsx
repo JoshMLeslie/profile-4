@@ -1,4 +1,5 @@
 import { Link } from 'react-router';
+import { telHref } from '../../career/corpus.ts';
 import { contact, jobsSection, volunteeringSection } from '../../career/sidebar.ts';
 import CaseStudySections from '../../data/sidebar/sidebar-data.json';
 import ExternalLinkData from '../../data/sidebar/sidebar-external-links.json';
@@ -12,7 +13,7 @@ const SidebarDesktopComponent: React.FC = () => {
 				<h1>Josh M Leslie</h1>
 				{contact.phone && (
 					<h2>
-						<a href={`tel:+1${contact.phone.replace(/\D/g, '')}`}>{contact.phone}</a>
+						<a href={telHref(contact.phone)}>{contact.phone}</a>
 					</h2>
 				)}
 				{contact.email && (

@@ -1,7 +1,8 @@
 import React from 'react';
 import ResumeDocument from '../resume/ResumeDocument.tsx';
 
-const PDF = '/josh-leslie-resume.pdf';
+// Versioned per build so the CDN can't keep serving the previous deploy's PDF.
+const PDF = `/josh-leslie-resume.pdf?v=${__BUILD_ID__}`;
 
 /**
  * The résumé, rendered from the same career corpus the MCP server serves. The

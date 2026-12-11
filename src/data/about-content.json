@@ -261,7 +261,11 @@
 		},
 		{
 			"tag": "p-end",
-			"text": " as a Senior Fullstack Engineer, doing growth engineering on seller-facing web experiences: search visibility first, then the experimentation and measurement platform behind onboarding and sign-in. I started out remote, and in November I moved to Seattle to work from the office."
+			"text": " as a Senior Fullstack Engineer, doing growth engineering on seller-facing web experiences: search visibility first, then the experimentation and measurement platform behind onboarding and sign-in. I started out remote, then rushed over to Seattle in November to work from the office."
+		},
+		{
+			"tag": "p",
+			"text": "My girlfriend and I settled in Queen Anne. We've eaten a lot of good food, seen the sights, and gotten two cats. Trucking along."
 		}
 	],
 	"corporate": [
@@ -526,7 +530,11 @@
 		},
 		{
 			"tag": "p-end",
-			"text": " in the capacity of Senior Fullstack Engineer, driving growth engineering for seller-facing web experiences across search visibility, experimentation, and measurement. The engagement commenced in a remote capacity, followed by an on-site transition to the Seattle office in November."
+			"text": " in the capacity of Senior Fullstack Engineer, driving growth engineering for seller-facing web experiences across search visibility, experimentation, and measurement. The engagement commenced in a remote capacity, followed by an expedited on-site transition to the Seattle office in November."
+		},
+		{
+			"tag": "p",
+			"text": "Upon relocation, my partner and I established residence in the Queen Anne neighborhood. Subsequent activities have included a thorough review of the local culinary offerings, completion of standard regional sightseeing, and the onboarding of two cats. Operations are proceeding as planned."
 		}
 	],
 	"absurdist": [
@@ -791,7 +799,11 @@
 		},
 		{
 			"tag": "p-end",
-			"text": " ecosystem as Senior Fullstack Engineer, architecting growth-engineering synergies across seller-facing web experience verticals with end-to-end experimentation and measurement platform optimization frameworks. The engagement launched under a fully distributed, remote-first delivery model before a Q4 colocation pivot to Seattle-based office infrastructure."
+			"text": " ecosystem as Senior Fullstack Engineer, architecting growth-engineering synergies across seller-facing web experience verticals with end-to-end experimentation and measurement platform optimization frameworks. The engagement launched under a fully distributed, remote-first delivery model before an accelerated Q4 colocation pivot to Seattle-based office infrastructure."
+		},
+		{
+			"tag": "p",
+			"text": "Post-relocation, my partner and I co-located residential operations in the Queen Anne market, executing an end-to-end culinary discovery roadmap alongside a full-funnel sightseeing initiative. Household headcount was subsequently scaled by two feline stakeholders. Momentum remains on track."
 		}
 	]
 }

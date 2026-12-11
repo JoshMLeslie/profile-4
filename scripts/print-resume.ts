@@ -162,7 +162,10 @@ try {
 	// A render error still prints, just blank; don't ship that.
 	const { size } = await stat(OUT);
 	if (size < MIN_BYTES) throw new Error(`printed PDF is only ${size} bytes; the résumé likely failed to render`);
-	console.log(`printed ${url} → dist/josh-leslie-resume.pdf (${Math.round(size / 1024)} KB) with ${chrome ? 'Chrome' : 'Firefox'}`);
+	// Each page object carries "/Type /Page"; the page tree is "/Type /Pages".
+	const pages = (await readFile(OUT)).toString('latin1').match(/\/Type\s*\/Page(?!s)/g)?.length ?? 0;
+	if (pages > 2) console.warn(`WARNING: the résumé printed to ${pages} pages; trim résumé lines in the corpus or tighten print spacing`);
+	console.log(`printed ${url} → dist/josh-leslie-resume.pdf (${pages} pages, ${Math.round(size / 1024)} KB) with ${chrome ? 'Chrome' : 'Firefox'}`);
 } finally {
 	server.close();
 }

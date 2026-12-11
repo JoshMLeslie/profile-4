@@ -215,9 +215,25 @@ $accent: #23475e;
 }
 
 @media print {
+	// A touch tighter than on screen: two pages is the target, and a line or
+	// two of spill onto a third page reads as padding.
 	.resume-doc {
 		max-width: none;
 		padding: 0;
 		box-shadow: none;
+		font-size: 10.2pt;
+		line-height: 1.27;
+
+		.resume-section {
+			margin-top: 9pt;
+		}
+
+		.resume-entry + .resume-entry {
+			margin-top: 5pt;
+		}
+
+		li {
+			margin-top: 1pt;
+		}
 	}
 }

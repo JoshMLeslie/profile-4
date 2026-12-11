@@ -61,6 +61,8 @@ const LEVEL_ORDER = ['expert', 'advanced', 'working'];
 function roles(corpus: Corpus, category: Experience['category']): ResumeEntry[] {
 	return corpus.experience
 		.filter((e) => e.category === category)
+		// Reverse-chronological: current roles first, then by end, then by start.
+		.sort((a, b) => (b.end ?? '9999').localeCompare(a.end ?? '9999') || b.start.localeCompare(a.start))
 		.map((e) => ({
 			id: e.id,
 			heading: e.title,

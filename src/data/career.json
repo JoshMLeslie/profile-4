@@ -1,7 +1,7 @@
 {
 	"build": {
-		"sha": "325dcb0c",
-		"version": "1.10.0+2026-12-10.325dcb0c"
+		"sha": "1608eaf6",
+		"version": "1.10.0+2026-12-10.1608eaf6"
 	},
 	"profile": {
 		"id": "profile",
@@ -126,9 +126,9 @@
 				},
 				{
 					"id": "opendoor-edge-infra",
-					"text": "Built and shipped Hosted Projects, Opendoor's internal static hosting platform — a Cloudflare Worker that turns a dropped folder into a shareable URL behind company SSO in seconds, on the observation that the cost of building something collapsed while the cost of handing someone a link to it did not. It has passed 1,100 projects from more than 150 internal authors, and the public writeup is mine.",
-					"resume": "Built Hosted Projects, an internal platform that turns a dropped folder into a shareable link behind company sign-in: 1,100+ projects from 150+ authors.",
-					"metric": "1,100+ projects, 150+ internal authors",
+					"text": "Built and shipped Hosted Projects, Opendoor's internal static hosting platform — a Cloudflare Worker that turns a dropped folder into a shareable URL behind company SSO in seconds, on the observation that the cost of building something collapsed while the cost of handing someone a link to it did not. It has passed 2,500 projects from more than 150 internal authors, and the public writeup is mine.",
+					"resume": "Built Hosted Projects, an internal platform that turns a dropped folder into a shareable link behind company sign-in: 2,500+ projects from 150+ authors.",
+					"metric": "2,500+ projects, 150+ internal authors",
 					"skills": [
 						"cloudflare-workers",
 						"typescript",
@@ -1409,7 +1409,7 @@
 			"start": "2026-03",
 			"end": null,
 			"blurb": "Opendoor's internal static hosting platform: drag a folder onto a page, get a URL behind company SSO, live within seconds.",
-			"detail": "Built on a Cloudflare Worker with R2 for objects, Workers KV for metadata, Hono for routing, and Cloudflare Access for auth, so an employee with a self-contained HTML file gets a shareable internal link instead of a deployment project. The problem it answers is that the cost of building a thing collapsed while the cost of giving somebody a link to it did not move at all. Grew to 1,100+ projects from 150+ internal authors. Later work turned it into a platform rather than a file host: a single-source-of-truth spine generating an OpenAPI document and typed client from one schema definition, guarded by a bidirectional drift test that fails if a live route is undocumented or the spec documents a route that does not exist; a data-warehouse connector that arrived through security review — a reflected XSS, a content-security-policy regression, and paginated queries silently returning only the first partition — and shipped hardened behind a capability-scoped CSP with a locked egress surface; PKCE authorization; and MCP tooling so agents can work against the platform directly. Then governance: served pages read Google Sheets as the viewing user, with each sheet bound exclusively to one project and credentials held only in Worker custody; an audit trail records which authorization branch granted every request; and access policy moved out of the admin UI into checked-in files, launched company-wide as Governance for Projects.",
+			"detail": "Built on a Cloudflare Worker with R2 for objects, Workers KV for metadata, Hono for routing, and Cloudflare Access for auth, so an employee with a self-contained HTML file gets a shareable internal link instead of a deployment project. The problem it answers is that the cost of building a thing collapsed while the cost of giving somebody a link to it did not move at all. Grew to 2,500+ projects from 150+ internal authors. Later work turned it into a platform rather than a file host: a single-source-of-truth spine generating an OpenAPI document and typed client from one schema definition, guarded by a bidirectional drift test that fails if a live route is undocumented or the spec documents a route that does not exist; a data-warehouse connector that arrived through security review — a reflected XSS, a content-security-policy regression, and paginated queries silently returning only the first partition — and shipped hardened behind a capability-scoped CSP with a locked egress surface; PKCE authorization; and MCP tooling so agents can work against the platform directly. Then governance: served pages read Google Sheets as the viewing user, with each sheet bound exclusively to one project and credentials held only in Worker custody; an audit trail records which authorization branch granted every request; and access policy moved out of the admin UI into checked-in files, launched company-wide as Governance for Projects.",
 			"url": "https://www.opendoor.com/articles/now-youre-hosting-with-projects",
 			"repo": null,
 			"skills": [

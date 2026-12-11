@@ -1,7 +1,7 @@
 {
 	"build": {
-		"sha": "268074f9",
-		"version": "1.10.0+2026-12-10.268074f9"
+		"sha": "b73a6d45",
+		"version": "1.10.0+2026-12-10.b73a6d45"
 	},
 	"profile": {
 		"id": "profile",
@@ -1075,15 +1075,15 @@
 			"org": "Philadelphia Community Wireless",
 			"title": "Volunteer",
 			"location": "Philadelphia, PA",
-			"start": "2024-12",
-			"end": null,
+			"start": "2025-01",
+			"end": "2025-08",
 			"category": "volunteer",
 			"summary": "Free public WiFi for low-income and unhoused residents — website development plus installation and configuration of network hardware.",
 			"highlights": [
 				{
 					"id": "pcw-map",
 					"text": "Developed and maintained an interactive mapping system visualizing network coverage, deployed access points, and demographic data, letting users identify coverage gaps and target future deployments.",
-					"resume": "Builds and maintains an interactive coverage map that layers access points over census data to target free Wi-Fi where it's needed most.",
+					"resume": "Built and maintained an interactive coverage map that layered access points over census data to target free Wi-Fi where it was needed most.",
 					"metric": null,
 					"skills": [
 						"data-visualization",
@@ -1282,10 +1282,10 @@
 		{
 			"id": "pcw-map",
 			"name": "Community wireless coverage map",
-			"status": "active",
+			"status": "complete",
 			"role": "Volunteer developer",
-			"start": "2024-12",
-			"end": null,
+			"start": "2025-01",
+			"end": "2025-08",
 			"blurb": "Interactive map of deployed wireless hardware layered against census data, used to find coverage gaps in Philadelphia.",
 			"detail": "Visualizes network coverage and deployed access points alongside neighborhood demographics such as income level, so organizers can see which areas most need free WiFi access. Built to stay legible for community organizers and technical contributors alike rather than assuming a GIS background. In April 2025 also mapped the 72 project sites of the City's Rebuild program — recreation centers, libraries, playgrounds, and parks — from the list phila.gov publishes.",
 			"url": "https://phillycommunitywireless.org/",

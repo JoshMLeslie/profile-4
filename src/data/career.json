@@ -1,4 +1,8 @@
 {
+	"build": {
+		"sha": "d5cca0bf",
+		"version": "1.10.0+2026-12-10.d5cca0bf"
+	},
 	"profile": {
 		"id": "profile",
 		"name": "Joshua M. Leslie",
@@ -667,8 +671,8 @@
 			"id": "munode",
 			"org": "muNode.dev",
 			"title": "Co-Founder",
-			"location": "Philadelphia, PA",
-			"start": "2020-01",
+			"location": "Remote",
+			"start": "2020-06",
 			"end": "2025-03",
 			"category": "professional",
 			"summary": "Co-founded a Web3 gateway platform built around privacy and personal data ownership.",
@@ -804,7 +808,7 @@
 			"title": "Software Engineer",
 			"location": "San Francisco, CA",
 			"start": "2020-11",
-			"end": "2021-11",
+			"end": "2021-10",
 			"category": "professional",
 			"summary": "Scalable, secure software for digital training and connected ecosystems, serving enterprise and government clients.",
 			"highlights": [
@@ -870,6 +874,7 @@
 			"start": "2020-03",
 			"end": "2021-03",
 			"category": "professional",
+			"volunteerFirst": true,
 			"summary": "Global COVID-19 response effort connecting citizens, manufacturers, and healthcare providers — grew from volunteer group to funded coalition.",
 			"highlights": [
 				{
@@ -920,9 +925,9 @@
 			"title": "User Interface Engineer",
 			"location": "New York, NY",
 			"start": "2020-01",
-			"end": "2020-12",
+			"end": "2020-11",
 			"category": "professional",
-			"summary": "Secure, accessible interfaces for internal and public-facing financial tools, working alongside economists, analysts, and security teams. Maintained confidential security clearance.",
+			"summary": "Secure, accessible interfaces for internal and public-facing financial tools, working alongside economists, analysts, and security teams. Worked as a contractor and held a base-level security clearance.",
 			"highlights": [
 				{
 					"id": "nyfed-modernization",
@@ -975,16 +980,16 @@
 			"title": "Software Engineer",
 			"location": "New York, NY",
 			"start": "2019-06",
-			"end": "2020-01",
+			"end": "2019-12",
 			"teamSize": 8,
 			"category": "professional",
-			"summary": "Frontend developer on the Time team — five developers, two QA, and a manager owning roughly a third of the codebase, an estimated 300,000+ lines, for time tracking and workforce management.",
+			"summary": "Frontend developer on the Time team — five developers, two QA, and a manager owning roughly a third of a 350,000-line codebase for time tracking and workforce management.",
 			"highlights": [
 				{
 					"id": "adp-payroll",
-					"text": "Maintained and enhanced payroll and time/clock systems using Angular, TypeScript, and jQuery, serving thousands of users across an estimated 300,000+ lines of code.",
+					"text": "Maintained and enhanced payroll and time/clock systems using Angular, TypeScript, and jQuery, serving thousands of users in a 350,000-line codebase.",
 					"resume": "Maintained and enhanced payroll and time-clock systems serving thousands of users (Angular, TypeScript).",
-					"metric": "300,000+ lines of code (estimate); ~1/3 of the codebase",
+					"metric": "350,000-line codebase; the team owned ~1/3",
 					"skills": [
 						"angular",
 						"typescript",
@@ -1038,7 +1043,7 @@
 			"title": "Frontend Engineer",
 			"location": "New York, NY",
 			"start": "2018-06",
-			"end": "2019-06",
+			"end": "2019-05",
 			"category": "professional",
 			"summary": "Frontend engineer at a cybersecurity company, on its software products and its internal security, governance, risk, and compliance work.",
 			"highlights": [
@@ -1137,7 +1142,8 @@
 			"location": "Oakland, CA",
 			"start": "2021-03",
 			"end": "2023-06",
-			"category": "volunteer",
+			"category": "professional",
+			"volunteerFirst": true,
 			"summary": "Started as a volunteer leading the machinist shop, then became a part-time Steward managing 'Dirty Fab' — the woodshop, machinist shop, and laser cutter studio — for a membership of over 150.",
 			"highlights": [
 				{
@@ -1254,7 +1260,7 @@
 			"name": "muNode Web3 gateway",
 			"status": "inactive",
 			"role": "Co-founder, architect",
-			"start": "2020-01",
+			"start": "2020-06",
 			"end": "2025-03",
 			"blurb": "A Web3 gateway platform built around privacy and personal data ownership.",
 			"detail": "Blockchain integration across Ethereum networks, with µDNS resolving µDomains, Solid Pods for user-owned data management, and decentralized µApplications running against them. The through-line was giving people a gateway to decentralized services without surrendering custody of their own data.",
@@ -1639,9 +1645,9 @@
 			"status": "inactive",
 			"role": "Frontend developer",
 			"start": "2019-06",
-			"end": "2020-01",
-			"blurb": "Angular and TypeScript interfaces for payroll and time/clock systems, serving thousands of users across a codebase of an estimated 300,000+ lines.",
-			"detail": "Maintained and enhanced the payroll and time/clock surface in Angular, TypeScript, and jQuery — an estimated 300,000+ lines, roughly a third of the codebase, serving thousands of users. The interfaces ran against backend payroll systems for accurate calculation of hours, overtime, and paid leave, with real-time form validation and error handling to reduce payroll discrepancies. Reliability and compliance were held by rigorous testing with Jasmine, Jest, and ShallowRender.",
+			"end": "2019-12",
+			"blurb": "Angular and TypeScript interfaces for payroll and time/clock systems, serving thousands of users in a 350,000-line codebase.",
+			"detail": "Maintained and enhanced the payroll and time/clock surface in Angular, TypeScript, and jQuery — roughly a third of a 350,000-line codebase, serving thousands of users. The interfaces ran against backend payroll systems for accurate calculation of hours, overtime, and paid leave, with real-time form validation and error handling to reduce payroll discrepancies. Reliability and compliance were held by rigorous testing with Jasmine, Jest, and ShallowRender.",
 			"url": null,
 			"repo": null,
 			"skills": [
@@ -1663,7 +1669,7 @@
 			"status": "inactive",
 			"role": "Frontend developer",
 			"start": "2019-06",
-			"end": "2020-01",
+			"end": "2019-12",
 			"blurb": "Performance audits and virtualized list rendering that cut load times for clients with extensive workforce data.",
 			"detail": "Performance audits across the frontend located where load time was going, and the refactors that followed cut it. Clients with extensive workforce data were the pressure case, so list rendering moved to virtualized components. The work sat on the same Angular time and payroll surface the team owned.",
 			"url": null,
@@ -1685,7 +1691,7 @@
 			"status": "inactive",
 			"role": "Lead engineer",
 			"start": "2020-11",
-			"end": "2021-11",
+			"end": "2021-10",
 			"blurb": "A scheduling application for planning job fair and convention demos, delivered through a containerized pipeline and a shared component library.",
 			"detail": "Led engineering on a scheduling application for job fair and convention demo planning, built in Angular and TypeScript with Material UI and Bootstrap. Delivery was containerized with Docker and deployed to Google Cloud through Rancher. A Storybook component library backed the interface.",
 			"url": null,
@@ -1711,7 +1717,7 @@
 			"status": "inactive",
 			"role": "Contributing engineer",
 			"start": "2020-11",
-			"end": "2021-11",
+			"end": "2021-10",
 			"blurb": "Front-end work on immersive AR/VR training platforms for enterprise and government users, integrated with backend services for real-time interaction.",
 			"detail": "Contributed to immersive AR/VR training platforms, integrating front-end interfaces with backend services for real-time interaction. Security and compliance updates targeted DoD and enterprise requirements, covering user authentication and data protection workflows.",
 			"url": null,
@@ -1781,7 +1787,7 @@
 			"status": "inactive",
 			"role": "Lead UI engineer",
 			"start": "2020-01",
-			"end": "2020-12",
+			"end": "2020-11",
 			"blurb": "Interface modernization of internal Bank websites, carried from stakeholder requirements and wireframes through responsive implementation.",
 			"detail": "Led the UI modernization of internal websites, rebuilt with Angular and TypeScript over Bootstrap, Material UI, and jQuery, with responsive design throughout. Requirements were gathered directly from stakeholders and translated into InVision wireframes before implementation. Styling stayed in CSS and LESS and held to the existing brand. The work ran alongside economists, analysts, and security teams.",
 			"url": null,
@@ -1807,7 +1813,7 @@
 			"status": "inactive",
 			"role": "Designer and developer",
 			"start": "2020-01",
-			"end": "2020-12",
+			"end": "2020-11",
 			"blurb": "Interactive charts and dashboards that turned large economic datasets into readable views for policymakers and the public.",
 			"detail": "Designed and implemented the interactive visualizations attached to economic reports, taking large datasets into dynamic charts and dashboards. The same views served policymakers and a public audience, so accessibility was part of the delivery rather than a later pass. Built in Angular, working alongside economists, analysts, and security teams.",
 			"url": null,

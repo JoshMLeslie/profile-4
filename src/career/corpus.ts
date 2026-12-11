@@ -19,6 +19,8 @@ export interface Experience {
 	start: string;
 	end: string | null;
 	category: 'professional' | 'volunteer';
+	/** Paid role that began as volunteer work; also listed under Volunteering. */
+	volunteerFirst?: boolean;
 	highlights: Highlight[];
 }
 
@@ -56,6 +58,8 @@ export interface Profile {
 }
 
 export interface Corpus {
+	/** The resume-mcp commit that served this snapshot (see scripts/sync-career.ts). */
+	build?: { sha?: string; version?: string };
 	profile: Profile;
 	experience: Experience[];
 	projects: Project[];

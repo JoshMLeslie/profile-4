@@ -48,7 +48,8 @@ function dateText(e: Experience): string {
 
 function entries(category: Experience['category']): SidebarEntry[] {
 	return corpus.experience
-		.filter((e) => e.category === category)
+		// Paid roles that began as volunteering show in both lists.
+		.filter((e) => e.category === category || (category === 'volunteer' && e.volunteerFirst))
 		// Newest start first; corpus order follows end dates, which put a
 		// long-running side venture between two later jobs.
 		.sort((a, b) => months(b.start) - months(a.start))

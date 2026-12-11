@@ -1,7 +1,7 @@
 {
 	"build": {
-		"sha": "d5cca0bf",
-		"version": "1.10.0+2026-12-10.d5cca0bf"
+		"sha": "268074f9",
+		"version": "1.10.0+2026-12-10.268074f9"
 	},
 	"profile": {
 		"id": "profile",
@@ -93,7 +93,6 @@
 				{
 					"id": "opendoor-listing-video",
 					"text": "Built listing video end to end, upload to playback, with a reel playing on staging inside four working days: presigned uploads with storage-enforced content length, deterministic asset IDs frozen by golden-vector tests, an internal uploader app, and the property-page player behind a listing-grained experiment, with a mutually exclusive media-slot registry so no listing sits in two media tests at once. Served through a two-rung media-transform ladder — 6.2× smaller on mobile — with deferred preloading keeping LCP identical to the control arm. Caught before the flag went on that exposures were landing on a grain the readout could not join: correct arms, a playing video, and zero rows on every metric.",
-					"resume": "Built listing video end to end, upload to playback, playing on staging in four working days; mobile media 6.2× smaller with largest contentful paint unchanged against control.",
 					"metric": "6.2× smaller on mobile; LCP unchanged vs. control; upload to playback in four working days",
 					"skills": [
 						"typescript",
@@ -1041,11 +1040,11 @@
 			"id": "digital-minion",
 			"org": "Digital Minion",
 			"title": "Frontend Engineer",
-			"location": "New York, NY",
+			"location": "Remote",
 			"start": "2018-06",
 			"end": "2019-05",
 			"category": "professional",
-			"summary": "Frontend engineer at a cybersecurity company, on its software products and its internal security, governance, risk, and compliance work.",
+			"summary": "Remote frontend engineer at a Bay Area cybersecurity company, on its software products and its internal security, governance, risk, and compliance work.",
 			"highlights": [
 				{
 					"id": "digital-minion-client-tool",

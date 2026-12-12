@@ -8,6 +8,11 @@
 				"url": "rro",
 				"name": "RRO",
 				"dateText": "2025.02"
+			},
+			{
+				"url": "driverless-2017",
+				"name": "Driverless NYC",
+				"dateText": "2017.05"
 			}
 		]
 	}

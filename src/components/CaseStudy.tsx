@@ -10,6 +10,7 @@ interface CaseStudyImageDatum {
 	text?: string; // injected into buttons alike "Expand CONTENT image" / "Open CONTENT image in new tab"
 	hideExpand?: boolean;
 	hideNewTab?: boolean;
+	expanded?: boolean; // starts open; use for at most one opener image
 }
 type CaseStudyDatum =
 	| {
@@ -24,8 +25,8 @@ type CaseStudyDatum =
 
 const CaseStudyImage: React.FC<
 	Omit<CaseStudyImageDatum, 'type'> & {caseStudyImageUrl: string}
-> = ({caseStudyImageUrl, hideExpand, hideNewTab, text}) => {
-	const [height, setHeight] = useState<'auto' | number>(0);
+> = ({caseStudyImageUrl, expanded, hideExpand, hideNewTab, text}) => {
+	const [height, setHeight] = useState<'auto' | number>(expanded ? 'auto' : 0);
 	const toggleHeight = () => setHeight((h) => (h === 0 ? 'auto' : 0));
 
 	return (
@@ -38,7 +39,7 @@ const CaseStudyImage: React.FC<
 				)}
 				{!hideExpand && (
 					<button type="button" onClick={toggleHeight}>
-						Expand {text} image
+						{height === 0 ? 'Expand' : 'Collapse'} {text} image
 					</button>
 				)}
 			</div>
@@ -162,6 +163,11 @@ const CaseStudyComponent: React.FC = () => {
 					{...data}
 				/>
 			))}
+			<p className="case-study-notice">
+				All trademarks, logos, and copyrighted material shown here are the property of
+				their respective owners, and appear for commentary and critique. No affiliation or
+				endorsement is implied.
+			</p>
 		</div>
 	);
 };

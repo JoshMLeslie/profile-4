@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { heading, nearestIndex, pathLength, pointAlong, rideDurations, rideKeyframes, TIMING } from './motion.ts';
+import { heading, nearestIndex, pathLength, pointAlong, rideDurations, rideKeyframes, rideMs, TIMING, tripScale } from './motion.ts';
 
 const P = (x: number, y: number) => ({ x, y });
 
@@ -67,6 +67,16 @@ describe('rideKeyframes', () => {
 		assert.equal(offsets.at(-1), 1);
 	});
 
+	it('eases from and to a parked heading on the first and last segments', () => {
+		// Station (trunk) to loop corner to an item, starting and ending upright.
+		const frames = rideKeyframes([P(38, 0), P(62, 24), P(62, 124)], 90, 90);
+		assert.match(String(frames[0].transform), /rotate\(90deg\)/); // leaves upright, turns to 45° along the diagonal
+		assert.match(String(frames[1].transform), /rotate\(45deg\)/); // at the corner
+		assert.match(String(frames.at(-1)!.transform), /rotate\(90deg\)/);
+		const back = rideKeyframes([P(62, 124), P(62, 24), P(38, 0)], 90, 90);
+		assert.match(String(back.at(-1)!.transform), /rotate\(90deg\)/); // merges onto the trunk upright
+	});
+
 	it('holds still for a ride with one point', () => {
 		const frames = rideKeyframes([P(10, 10)], 45);
 		assert.equal(frames.length, 2);
@@ -91,5 +101,18 @@ describe('pointAlong', () => {
 describe('nearestIndex', () => {
 	it('picks the closest candidate', () => {
 		assert.equal(nearestIndex(P(38, 61), [P(38, 0), P(38, 60), P(38, 120)]), 1);
+	});
+});
+
+describe('tripScale and rideMs', () => {
+	it('leave a short trip at cruising speed', () => {
+		assert.equal(tripScale([[P(0, 0), P(0, 200)]]), 1);
+		assert.equal(rideMs([P(0, 0), P(0, 180)]), 200);
+	});
+	it('scale a long trip so its rides sum to the cap', () => {
+		const rides = [[P(0, 0), P(0, 900)], [P(0, 0), P(0, 900)]];
+		const scale = tripScale(rides);
+		const total = rides.reduce((sum, r) => sum + rideMs(r, scale), 0);
+		assert.ok(Math.abs(total - TIMING.maxTripMs) < 1e-9);
 	});
 });

@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router';
 import './sidebar.scss';
-import SidebarDesktopComponent from './SidebarDesktopComponent';
+import Rail from '../../rail/Rail.tsx';
 
 /**
  * One markup for every width. On wide screens it is the sidebar; under the
@@ -38,12 +38,14 @@ const SidebarComponent: React.FC = () => {
 					ref={openRef}
 					id="open-button"
 					aria-expanded={open}
-					aria-controls="sidebar-container"
+					aria-controls="site-rail"
 					onClick={handleOpenClick}
 				>
 					Nav
 				</button>
-				<SidebarDesktopComponent />
+				<div id="site-rail">
+					<Rail />
+				</div>
 				<footer>
 					<button onClick={() => setOpen(false)}>Hide</button>
 				</footer>

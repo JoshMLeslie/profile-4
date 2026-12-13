@@ -1,0 +1,412 @@
+// The rail: one trunk line, pinned page stations, collapsible section
+// sub-rails, pinned Contact and MCP stops, and the car. Geometry lives in
+// custom properties because train.ts reads them to place the car.
+.rail {
+	--rail-trunk-x: 38px;
+	--rail-loop-x: 62px; // 24px right of the trunk: a 45° jog
+	--rail-jog: 24px;
+	--rail-station-h: 36px;
+	--rail-page-h: 32px;
+	--rail-item-h: 30px;
+
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	width: 100%;
+	background: var(--bg);
+	color: var(--ink);
+	overflow: hidden;
+
+	:where(ul) {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+}
+
+.rail-trunk {
+	position: absolute;
+	z-index: 0;
+	left: calc(var(--rail-trunk-x) - 2.5px);
+	top: 12px;
+	bottom: 14px;
+	width: 5px;
+	background: var(--trunk);
+	filter: var(--trunk-glow);
+	pointer-events: none;
+
+	// Terminal bars at both ends of the line.
+	&::before,
+	&::after {
+		content: '';
+		position: absolute;
+		left: -5.5px;
+		width: 16px;
+		height: 5px;
+		border-radius: 2.5px;
+		background: var(--trunk);
+	}
+	&::before {
+		top: -2px;
+	}
+	&::after {
+		bottom: -2px;
+	}
+}
+
+// ---- rows ----------------------------------------------------------------
+
+.rail-row {
+	position: relative;
+	z-index: 1;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	width: 100%;
+	margin: 0;
+	padding: 0 20px 0 56px;
+	border: 0;
+	border-radius: 0;
+	background: none;
+	color: var(--soft);
+	font: 500 14px/1 futura, sans-serif;
+	letter-spacing: 0.02em;
+	text-align: left;
+	text-decoration: none;
+	cursor: pointer;
+	transition: background-color 0.15s ease, color 0.18s ease;
+
+	&:hover {
+		background: var(--hover);
+		color: var(--head);
+	}
+	&:focus-visible {
+		outline: 2px solid var(--accent);
+		outline-offset: -2px;
+	}
+	&[aria-current='page'] {
+		color: var(--accent);
+		font-weight: 700;
+	}
+}
+
+.rail-page {
+	height: var(--rail-page-h);
+}
+
+.rail-label {
+	display: flex;
+	align-items: baseline;
+	gap: 8px;
+	min-width: 0;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.rail-station {
+	height: var(--rail-station-h);
+
+	.rail-label {
+		font: 700 12px/1 futura, sans-serif;
+		letter-spacing: 0.16em;
+		text-transform: uppercase;
+	}
+	.rail-count {
+		font-weight: 500;
+		letter-spacing: 0.06em;
+		color: var(--muted);
+	}
+	.rail-tag {
+		align-self: center;
+		padding: 2px 4px 1px;
+		border: 1px solid var(--accent);
+		border-radius: 3px;
+		font: 700 8.5px/1 futura, sans-serif;
+		letter-spacing: 0.16em;
+		color: var(--accent);
+	}
+}
+
+.rail-section.open > .rail-station .rail-label {
+	color: var(--head);
+}
+
+.rail-toggle {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex: none;
+	width: 22px;
+	height: 22px;
+	margin-left: auto;
+	border: 1px solid var(--hair2);
+	border-radius: 50%;
+	color: var(--ink);
+
+	svg {
+		width: 9px;
+		height: 9px;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 1.5;
+	}
+	.open > .rail-station & {
+		border-color: var(--accent);
+		color: var(--accent);
+	}
+	.rail-station:hover & {
+		border-color: var(--accent);
+	}
+}
+
+.rail-static {
+	cursor: default;
+	&:hover {
+		background: none;
+	}
+}
+
+.rail-item {
+	height: var(--rail-item-h);
+	padding-left: calc(var(--rail-loop-x) + 16px);
+	font-size: 13px;
+	justify-content: space-between;
+}
+
+.rail-date {
+	flex: none;
+	font: 400 14.5px/1 garamond, serif;
+	color: var(--muted);
+	font-variant-numeric: oldstyle-nums tabular-nums;
+}
+
+.rail-ext {
+	flex: none;
+	color: var(--muted);
+	font-size: 12px;
+}
+
+// ---- dots: drawn in the rows, so they never drift from the text ----------
+
+.rail-ring,
+.rail-station-ring,
+.rail-dot {
+	position: absolute;
+	z-index: 2;
+	box-sizing: border-box;
+	border-radius: 50%;
+	background: var(--bg);
+	pointer-events: none;
+}
+
+.rail-ring {
+	left: calc(var(--rail-trunk-x) - 8.5px);
+	top: calc(50% - 8.5px);
+	width: 17px;
+	height: 17px;
+	border: 3px solid var(--ring);
+}
+
+.rail-station-ring {
+	left: calc(var(--rail-trunk-x) - 10px);
+	top: calc(50% - 10px);
+	width: 20px;
+	height: 20px;
+	border: 3.5px solid var(--ring);
+}
+
+.rail-dot {
+	left: calc(var(--rail-loop-x) - 5px);
+	top: calc(50% - 5px);
+	width: 10px;
+	height: 10px;
+	border: 2px solid var(--dot-stroke);
+}
+
+// ---- sub-rails -------------------------------------------------------------
+
+.rail-loop {
+	position: relative;
+	// The loop's line: down from the entry corner to the exit corner.
+	&::before {
+		content: '';
+		position: absolute;
+		left: calc(var(--rail-loop-x) - 1.25px);
+		top: 6px;
+		bottom: var(--rail-jog);
+		width: 2.5px;
+		background: var(--loop);
+	}
+
+	ul {
+		padding: 14px 0 22px;
+	}
+}
+
+// The 45° corners joining a loop to the trunk: in from the station's center,
+// out at the bottom back onto the trunk.
+.rail-jog {
+	position: absolute;
+	left: var(--rail-trunk-x);
+	width: var(--rail-jog);
+	height: var(--rail-jog);
+	overflow: visible;
+	pointer-events: none;
+
+	path {
+		fill: none;
+		stroke: var(--loop);
+		stroke-width: 2.5;
+		stroke-linecap: round;
+	}
+}
+.rail-jog-in {
+	top: calc(var(--rail-station-h) / -2);
+}
+.rail-jog-out {
+	bottom: 0;
+}
+
+// Closed: no height, out of sight. train.ts animates the height between states.
+.rail-section:not(.open) > .rail-loop {
+	height: 0;
+	overflow: hidden;
+	visibility: hidden;
+}
+
+// ---- regions ---------------------------------------------------------------
+
+.rail-pages {
+	position: relative;
+	flex: none;
+	padding: 14px 0 10px;
+
+	&::after {
+		content: '';
+		position: absolute;
+		left: 54px;
+		right: 20px;
+		bottom: 0;
+		border-top: 1px solid var(--hair2);
+	}
+}
+
+.rail-middle {
+	position: relative;
+	flex: 1 1 auto;
+	min-height: 0;
+	padding: 8px 0;
+	overflow-y: auto;
+	overflow-x: hidden;
+	// The swap measures before and after; the browser mustn't shift the scroll in between.
+	overflow-anchor: none;
+	scrollbar-width: thin;
+}
+
+.rail-bottom {
+	position: relative;
+	flex: none;
+	padding: 8px 0 22px;
+
+	&::before {
+		content: '';
+		position: absolute;
+		left: 54px;
+		right: 20px;
+		top: 0;
+		border-top: 1px solid var(--hair2);
+	}
+
+	.rail-item {
+		height: 24px;
+	}
+	.rail-loop ul {
+		padding: 12px 0 18px;
+	}
+}
+
+.rail-mcp {
+	align-items: flex-start;
+	height: auto;
+	padding-top: 6px;
+	padding-bottom: 6px;
+
+	.rail-ring {
+		top: 9px;
+	}
+}
+
+.rail-mcp-text {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+.rail-mcp-q {
+	font: 500 13px/22px futura, sans-serif;
+	color: var(--soft);
+}
+.rail-mcp-how {
+	font: italic 400 15.5px/20px garamond, serif;
+	color: var(--muted);
+
+	// index.css sets Futura on every element; the nowrap span must inherit instead.
+	* {
+		font: inherit;
+	}
+}
+.rail-mcp-url {
+	font: 500 12.5px/18px futura, sans-serif;
+	color: var(--accent);
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 3px;
+}
+
+// ---- the car ---------------------------------------------------------------
+
+.rail-car-layer {
+	position: absolute;
+	inset: 0;
+	z-index: 5;
+	pointer-events: none;
+}
+
+.rail-car {
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 30px;
+	height: 16px;
+	margin: -8px 0 0 -15px; // transforms place its center
+	box-sizing: border-box;
+	border: 2px solid var(--car-border);
+	border-radius: 8px;
+	background: linear-gradient(180deg, #fbfcfd 0%, #d6d9de 38%, #a9aeb6 62%, #868b93 100%);
+	box-shadow: var(--car-shadow);
+	opacity: 0;
+	transition: opacity 0.2s ease;
+
+	&.placed {
+		opacity: 1;
+	}
+}
+
+// ---- utilities -------------------------------------------------------------
+
+.visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+.nowrap {
+	white-space: nowrap;
+}

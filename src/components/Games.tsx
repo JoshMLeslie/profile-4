@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useNavigationType, useSearchParams } from 'react-router';
 import { gameHref, games, type Game } from '../rail/model.ts';
+import { useHydrated } from '../use/use-hydrated.ts';
 import './games.scss';
 
 /** How long the loading screen shows before the game's tab opens. Browsers only
@@ -55,7 +56,8 @@ const GameLaunch: React.FC<{ game: Game }> = ({ game }) => {
 
 const GamesComponent: React.FC = () => {
 	const [params] = useSearchParams();
-	const play = params.get('play');
+	// The prerendered page can't see the query (see useHydrated).
+	const play = useHydrated() ? params.get('play') : null;
 	const game = play ? games.find((g) => g.slug === play) : undefined;
 	if (game) return <GameLaunch key={game.slug} game={game} />;
 

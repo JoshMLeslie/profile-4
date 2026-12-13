@@ -28,20 +28,25 @@ export function pathLength(points: Point[]): number {
 	return total;
 }
 
+/** A ride's natural duration: length over speed, at least minRideMs; nothing for no distance. */
+export function rideMs(points: Point[], scale = 1, timing: Timing = TIMING): number {
+	const len = pathLength(points);
+	return len === 0 ? 0 : Math.max(timing.minRideMs, len / timing.speed) * scale;
+}
+
+/** The factor (at most 1) that fits a whole trip's rides into maxTripMs. */
+export function tripScale(rides: Point[][], timing: Timing = TIMING): number {
+	const total = rides.reduce((sum, pts) => sum + rideMs(pts, 1, timing), 0);
+	return total > timing.maxTripMs ? timing.maxTripMs / total : 1;
+}
+
 /**
- * How long each ride takes: length over speed, at least minRideMs, and all
- * of them scaled down together if the trip would run past maxTripMs. A ride
- * that goes nowhere takes no time.
+ * How long each ride takes: one speed for all, each at least minRideMs, and
+ * all of them scaled down together if the trip would run past maxTripMs.
  */
 export function rideDurations(rides: Point[][], timing: Timing = TIMING): number[] {
-	const raw = rides.map((pts) => {
-		const len = pathLength(pts);
-		return len === 0 ? 0 : Math.max(timing.minRideMs, len / timing.speed);
-	});
-	const total = raw.reduce((a, b) => a + b, 0);
-	if (total <= timing.maxTripMs) return raw;
-	const scale = timing.maxTripMs / total;
-	return raw.map((ms) => (ms === 0 ? 0 : Math.max(timing.minRideMs * scale, ms * scale)));
+	const scale = tripScale(rides, timing);
+	return rides.map((pts) => rideMs(pts, scale, timing));
 }
 
 /**
@@ -69,8 +74,13 @@ function dedupe(points: Point[]): Point[] {
  * Keyframes for one ride, spaced by distance so the car keeps one speed.
  * Each corner gets two keyframes at the same offset, one per heading, so the
  * car turns at the corner instead of rotating slowly along the whole segment.
+ *
+ * startHeading and endHeading are how the car sits when parked (upright, on
+ * a vertical line). Given them, the first and last segments ease between the
+ * parked heading and their own, so the car straightens out as it merges onto
+ * a line instead of snapping upright when it stops.
  */
-export function rideKeyframes(points: Point[], startHeading?: number): Keyframe[] {
+export function rideKeyframes(points: Point[], startHeading?: number, endHeading?: number): Keyframe[] {
 	const pts = dedupe(points);
 	if (pts.length < 2) {
 		const deg = startHeading ?? 90;
@@ -81,8 +91,9 @@ export function rideKeyframes(points: Point[], startHeading?: number): Keyframe[
 	let travelled = 0;
 	for (let i = 0; i < pts.length; i++) {
 		const offset = i === pts.length - 1 ? 1 : travelled / total;
-		const incoming = i > 0 ? heading(pts[i - 1], pts[i]) : undefined;
-		const outgoing = i < pts.length - 1 ? heading(pts[i], pts[i + 1]) : undefined;
+		const last = i === pts.length - 1;
+		const incoming = i > 0 ? (last && endHeading !== undefined ? endHeading : heading(pts[i - 1], pts[i])) : undefined;
+		const outgoing = !last ? (i === 0 && startHeading !== undefined ? startHeading : heading(pts[i], pts[i + 1])) : undefined;
 		if (incoming !== undefined) frames.push({ offset, transform: carTransform(pts[i], incoming) });
 		if (outgoing !== undefined && outgoing !== incoming) frames.push({ offset, transform: carTransform(pts[i], outgoing) });
 		if (i < pts.length - 1) travelled += dist(pts[i], pts[i + 1]);

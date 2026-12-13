@@ -192,7 +192,11 @@ A small engine in `src/rail/train.ts` on the Web Animations API, with no new dep
    - The pause control and the round headshot in the left margin.
 3. **`/games`, from B.**
    - A card grid of `games.json` with quiet dashed "More to come" slots.
-   - The Gravediner card. Its Play is a plain `<a href="/games/gravediner/">` (the Worker route), not a router link. The copy follows the Gravediner no-spoilers rule.
+   - The Gravediner card. Its Play is a plain `<a href="/games/gravediner/">` (the Worker route; keep the trailing slash, since the no-slash form redirects), not a router link.
+     - **Art:** `public/image/games/gravediner-square.png` (1200×1200, title stacked) on the card; `gravediner-wide.png` (1600×900) as the og:image for `/games`. The SVG sources stay with the Gravediner session's files. Site assets must never live under `/games/gravediner*`, which the Worker claims.
+     - **Copy:** the game's own opening line, "A diner on cemetery land, open dusk to dawn. The living come in for pancakes, and the dead come in for the one meal they died missing."
+     - **Card palette:** night navy `#0b0d1a`, title gold `#e0b84a`, teal `#1f5a5a`, cream `#e9e2cc`, neon pink `#ff5ea8`.
+     - **No spoilers:** nothing on the page says where in-game things turn up (which plot or dig).
    - `/games` joins the route list and the sitemap in this phase.
 4. **Other pages** (Résumé, Calendar, blog, case study) take the new surface colors and type scale with no layout changes. The résumé print stylesheet is untouched.
 

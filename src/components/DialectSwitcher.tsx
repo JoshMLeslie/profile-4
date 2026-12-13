@@ -37,7 +37,7 @@ export const DialectSwitcher: React.FC<{
 	};
 
 	return (
-		<div id="dialect-switcher" className={animating ? 'animating' : ''}>
+		<div id="dialect-switcher" className={animating ? 'animating' : ''} role="group" aria-label="Voice">
 			<div
 				id="DS_highlight-overlay"
 				className={
@@ -50,18 +50,21 @@ export const DialectSwitcher: React.FC<{
 			></div>
 			<button
 				className={dialect === 'conversational' ? 'selected' : ''}
+				aria-pressed={dialect === 'conversational'}
 				onClick={() => handleClick('conversational')}
 			>
 				{trinaryText[dialect].conversational}
 			</button>
 			<button
 				className={dialect === 'corporate' ? 'selected' : ''}
+				aria-pressed={dialect === 'corporate'}
 				onClick={() => handleClick('corporate')}
 			>
 				{trinaryText[dialect].corporate}
 			</button>
 			<button
 				className={dialect === 'absurdist' ? 'selected' : ''}
+				aria-pressed={dialect === 'absurdist'}
 				onClick={() => handleClick('absurdist')}
 			>
 				{trinaryText[dialect]['absurdist']}

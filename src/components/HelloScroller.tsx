@@ -2,7 +2,7 @@ import { useRef } from 'react';
 import './hello-scroller.scss';
 
 const HelloScroller: React.FC = () => {
-	const elRef = useRef<HTMLDivElement | null>(null);
+	const elRef = useRef<HTMLSpanElement | null>(null);
 
 	const toggleAnimate = () => {
 		elRef.current!.style.animationPlayState =
@@ -13,33 +13,33 @@ const HelloScroller: React.FC = () => {
 	return (
 		<div id="hello-scroller-container">
 			<button id="hello-text-super" type="button" onClick={toggleAnimate}>
-				<div id="hello-text-container" ref={elRef} translate="no">
-					<h1>Hello and welcome!</h1>
-					<h1>Përshëndetje dhe mirëseardhje!</h1>
-					<h1>مرحباً بكم!</h1>
-					<h1>您好，欢迎光临</h1>
-					<h1>Dobrý den a vítejte!</h1>
-					<h1>Hej og velkommen!</h1>
-					<h1>Hallo en welkom!</h1>
-					<h1>Bonjour et bienvenue!</h1>
-					<h1>Hallo und herzlich willkommen!</h1>
-					<h1>Γεια σας και καλωσορίσατε!</h1>
-					<h1>Aloha a ho'okipa!</h1>
-					<h1>!שלום וברוכים הבאים</h1>
-					<h1>हैलो और स्वागत है!</h1>
-					<h1>Halo dan selamat datang!</h1>
-					<h1>Ciao e benvenuti!</h1>
-					<h1>こんにちは、ようこそ！</h1>
-					<h1>안녕하세요, 환영합니다!</h1>
-					<h1>Hei og velkommen!</h1>
-					<h1>Witam i zapraszam!</h1>
-					<h1>Olá e bem-vindo!</h1>
-					<h1>Здравствуйте и добро пожаловать!</h1>
-					<h1>¡Hola y bienvenido!</h1>
-					<h1>Habari na karibu!</h1>
-					<h1>Hej och välkommen!</h1>
-					<h1>Merhaba ve hoş geldiniz!</h1>
-				</div>
+				<span id="hello-text-container" ref={elRef} translate="no">
+					<span className="hello-line">Hello and welcome!</span>
+					<span className="hello-line">Përshëndetje dhe mirëseardhje!</span>
+					<span className="hello-line">مرحباً بكم!</span>
+					<span className="hello-line">您好，欢迎光临</span>
+					<span className="hello-line">Dobrý den a vítejte!</span>
+					<span className="hello-line">Hej og velkommen!</span>
+					<span className="hello-line">Hallo en welkom!</span>
+					<span className="hello-line">Bonjour et bienvenue!</span>
+					<span className="hello-line">Hallo und herzlich willkommen!</span>
+					<span className="hello-line">Γεια σας και καλωσορίσατε!</span>
+					<span className="hello-line">Aloha a ho'okipa!</span>
+					<span className="hello-line">!שלום וברוכים הבאים</span>
+					<span className="hello-line">हैलो और स्वागत है!</span>
+					<span className="hello-line">Halo dan selamat datang!</span>
+					<span className="hello-line">Ciao e benvenuti!</span>
+					<span className="hello-line">こんにちは、ようこそ！</span>
+					<span className="hello-line">안녕하세요, 환영합니다!</span>
+					<span className="hello-line">Hei og velkommen!</span>
+					<span className="hello-line">Witam i zapraszam!</span>
+					<span className="hello-line">Olá e bem-vindo!</span>
+					<span className="hello-line">Здравствуйте и добро пожаловать!</span>
+					<span className="hello-line">¡Hola y bienvenido!</span>
+					<span className="hello-line">Habari na karibu!</span>
+					<span className="hello-line">Hej och välkommen!</span>
+					<span className="hello-line">Merhaba ve hoş geldiniz!</span>
+				</span>
 			</button>
 			<label htmlFor="hello-text-super">
 				<span>Machine translations. Click to pause.</span>

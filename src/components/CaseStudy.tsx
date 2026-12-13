@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import AnimateHeight from 'react-animate-height';
 import { initialDataKey, readInitialData } from '../initial-data';
+import { routeFor } from '../seo/site-routes';
 import { useTypedParams } from '../use/use-typed-params';
 import './case-study.scss';
 import { NoRelLink } from './util';
@@ -34,12 +35,12 @@ const CaseStudyImage: React.FC<
 		<div className="case-study-images">
 			<div className="case-study-actions">
 				{!hideNewTab && (
-					<NoRelLink href={caseStudyImageUrl}>
+					<NoRelLink className="page-button" href={caseStudyImageUrl}>
 						{`Open ${text || ''} image in new tab`}
 					</NoRelLink>
 				)}
 				{!hideExpand && (
-					<button type="button" onClick={toggleHeight}>
+					<button type="button" className="page-button" onClick={toggleHeight}>
 						{height === 0 ? 'Expand' : 'Collapse'} {text} image
 					</button>
 				)}
@@ -138,13 +139,14 @@ const CaseStudyComponent: React.FC = () => {
 	const {urlTitle, description} = caseData;
 
 	return (
-		<div id="case-study-container">
-			<div id="header">
-				<h1>Case Study</h1>
-				<p>
+		<div id="case-study-container" className="prose">
+			<header id="header">
+				<p className="page-label">Case study</p>
+				<h1 className="page-title">{routeFor(`/case-study/${caseName}`)?.name ?? 'Case study'}</h1>
+				<p className="case-study-source">
 					<NoRelLink href={urlTitle}>{urlTitle}</NoRelLink>
 				</p>
-			</div>
+			</header>
 			<h2>Description</h2>
 			<p>{description}</p>
 			<div className="tab-selector">

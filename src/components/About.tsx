@@ -20,27 +20,26 @@ const AboutComponent: React.FC = () => {
 
 	return (
 		<div id="about-container">
-			<HelloScroller />
-			<div style={{marginTop: '16px'}}>
-				<DialectSwitcher
-					dialect={dialect}
-					setDialect={setDialect}
-					animating={animating}
-					setAnimating={setAnimating}
-					onClick={handleDialectUpdate}
-				/>
-			</div>
-			<div className={animating ? 'animating' : ''}>
-				<div id="selfie-and-text">
-					<div id="selfie-text">
-						<h2>Welcome</h2>
-						<p>{AboutWelcomeContent[dialect][0]}</p>
-						<p>{AboutWelcomeContent[dialect][1]}</p>
-					</div>
-					<div id="selfie-img" />
+			<header className="about-mast">
+				<img className="about-shot" src="/image/selfie.jpg" alt="" width={84} height={84} />
+				<div className="about-mast-top">
+					<h1 className="about-name">Josh M Leslie</h1>
+					<DialectSwitcher
+						dialect={dialect}
+						setDialect={setDialect}
+						animating={animating}
+						setAnimating={setAnimating}
+						onClick={handleDialectUpdate}
+					/>
 				</div>
+				<HelloScroller />
+			</header>
+			<article className={animating ? 'prose animating' : 'prose'}>
+				<h2>Welcome</h2>
+				<p>{AboutWelcomeContent[dialect][0]}</p>
+				<p>{AboutWelcomeContent[dialect][1]}</p>
 				<RenderContent blocks={aboutContent} />
-			</div>
+			</article>
 		</div>
 	);
 };

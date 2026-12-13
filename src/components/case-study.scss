@@ -1,88 +1,77 @@
 #case-study-container {
-	#header {
-		display: flex;
-		margin: 0 auto;
-		flex-direction: column;
-		text-align: center;
+	--column: 760px;
+
+	#header .page-label {
+		margin-top: 0;
 	}
 
-	h2,
-	h3 {
-		margin: 8px 0;
+	.case-study-source {
+		margin-bottom: 8px;
+		font: 500 13px/1.5 futura, sans-serif;
+		word-break: break-word;
 	}
 
-	.case-study-images ~ .case-study-images {
-		margin-top: 8px;
-	}
 	.case-study-images {
+		margin: 16px 0 24px;
+
 		img {
+			display: block;
 			width: 100%;
 			height: auto;
-		}
-		a,
-		button {
-			border: none;
-			background: var(--primary);
-			color:var(--black);
 			border-radius: 4px;
-			padding: 8px 16px;
-			font-size: 16px;
-			font-weight: 500;;
 		}
 	}
 
-	
 	.case-study-actions {
 		display: flex;
-		justify-content: flex-start;
+		flex-wrap: wrap;
 		gap: 8px;
-		width: 100%;
 
 		~ .inline-case-image > div {
-			margin-top: 8px;
+			margin-top: 12px;
 		}
 	}
 
+	// Examination / Suggestion: text tabs with a sliding accent underline.
 	div.tab-selector {
 		display: flex;
-		// gap: 8px;
-		margin-top: 8px;
+		gap: 24px;
+		margin: 32px 0 8px;
+		border-bottom: 1px solid var(--hair);
+
 		button {
 			position: relative;
-			border: none; // reset
+			padding: 0 0 10px;
+			border: none;
 			background: none;
-			padding: 8px;
-			font-size: 24px;
+			color: var(--muted);
+			font: 700 12px/1 futura, sans-serif;
+			letter-spacing: 0.16em;
+			text-transform: uppercase;
+
+			&.selected {
+				color: var(--head);
+			}
 
 			&::after {
 				content: '';
 				position: absolute;
-				bottom: -4px;
-				height: 4px;
+				left: 0;
+				bottom: -1px;
+				height: 2px;
 				width: 0;
-				background-color: var(--primary);
+				background-color: var(--accent);
 				transition: width 250ms ease-in-out;
 			}
-		}
-		// the button before
-		button:has(~ button)::after {
-			right: 0;
-		}
-		button:has(~ button).selected::after {
-			width: 100%;
-		}
-		// the button after
-		button ~ button::after {
-			left: 0;
-		}
-		button ~ button.selected::after {
-			width: 100%;
+			&.selected::after {
+				width: 100%;
+			}
 		}
 	}
 
 	.case-study-notice {
-		margin-top: 32px;
-		font-size: 0.8em;
-		opacity: 0.7;
+		margin-top: 40px;
+		font-size: 15px;
+		color: var(--muted);
 	}
 }

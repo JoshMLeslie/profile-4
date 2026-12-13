@@ -1,52 +1,52 @@
+// About: the masthead (round headshot hanging in the left margin, the name in
+// small Futura caps with the voice switcher on the same line, the scrolling
+// italic greeting), then the reading column.
 #about-container {
-	p {
-		margin: 16px 0;
-	}
-
-	#selfie-and-text {
-		display: flex;
-		gap: 16px;
-		#selfie-text {
-			flex: 4 4;
-		}
-		#selfie-img {
-			flex: 1 1;
-		}
-	}
-
-	#selfie-and-text > div > p:not(:last-child) {
-		margin: 16px 0;
-	}
-
-	#selfie-and-text {
-		margin: 8px 0 16px 0;
-
-		p {
-			margin: 0;
-		}
-	}
-	#selfie-img {
-		background-image: url('/image/selfie.jpg');
-		background-position: center;
-		background-size: contain;
-		background-repeat: no-repeat;
-		background-color: var(--primary);
-		clip-path: circle();
-
-		min-height: 200px;
-		min-width: 200px;
-		height: auto;
-	}
+	--column: 600px;
 }
 
-.animating * {
-	filter: blur(1px)
+.about-mast {
+	position: relative;
+	margin-bottom: 48px;
 }
 
-@media screen and (max-width: 800px) {
-	#about-container {
-		#selfie-and-text {
-			flex-direction: column-reverse;
-		}
+.about-shot {
+	position: absolute;
+	left: -114px;
+	top: 2px;
+	width: 84px;
+	height: 84px;
+	border-radius: 50%;
+	object-fit: cover;
+	object-position: 50% 30%;
+}
+
+.about-mast-top {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	min-height: 28px;
+}
+
+.about-name {
+	margin: 0;
+	font: 700 12.5px/1 futura, sans-serif;
+	letter-spacing: 0.2em;
+	text-transform: uppercase;
+	color: var(--head);
+}
+
+.prose.animating > * {
+	filter: blur(1px);
+}
+
+// No left margin to hang the headshot in: it sits above the name instead.
+@media (max-width: 1100px) {
+	.about-shot {
+		position: static;
+		display: block;
+		margin-bottom: 16px;
 	}
 }

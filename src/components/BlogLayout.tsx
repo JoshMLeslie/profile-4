@@ -81,7 +81,7 @@ const BlogLayoutComponent: React.FC = () => {
 	const {header, content} = current.data;
 
 	return (
-		<div id="blog-layout-container">
+		<div id="blog-layout-container" className="prose">
 			<header>
 				{header.hero && (
 					<button
@@ -98,7 +98,7 @@ const BlogLayoutComponent: React.FC = () => {
 						/>
 					</button>
 				)}
-				<h1>{header.title}</h1>
+				<h1 className="page-title">{header.title}</h1>
 			</header>
 			<div className="blog-layout-content">
 				{content.map((block) => (

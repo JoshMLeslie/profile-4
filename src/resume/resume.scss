@@ -153,9 +153,10 @@ $accent: #23475e;
 	}
 }
 
-// The /resume route inside the site: the download link above the page.
+// The /resume route inside the site: the download link above the page, which
+// gets a column as wide as the letter-size sheet (App.scss reads --column).
 .resume-page {
-	padding: 16px 0 32px;
+	--column: calc(8.5in + 2px);
 }
 
 .resume-download {

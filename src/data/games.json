@@ -1,0 +1,12 @@
+[
+	{
+		"slug": "gravediner",
+		"title": "Gravediner",
+		"url": "/games/gravediner/",
+		"hook": "A diner on cemetery land, open dusk to dawn. The living come in for pancakes, and the dead come in for the one meal they died missing.",
+		"art": {
+			"square": "/image/games/gravediner-square.png",
+			"wide": "/image/games/gravediner-wide.png"
+		}
+	}
+]

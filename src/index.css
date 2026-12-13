@@ -6,6 +6,30 @@
 	--primary: #6495ed;
 	--secondary: #262856;
 
+	/* Refresh palette (dark). Rail and new pages read these; see the light
+	   overrides below. Values come from the r7 prototype. */
+	--bg: #11111d;
+	--ink: #e2e2e2;
+	--head: #e2e2e2;
+	--soft: rgba(226, 226, 226, 0.8);
+	--muted: rgba(226, 226, 226, 0.52);
+	--ghost: rgba(226, 226, 226, 0.38);
+	--hair: rgba(226, 226, 226, 0.08);
+	--hair2: rgba(226, 226, 226, 0.2);
+	--dash: rgba(226, 226, 226, 0.18);
+	--hover: rgba(226, 226, 226, 0.05);
+	--accent: #6495ed;
+	--on-accent: #11111d;
+	--halo: rgba(100, 149, 237, 0.24);
+	--trunk: #6495ed;
+	--trunk-glow: drop-shadow(0 0 3px rgba(100, 149, 237, 0.85));
+	--loop: rgba(100, 149, 237, 0.72);
+	--ring: #e2e2e2;
+	--dot-stroke: #6495ed;
+	--car-border: #11111d;
+	--car-shadow: 0 0 0 1px rgba(0, 0, 0, 0.55), 0 2px 6px rgba(0, 0, 0, 0.6);
+	--card-shadow: 0 0 0 1px rgba(0, 0, 0, 0.4), 0 30px 80px -40px rgba(0, 0, 0, 0.9);
+
 	line-height: 1.5;
 	font-weight: 400;
 
@@ -67,6 +91,28 @@ button:hover {
 
 		--primary: #262856;
 		--secondary: #6495ed;
+
+		--bg: #ffffff;
+		--ink: #213547;
+		--head: #262856;
+		--soft: rgba(33, 53, 71, 0.86);
+		--muted: rgba(33, 53, 71, 0.58);
+		--ghost: rgba(38, 40, 86, 0.46);
+		--hair: rgba(38, 40, 86, 0.1);
+		--hair2: rgba(38, 40, 86, 0.24);
+		--dash: rgba(38, 40, 86, 0.24);
+		--hover: rgba(38, 40, 86, 0.05);
+		--accent: #262856;
+		--on-accent: #ffffff;
+		--halo: rgba(38, 40, 86, 0.16);
+		--trunk: #262856;
+		--trunk-glow: none;
+		--loop: #6495ed;
+		--ring: #262856;
+		--dot-stroke: #6495ed;
+		--car-border: #ffffff;
+		--car-shadow: 0 0 0 1px rgba(13, 14, 18, 0.35), 0 1px 3px rgba(13, 14, 18, 0.3);
+		--card-shadow: 0 1px 2px rgba(13, 14, 18, 0.18), 0 34px 70px -34px rgba(13, 14, 18, 0.55);
 	}
 	a:hover {
 		color: #747bff;

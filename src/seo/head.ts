@@ -5,6 +5,7 @@
  * app updates the title and canonical on client-side navigation.
  */
 import { corpus } from '../career/corpus.ts';
+import { games } from '../rail/model.ts';
 import { routeFor, SITE_ORIGIN } from './site-routes.ts';
 
 export const SITE_NAME = 'Josh M Leslie';
@@ -13,6 +14,8 @@ export interface Head {
 	title: string;
 	description: string;
 	canonical: string;
+	/** Link-preview image, as a site path. */
+	image?: string;
 	jsonLd?: object;
 }
 
@@ -67,6 +70,14 @@ export function headFor(pathname: string, data?: unknown): Head {
 			canonical,
 		};
 	}
+	if (route.path === '/games') {
+		return {
+			title: `Games · ${SITE_NAME}`,
+			description: clip(`Games by ${SITE_NAME}: ${games.map((g) => `${g.title}. ${g.hook}`).join(' ')}`),
+			canonical,
+			image: games[0]?.art.wide,
+		};
+	}
 	if (route.path === '/calendar') {
 		return {
 			title: `Calendar · ${SITE_NAME}`,
@@ -107,7 +118,8 @@ export function headTags(head: Head): string {
 		`<meta property="og:title" content="${t}" />`,
 		`<meta property="og:description" content="${d}" />`,
 		`<meta property="og:url" content="${c}" />`,
-		`<meta name="twitter:card" content="summary" />`,
+		`<meta name="twitter:card" content="${head.image ? 'summary_large_image' : 'summary'}" />`,
+		...(head.image ? [`<meta property="og:image" content="${SITE_ORIGIN}${escapeHtml(head.image)}" />`] : []),
 		// The same facts as JSON, for agents: see /mcp for the queryable version.
 		`<link rel="alternate" type="application/json" href="/mcp/corpus" title="Career corpus (JSON)" />`,
 	];

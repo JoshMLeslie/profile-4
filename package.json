@@ -10,6 +10,7 @@
 		"build": "tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && tsx scripts/prerender.ts && npm run print:resume && tsx scripts/check-dist.ts",
 		"print:resume": "tsx scripts/print-resume.ts",
 		"lint": "eslint .",
+		"test": "tsx --test 'src/**/*.test.ts'",
 		"preview": "vite preview",
 		"predeploy": "npm run build",
 		"deploy": "gh-pages -d dist"

@@ -48,6 +48,7 @@ export const siteRoutes: SiteRoute[] = [
 	{ path: '/', name: 'About' },
 	{ path: '/resume', name: 'Résumé' },
 	{ path: '/calendar', name: 'Calendar' },
+	{ path: '/games', name: 'Games' },
 	...sectionRoutes(),
 ];
 

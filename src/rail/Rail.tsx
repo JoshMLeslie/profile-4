@@ -112,7 +112,12 @@ const SectionBlock: React.FC<{
  * client state, changed only by the Train at the swap step of a trip, so the car
  * and the accordion never move at once.
  */
-const Rail: React.FC = () => {
+interface RailProps {
+	/** Called when a navigation's trip has finished (not for section toggles). */
+	onArrive?: () => void;
+}
+
+const Rail: React.FC<RailProps> = ({ onArrive }) => {
 	const location = useLocation();
 	const navigationType = useNavigationType();
 	const from = (location.state as RailState | null)?.railSection ?? null;
@@ -139,6 +144,8 @@ const Rail: React.FC = () => {
 	const stopRef = useRef(stop);
 	stopRef.current = stop;
 	const mountedAt = useRef(0);
+	const onArriveRef = useRef(onArrive);
+	onArriveRef.current = onArrive;
 
 	// Build the train and park the car where the page loaded.
 	useEffect(() => {
@@ -183,12 +190,12 @@ const Rail: React.FC = () => {
 			correction || (navigationType === 'REPLACE' && performance.now() - mountedAt.current < STARTUP_MS);
 		// Pages close the open section (Josh, 2026-12-13); a stop opens its own.
 		const nextOpen = startup ? initialOpen(target) : (target?.sectionId ?? null);
-		queueMicrotask(
-			() =>
-				void train.current?.go((car) => planTrip({ car, target, open: openRef.current, nextOpen }), {
-					instant: startup,
-				}),
-		);
+		queueMicrotask(() => {
+			const trip = train.current?.go((car) => planTrip({ car, target, open: openRef.current, nextOpen }), {
+				instant: startup,
+			});
+			if (!startup) void trip?.then((arrived) => arrived && onArriveRef.current?.());
+		});
 	}, [nav, navigationType]);
 
 	const toggle = (id: SectionId) => {

@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { useLocation } from 'react-router';
 import './sidebar.scss';
 import Rail from '../../rail/Rail.tsx';
@@ -14,15 +14,6 @@ const SidebarComponent: React.FC = () => {
 	const { pathname } = useLocation();
 	const [open, setOpen] = useState(() => pathname === '/');
 	const openRef = useRef<null | HTMLButtonElement>(null);
-	const firstPath = useRef(pathname);
-
-	// Close after a navigation away from home; the first render already matches.
-	useEffect(() => {
-		if (pathname === firstPath.current) return;
-		firstPath.current = '';
-		if (pathname !== '/') setOpen(false);
-	}, [pathname]);
-
 	const handleOpenClick = () => {
 		openRef.current!.classList.add('click');
 		setTimeout(() => {
@@ -44,7 +35,8 @@ const SidebarComponent: React.FC = () => {
 					Nav
 				</button>
 				<div id="site-rail">
-					<Rail />
+					{/* On a phone, the car finishes its trip, then the overlay slides away. */}
+					<Rail onArrive={() => setOpen(false)} />
 				</div>
 				<footer>
 					<button onClick={() => setOpen(false)}>Hide</button>

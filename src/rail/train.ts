@@ -69,13 +69,14 @@ export class Train {
 
 	/**
 	 * Run a trip. makeLegs is called once the car's starting place is known,
-	 * which may be partway through a trip this one cuts short.
+	 * which may be partway through a trip this one cuts short. Resolves true
+	 * when the trip ran to the end, false when a newer trip cut it short.
 	 */
-	async go(makeLegs: (car: Place | null) => Leg[], opts: { instant?: boolean } = {}): Promise<void> {
+	async go(makeLegs: (car: Place | null) => Leg[], opts: { instant?: boolean } = {}): Promise<boolean> {
 		const run = ++this.run;
 		// A swap in progress always finishes: half-open sections would strand the car.
 		if (this.swapping) await this.swapping;
-		if (run !== this.run) return;
+		if (run !== this.run) return false;
 
 		let car = this.place;
 		let lead: Point | null = null;
@@ -98,7 +99,7 @@ export class Train {
 		if (opts.instant || this.stillOnly()) {
 			for (const leg of legs) if (leg.type === 'swap') this.parts.swap(leg.open);
 			this.park(placeAfter(car, legs));
-			return;
+			return true;
 		}
 
 		// One speed for the whole trip, sped up together if it would run long. The
@@ -106,15 +107,16 @@ export class Train {
 		const scale = tripScale(legs.flatMap((l) => (l.type === 'ride' ? [this.points(l.via)] : [])));
 
 		for (const leg of legs) {
-			if (run !== this.run) return;
+			if (run !== this.run) return false;
 			if (leg.type === 'swap') await this.doSwap(leg.open);
 			else if (leg.type === 'jump') this.park(leg.to);
 			else {
 				const finished = await this.doRide(leg.via, lead, scale);
 				lead = null;
-				if (!finished) return;
+				if (!finished) return false;
 			}
 		}
+		return run === this.run;
 	}
 
 	/** No travel when the user asks for reduced motion or the page isn't visible. */

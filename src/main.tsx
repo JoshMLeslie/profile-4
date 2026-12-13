@@ -1,14 +1,8 @@
-import { isMobile as testMobile } from 'is-mobile';
-import { createRoot } from 'react-dom/client';
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router';
-import App from './App.tsx';
-import AboutComponent from './components/About.tsx';
-import BlogLayoutComponent from './components/BlogLayout.tsx';
-import CalendarComponent from './components/Calendar.tsx';
-import CaseStudyComponent from './components/CaseStudy.tsx';
-import HomeComponent from './components/Home.tsx';
-import ResumeComponent from './components/Resume.tsx';
+import { createRoot, hydrateRoot } from 'react-dom/client';
+import { BrowserRouter } from 'react-router';
 import './index.css';
+import { seedInitialData } from './initial-data.ts';
+import AppRoutes from './routes.tsx';
 
 // DEV Clear console on hot reloading
 if (import.meta.hot) {
@@ -16,23 +10,29 @@ if (import.meta.hot) {
 }
 // end DEV
 
-const isMobile = testMobile();
-if (isMobile) {
-	document.body.classList.add('mobile');
+// Data the prerender inlined for this page (see scripts/prerender.ts).
+const inlined = document.getElementById('initial-data');
+if (inlined?.textContent) {
+	seedInitialData(JSON.parse(inlined.textContent));
 }
 
-createRoot(document.getElementById('root')!).render(
+const root = document.getElementById('root')!;
+const app = (
 	<BrowserRouter>
-		<Routes>
-			<Route path="/" element={<App />}>
-				<Route index element={<AboutComponent />} />
-				<Route path="about" element={<Navigate to="/" replace />} />
-				<Route path="calendar" element={<CalendarComponent />} />
-				<Route path="resume" element={<ResumeComponent />} />
-				<Route path="blog/:blogName" element={<BlogLayoutComponent />} />
-				<Route path="case-study/:caseName" element={<CaseStudyComponent />} />
-				<Route path="*" element={<HomeComponent />} />
-			</Route>
-		</Routes>
+		<AppRoutes />
 	</BrowserRouter>
 );
+
+if (root.hasChildNodes()) {
+	// A prerendered page. A mismatch still renders correctly (React redraws it), so
+	// flag it on <html> where a page check can see it instead of it passing silently.
+	hydrateRoot(root, app, {
+		onRecoverableError(error) {
+			document.documentElement.dataset.hydrationError = String(error).slice(0, 300);
+			console.warn('hydration mismatch', error);
+		},
+	});
+} else {
+	// The dev server and the 404 fallback serve an empty root.
+	createRoot(root).render(app);
+}

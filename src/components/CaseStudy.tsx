@@ -1,12 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import AnimateHeight from 'react-animate-height';
+import { initialDataKey, readInitialData } from '../initial-data';
 import { useTypedParams } from '../use/use-typed-params';
 import './case-study.scss';
 import { NoRelLink } from './util';
 
 interface CaseStudyImageDatum {
 	type: 'image';
-	fileName: string; // via /public/case-study/image/*
+	fileName: string; // via /public/case-study-assets/<slug>/image/*
 	text?: string; // injected into buttons alike "Expand CONTENT image" / "Open CONTENT image in new tab"
 	hideExpand?: boolean;
 	hideNewTab?: boolean;
@@ -71,7 +72,8 @@ const CaseStudyElement: React.FC<CaseStudyDatum & {caseStudyBase: string}> = ({
 		);
 	} else if (type === 'image') {
 		const imageName = (imgData as CaseStudyImageDatum).fileName;
-		const caseStudyImageUrl = `/case-study/${caseStudyBase}/image/${imageName}`;
+		// Assets live outside /case-study/ so no folder shares a path with a page.
+		const caseStudyImageUrl = `/case-study-assets/${caseStudyBase}/image/${imageName}`;
 		return (
 			<CaseStudyImage
 				caseStudyImageUrl={caseStudyImageUrl}
@@ -94,37 +96,44 @@ interface CaseStudyData {
 const CaseStudyComponent: React.FC = () => {
 	const {caseName} = useTypedParams();
 
-	const [caseData, setCaseData] = useState<null | CaseStudyData>(null);
-	const [loading, setLoading] = useState(true);
+	// A prerendered page starts with its case study already in hand (initial-data.ts);
+	// the slug tag keeps a previous case study from showing after navigation.
+	const [loaded, setLoaded] = useState<{slug: string; data: CaseStudyData | null} | null>(
+		() => {
+			const data =
+				caseName && readInitialData<CaseStudyData>(initialDataKey('case-study', caseName));
+			return data ? {slug: caseName, data} : null;
+		}
+	);
 	const [selectedTab, setSelectedTab] = useState<'examination' | 'suggestion'>(
 		'examination'
 	);
 
 	useEffect(() => {
-		if (caseName) {
-			(async () => {
-				try {
-					const url = `/case-study/${caseName}/${caseName}.json`;
-					const res = await fetch(url).then((r) => r.json());
-					if (res) {
-						setCaseData(res);
-					}
-				} catch (e) {
-					console.warn('error retrieving blog info. ref:', caseName, e);
-					alert('broken link');
-				} finally {
-					setLoading(false);
-				}
-			})();
-		}
+		if (!caseName || loaded?.slug === caseName) return;
+		let live = true;
+		(async () => {
+			let data: CaseStudyData | null = null;
+			try {
+				data = await fetch(`/case-study-assets/${caseName}/${caseName}.json`).then((r) =>
+					r.json()
+				);
+			} catch (e) {
+				console.warn('error retrieving case study. ref:', caseName, e);
+				alert('broken link');
+			}
+			if (live) setLoaded({slug: caseName, data});
+		})();
 		return () => {
-			setLoading(true);
+			live = false;
 		};
-	}, [caseName]);
+	}, [caseName, loaded?.slug]);
 
-	if (!caseData || !caseName) {
-		return loading ? <>Loading</> : <>No post found</>;
+	const current = loaded?.slug === caseName ? loaded : null;
+	if (!caseName || !current?.data) {
+		return current ? <>No post found</> : <>Loading</>;
 	}
+	const caseData = current.data;
 
 	const {urlTitle, description} = caseData;
 
@@ -133,11 +142,7 @@ const CaseStudyComponent: React.FC = () => {
 			<div id="header">
 				<h1>Case Study</h1>
 				<p>
-					{loading ? (
-						'Loading'
-					) : (
-						<NoRelLink href={urlTitle}>{urlTitle}</NoRelLink>
-					)}
+					<NoRelLink href={urlTitle}>{urlTitle}</NoRelLink>
 				</p>
 			</div>
 			<h2>Description</h2>

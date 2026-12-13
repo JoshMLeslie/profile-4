@@ -31,6 +31,8 @@
 	}
 }
 
-.mobile #app-outlet > *:not(.ignore-mobile) {
-	padding-bottom: 56px; // add room to move nav-button out of the way
+@media (max-width: 760px) {
+	#app-outlet > *:not(.ignore-mobile) {
+		padding-bottom: 56px; // add room to move nav-button out of the way
+	}
 }

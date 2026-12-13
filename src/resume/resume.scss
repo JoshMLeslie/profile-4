@@ -198,15 +198,9 @@ $accent: #23475e;
 	}
 }
 
-@media screen and (max-width: 700px) {
+// The same width at which the sidebar becomes an overlay (sidebar.scss).
+@media screen and (max-width: 760px) {
 	@include stacked;
-}
-
-// The site flags phones on <body> regardless of width (main.tsx).
-@media screen {
-	body.mobile {
-		@include stacked;
-	}
 }
 
 @page {

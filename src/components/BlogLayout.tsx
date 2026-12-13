@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { initialDataKey, readInitialData } from '../initial-data';
 import { useTypedParams } from '../use/use-typed-params';
 import './blog-layout.scss';
 
@@ -17,38 +18,50 @@ interface BlogProps {
 	header: Header;
 }
 
+/** A post's data, tagged with the slug it belongs to so a stale post never shows. */
+interface Loaded {
+	slug: string;
+	data: BlogProps | null;
+}
+
 const BlogElement: React.FC<{block: Content}> = ({block}) =>
 	React.createElement(block.type, {}, block.text);
 
 const BlogLayoutComponent: React.FC = () => {
 	const {blogName} = useTypedParams();
 	const heroRef = useRef<null | HTMLImageElement>(null);
-	const [blogData, setBlogData] = useState<null | BlogProps>(null);
-	const [loading, setLoading] = useState(true);
+	// A prerendered page starts with its post already in hand (see initial-data.ts).
+	const [loaded, setLoaded] = useState<Loaded | null>(() => {
+		const data = blogName && readInitialData<BlogProps>(initialDataKey('blog', blogName));
+		return data ? {slug: blogName, data} : null;
+	});
 	const [imgLoading, setImgLoading] = useState(true);
 
 	useEffect(() => {
-		if (blogName) {
-			(async () => {
-				try {
-					const url = `/blog/${blogName}.json`;
-					const res = await fetch(url).then((r) => r.json());
-					if (res) {
-						setBlogData(res);
-					}
-				} catch (e) {
-					console.warn('error retrieving blog info. ref:', blogName, e);
-					alert('broken link');
-				} finally {
-					setLoading(false);
-				}
-			})();
-		}
+		if (!blogName || loaded?.slug === blogName) return;
+		let live = true;
+		(async () => {
+			let data: BlogProps | null = null;
+			try {
+				data = await fetch(`/blog/${blogName}.json`).then((r) => r.json());
+			} catch (e) {
+				console.warn('error retrieving blog info. ref:', blogName, e);
+				alert('broken link');
+			}
+			if (live) {
+				setImgLoading(true);
+				setLoaded({slug: blogName, data});
+			}
+		})();
 		return () => {
-			setLoading(true);
-			setImgLoading(true);
+			live = false;
 		};
-	}, [blogName]);
+	}, [blogName, loaded?.slug]);
+
+	// A prerendered hero can finish loading before React attaches onLoad.
+	useEffect(() => {
+		if (heroRef.current?.complete) setImgLoading(false);
+	}, [loaded]);
 
 	const handleFullscreenHero = () => {
 		if (heroRef.current) {
@@ -60,11 +73,12 @@ const BlogLayoutComponent: React.FC = () => {
 		}
 	};
 
-	if (!blogData) {
-		return loading ? <>Loading</> : <>No post found</>;
+	const current = loaded?.slug === blogName ? loaded : null;
+	if (!current?.data) {
+		return current ? <>No post found</> : <>Loading</>;
 	}
 
-	const {header, content} = blogData;
+	const {header, content} = current.data;
 
 	return (
 		<div id="blog-layout-container">
@@ -84,16 +98,12 @@ const BlogLayoutComponent: React.FC = () => {
 						/>
 					</button>
 				)}
-				<h1>{loading ? 'Loading' : header.title}</h1>
+				<h1>{header.title}</h1>
 			</header>
 			<div className="blog-layout-content">
-				{!loading &&
-					content.map((block) => (
-						<BlogElement
-							key={block.type + block.text.slice(0, 10)}
-							block={block}
-						/>
-					))}
+				{content.map((block) => (
+					<BlogElement key={block.type + block.text.slice(0, 10)} block={block} />
+				))}
 			</div>
 		</div>
 	);

@@ -1,10 +1,13 @@
-import { useEffect } from 'react';
-import { Outlet, useNavigate } from 'react-router';
+import { useEffect, useRef } from 'react';
+import { Outlet, useLocation, useNavigate } from 'react-router';
 import './App.scss';
 import SidebarComponent from './components/sidebar/Sidebar';
+import { applyHead, headFor } from './seo/head.ts';
 
 function App() {
 	const navigate = useNavigate();
+	const { pathname } = useLocation();
+	const firstPath = useRef(pathname);
 
 	useEffect(() => {
 		const redirectPath = sessionStorage.getItem('redirectFromExternal');
@@ -13,6 +16,14 @@ function App() {
 			navigate(redirectPath, {replace: true});
 		}
 	}, [navigate]);
+
+	// The prerendered <head> is right for the page that loaded; after that, keep
+	// the title and canonical URL in step with client-side navigation.
+	useEffect(() => {
+		if (pathname === firstPath.current) return;
+		firstPath.current = '';
+		applyHead(headFor(pathname));
+	}, [pathname]);
 
 	return (
 		<div id="app-container">

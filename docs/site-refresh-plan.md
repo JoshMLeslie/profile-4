@@ -23,11 +23,13 @@ The plan went through two rounds of adversarial review on 2026-12-13.
 - **The car tracks the URL.** It travels along the rail between stops and into and out of sub-rails.
 - **Sequenced motion.** The car finishes riding to the target section's station, then the accordion swaps, then the car rides into the new loop. The two never move at the same time.
 - **Defaults:** on About, Jobs is open; on /games, Games is open.
+- **Games is a section.** Its first stop is "All" (the `/games` index), then one stop per game. A game stop shows a "Now loading…" screen with the game's title art, then opens the game in a new tab after a short delay.
+- **Page stations close the open section.** Clicking About, Résumé, or Calendar closes whatever section is open once the car arrives. On a direct load of `/`, Jobs still opens by default.
 - **Typography and color:** Futura and EB Garamond stay. The palette comes from the r7 generator. Rails and labels use the blue accent; the car is silver.
 - **/games index page.** Gravediner is the first card. The rail links to /games, never straight to a game.
 - **Keep the career pipeline intact:** the corpus sync with its build-sha pin, the corpus-derived role lists and contact details, and the generated /resume plus its CI-printed PDF.
 - **MCP and SEO.** Keep the MCP callout and corpus endpoint visible and linked, and improve SEO/AEO.
-- **Ship on a branch,** `site-refresh`, merged to main when Josh approves. Personal repo: no PR.
+- **Ship on a branch,** `site-refresh`, merged to main when Josh approves. Personal repo: no PR. Phase 1 merges as soon as it is ready, since it fixes the live 404s and tests the Pages file naming on a small change; `/games` stays out of its routes and sitemap until the page exists.
 
 ## Facts already verified (2026-12-13)
 
@@ -120,7 +122,8 @@ Each phase is one or more commits on `site-refresh` and leaves the site building
    - It reads `career/sidebar.ts` (Jobs, Volunteering), the case-study list, the external-links JSON, and a new `src/data/games.json`.
    - Items carry `href`, `label`, an optional `date`, and `kind`. An `internal` item is a router link the car can stop at. An `external` item opens a new tab or does a full page load, and the car never parks there.
    - The model is also the source of the prerender route list.
-2. **Locating the car** (`src/rail/locate.ts`): map a pathname to a stop during render, so the server and client agree.
+   - **Games section:** "All" → `/games`, then one internal stop per game at `/games?play=<slug>`. A query string, not a path: a `/games/<slug>` path would sit under the Gravediner Worker's prefix, and a `dist/games/` folder would collide with `dist/games.html`.
+2. **Locating the car** (`src/rail/locate.ts`): map a pathname plus the `play` query to a stop during render, so the server and client agree.
    - **Duplicated stops** (Ace Makerspace, OSMS): prefer the open section, then the section the click came from (router `state`), then the first match. The first render always uses the first match.
    - **Unknown routes:** the car parks nowhere and is hidden.
 3. **Open section.**
@@ -152,6 +155,7 @@ A small engine in `src/rail/train.ts` on the Web Animations API, with no new dep
 3. **Section toggles.** Opening another section, or collapsing the open one with its own header, while the car is inside the open loop:
    - The car first rides out to that loop's station, then the swap runs.
    - The car stays parked on that station: you are still "in Jobs".
+   - **Trips to a page station** (About, Résumé, Calendar): the car rides out and up the trunk to the page station, then the open section collapses. The pinned top block doesn't move, so the car needn't ride along.
 4. **Motion.**
    - Constant speed, about 0.9 px/ms, with each leg at least 120ms. If a whole trip would exceed about 900ms, the speed rises to fit.
    - The car is animated with `transform` keyframes at each vertex, with offsets proportional to segment length.
@@ -198,7 +202,12 @@ A small engine in `src/rail/train.ts` on the Web Animations API, with no new dep
      - **Card palette:** night navy `#0b0d1a`, title gold `#e0b84a`, teal `#1f5a5a`, cream `#e9e2cc`, neon pink `#ff5ea8`.
      - **No spoilers:** nothing on the page says where in-game things turn up (which plot or dig).
    - `/games` joins the route list and the sitemap in this phase.
-4. **Other pages** (Résumé, Calendar, blog, case study) take the new surface colors and type scale with no layout changes. The résumé print stylesheet is untouched.
+4. **Game launch screen** (`/games?play=<slug>`).
+   - The content area shows "Now loading…" over the game's square title art. After the car arrives, a short delay (under a second), then `window.open(url, '_blank', 'noopener')`.
+   - The delay stays short because browsers only let a page open a tab shortly after a click; past that, Safari and Firefox block it as a popup.
+   - The screen always shows a visible "Play Gravediner →" link. It is the fallback when the tab is blocked, and after the tab opens the screen reads "Opened in a new tab" with the same link.
+   - A direct load or a reload of the URL has no click behind it, so nothing opens on its own; the screen shows the art and the link.
+5. **Other pages** (Résumé, Calendar, blog, case study) take the new surface colors and type scale with no layout changes. The résumé print stylesheet is untouched.
 
 ### 5. Mobile drawer
 
@@ -233,15 +242,3 @@ A small engine in `src/rail/train.ts` on the Web Animations API, with no new dep
 - **Pages' rule for `foo.html` beside a folder `foo/` without an index** is untested. Moving the case-study assets and the dist check avoid relying on it.
 - **Hydration mismatches** from anything that reads `window`, `document`, or the clock during render: DialectSwitcher, HelloScroller. The `data-hydration-error` check catches them.
 
-## Open decisions for Josh
-
-1. **Games on the rail.** The reviewer leans toward a pinned station (about 75% confident).
-   - **For a section (as in r7):** it leaves room for per-game items later, and keeps the pinned top block at three rows, so short screens get more of the scrolling middle.
-   - **For a pinned station beside About, Résumé, and Calendar:** the rail never links straight to a game, so a Games section would be an accordion with one item, /games. A station means one less swap and fewer special cases in the stop lookup and leg planner.
-2. **A page-station click while a section is open.** The reviewer leans toward leaving it open (about 60%).
-   - **For closing it:** "open section = where the car is" stays true everywhere.
-   - **For leaving it open:** less motion, and the reader keeps their place. Closing adds a swap with nothing riding along after every page-station click.
-3. **Shipping.** The reviewer leans toward merging early (about 75%).
-   - **For merging phase 1 first:** it fixes the live 404s and the broken case-study URLs sooner. With no staging, it also tests the Pages naming, the prerender, and the PDF pipeline in production on a small change, before the rail lands on top.
-   - **For holding everything for one merge:** phase 1 now carries the mobile rewrite against the old sidebar, and two deploys need watching.
-   - **Either way:** `/games` stays out of the routes and sitemap until its page exists.

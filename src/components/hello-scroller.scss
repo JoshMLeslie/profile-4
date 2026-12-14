@@ -1,38 +1,9 @@
-// The greeting cycles through 25 machine translations; clicking pauses it.
-// NB the keyframes are tied to the number of lines (25) and the line height.
+// The greeting: one line showing at a time; HelloScroller.tsx moves the
+// stack a whole line at a time, so a pause always rests on a full line.
 $line: 62px;
-
-@keyframes slide-hello {
-	0% {
-		transform: translateY(0);
-	}
-	@for $i from 1 through 24 {
-		$j: 2 * $i;
-		$endPos: $i * -$line;
-		#{$j * 1%} {
-			transform: translateY(#{$endPos - 4px});
-		}
-		#{$j * 1% + 0.5%} {
-			transform: translateY(#{$endPos});
-		}
-	}
-	50% {
-		transform: translateY(24 * -$line);
-	}
-	@for $i from 24 through 1 {
-		$j: 2 * (50 - $i);
-		$endPos: $i * -$line;
-		#{$j * 1%} {
-			transform: translateY(#{$endPos + 4px});
-		}
-		#{$j * 1% + 0.5%} {
-			transform: translateY(#{$endPos});
-		}
-	}
-	100% {
-		transform: translateY(0);
-	}
-}
+// Space between lines, so tall marks on the next line never peek into view.
+$gap: 14px;
+$slide: 600ms; // keep in step with SLIDE_MS
 
 #hello-scroller-container {
 	margin-top: 10px;
@@ -49,14 +20,21 @@ $line: 62px;
 		cursor: pointer;
 	}
 
+	--hello-line: #{$line + $gap}; // the distance from one line to the next
+
 	#hello-text-container {
 		display: block;
-		animation: slide-hello 45s infinite;
+		transition: transform $slide cubic-bezier(0.3, 1.12, 0.5, 1);
+
+		&.instant {
+			transition: none;
+		}
 	}
 
 	.hello-line {
 		display: block;
 		height: $line;
+		margin-bottom: $gap;
 		font: italic 400 46px/#{$line} garamond, serif;
 		letter-spacing: -0.005em;
 		color: var(--head);
@@ -73,11 +51,6 @@ $line: 62px;
 	}
 }
 
-@media (prefers-reduced-motion: reduce) {
-	#hello-scroller-container #hello-text-container {
-		animation-play-state: paused;
-	}
-}
 
 @media screen and (max-width: 500px) {
 	#hello-scroller-container .hello-line {

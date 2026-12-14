@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { Outlet, useLocation, useNavigate } from 'react-router';
 import './App.scss';
 import SidebarComponent from './components/sidebar/Sidebar';
+import { PageActionsProvider } from './page-actions.tsx';
 import { applyHead, headFor } from './seo/head.ts';
 
 function App() {
@@ -26,12 +27,14 @@ function App() {
 	}, [pathname]);
 
 	return (
+		<PageActionsProvider>
 		<div id="app-container">
 			<SidebarComponent />
 			<div id="app-outlet">
 				<Outlet />
 			</div>
 		</div>
+		</PageActionsProvider>
 	);
 }
 

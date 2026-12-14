@@ -2,6 +2,7 @@ import React, { useRef, useState } from 'react';
 import { useLocation } from 'react-router';
 import './sidebar.scss';
 import Rail from '../../rail/Rail.tsx';
+import { usePageActionsSlot } from '../../page-actions.tsx';
 
 /**
  * One markup for every width. On wide screens it is the sidebar; under the
@@ -14,6 +15,7 @@ const SidebarComponent: React.FC = () => {
 	const { pathname } = useLocation();
 	const [open, setOpen] = useState(() => pathname === '/');
 	const openRef = useRef<null | HTMLButtonElement>(null);
+	const actions = usePageActionsSlot();
 	const handleOpenClick = () => {
 		openRef.current!.classList.add('click');
 		setTimeout(() => {
@@ -34,6 +36,12 @@ const SidebarComponent: React.FC = () => {
 				>
 					Nav
 				</button>
+				{/* Phones: the page's own actions, beside the Nav button (page-actions.tsx). */}
+				{actions && (
+					<div id="page-actions" role="toolbar" aria-label="Page actions">
+						{actions}
+					</div>
+				)}
 				<div id="site-rail">
 					{/* On a phone, the car finishes its trip, then the overlay slides away. */}
 					<Rail onArrive={() => setOpen(false)} />

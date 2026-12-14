@@ -1,4 +1,5 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { usePageActions } from '../page-actions.tsx';
 import AnimateHeight from 'react-animate-height';
 import { pageData, readInitialData } from '../initial-data';
 import { routeFor } from '../seo/site-routes';
@@ -110,6 +111,27 @@ const CaseStudyComponent: React.FC = () => {
 		'examination'
 	);
 
+	// The Examination / Suggestion switch, also in the phone action bar so it's
+	// reachable deep into a long case study. From the bar, it jumps back up to
+	// the start of the tab's content.
+	const tabsRef = useRef<HTMLDivElement>(null);
+	const tabs = (fromBar: boolean) =>
+		(['examination', 'suggestion'] as const).map((tab) => (
+			<button
+				key={tab}
+				type="button"
+				className={fromBar ? 'page-button' : selectedTab === tab ? 'selected' : ''}
+				aria-pressed={selectedTab === tab}
+				onClick={() => {
+					setSelectedTab(tab);
+					if (fromBar) tabsRef.current?.scrollIntoView({ block: 'start' });
+				}}
+			>
+				{tab === 'examination' ? 'Examination' : 'Suggestion'}
+			</button>
+		));
+	usePageActions(loaded?.data ? tabs(true) : null);
+
 	useEffect(() => {
 		if (!caseName || loaded?.slug === caseName) return;
 		let live = true;
@@ -149,19 +171,8 @@ const CaseStudyComponent: React.FC = () => {
 			</header>
 			<h2>Description</h2>
 			<p>{description}</p>
-			<div className="tab-selector">
-				<button
-					className={selectedTab === 'examination' ? 'selected' : ''}
-					onClick={() => setSelectedTab('examination')}
-				>
-					Examination
-				</button>
-				<button
-					className={selectedTab === 'suggestion' ? 'selected' : ''}
-					onClick={() => setSelectedTab('suggestion')}
-				>
-					Suggestion
-				</button>
+			<div className="tab-selector" ref={tabsRef}>
+				{tabs(false)}
 			</div>
 			{caseData[selectedTab].map((data, i) => (
 				<CaseStudyElement

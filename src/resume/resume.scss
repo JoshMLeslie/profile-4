@@ -173,6 +173,13 @@ $accent: #23475e;
 	}
 }
 
+// On phones the download link lives in the bar by the Nav button.
+@media screen and (max-width: 760px) {
+	.resume-download {
+		display: none;
+	}
+}
+
 // Phones stack each entry as title, company, then dates and location, rather
 // than squeezing the right-aligned dates beside the heading.
 @mixin stacked {

@@ -59,6 +59,7 @@ $overlay-breakpoint: 760px;
 			display: block;
 			visibility: visible;
 			position: absolute;
+			z-index: 1; // over the action bar
 			// above the overlay's top edge, so it rides along as the overlay slides
 			right: 0;
 			top: 0;
@@ -87,21 +88,23 @@ $overlay-breakpoint: 760px;
 			}
 		}
 
-		// The page's actions, in a bar running left from the Nav button. Like the
-		// button, it sits just above the overlay's top edge, so it shows while the
-		// overlay is closed and rides away with it when it opens.
+		// The page's actions, in a bar across the bottom of the screen behind the
+		// Nav button, so the button's rounded corner sits on the bar rather than
+		// on the page. Like the button, it sits just above the overlay's top edge,
+		// so it shows while the overlay is closed and rides away with it when it opens.
 		#page-actions {
 			display: flex;
 			visibility: visible;
 			position: absolute;
+			z-index: 0;
 			left: 0;
-			right: 56px;
+			right: 0;
 			top: 0;
 			height: 56px;
 			transform: translateY(-100%);
 			align-items: center;
 			gap: 8px;
-			padding: 0 12px;
+			padding: 0 68px 0 12px; // clear of the Nav button
 			overflow-x: auto;
 			border-top: 1px solid var(--hair);
 			background: var(--bg);

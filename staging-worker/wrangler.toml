@@ -1,0 +1,14 @@
+# Serves staging.joshmleslie.com from the staging build on GitHub Pages (see src/index.ts).
+name = "joshmleslie-staging"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+workers_dev = false
+
+# More specific routes beat this host-wide one: gravediner's
+# staging.joshmleslie.com/games/gravediner* and career-mcp's staging /mcp* route.
+routes = [
+  { pattern = "staging.joshmleslie.com/*", zone_name = "joshmleslie.com" },
+  # The staging build is also reachable on the prod host; send it to its own host.
+  { pattern = "www.joshmleslie.com/staging*", zone_name = "joshmleslie.com" },
+  { pattern = "joshmleslie.com/staging*", zone_name = "joshmleslie.com" },
+]

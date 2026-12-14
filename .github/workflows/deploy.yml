@@ -1,16 +1,19 @@
-# Publishes the site on every merge to main — the same `npm run deploy`
-# (build, then gh-pages -d dist) that used to be run by hand, so the Pages
-# source stays the gh-pages branch and nothing in repo settings changes.
+# Publishes the site to the gh-pages branch: main at the root (prod), staging
+# under /staging/. A Worker serves /staging/ as staging.joshmleslie.com (see
+# staging-worker/), so no Cloudflare token lives here.
+#
+# Feature branches merge into staging; staging fast-forwards into main.
 name: Deploy
 
 on:
   push:
-    branches: [main]
+    branches: [main, staging]
   workflow_dispatch:
 
 permissions:
   contents: write
 
+# Both branches write gh-pages, so they queue behind each other.
 concurrency:
   group: deploy
   cancel-in-progress: false
@@ -30,6 +33,7 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm test
+      - run: npm run build
       - name: Publish dist to gh-pages
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -37,4 +41,14 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
-          npm run deploy
+          if [ "$GITHUB_REF_NAME" = staging ]; then
+            # Replaces only gh-pages:/staging/; prod at the root is untouched.
+            npx gh-pages -d dist --dest staging
+          else
+            # A root publish replaces the whole branch, so carry the current
+            # staging build over into it first.
+            if git fetch --depth=1 origin gh-pages && git cat-file -e FETCH_HEAD:staging 2>/dev/null; then
+              git archive FETCH_HEAD staging | tar -x -C dist
+            fi
+            npx gh-pages -d dist
+          fi

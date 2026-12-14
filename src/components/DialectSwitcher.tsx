@@ -36,39 +36,38 @@ export const DialectSwitcher: React.FC<{
 		setTimeout(() => setAnimating(false), 500);
 	};
 
+	const dialects: Dialect[] = ['conversational', 'corporate', 'absurdist'];
+
+	// Both render; CSS shows the pill on wide screens and the dropdown on narrow
+	// ones, where the absurdist labels run past the edge as three buttons.
 	return (
-		<div id="dialect-switcher" className={animating ? 'animating' : ''} role="group" aria-label="Voice">
-			<div
-				id="DS_highlight-overlay"
-				className={
-					dialect === 'conversational'
-						? 'left'
-						: dialect === 'corporate'
-						? 'mid'
-						: 'right'
-				}
-			></div>
-			<button
-				className={dialect === 'conversational' ? 'selected' : ''}
-				aria-pressed={dialect === 'conversational'}
-				onClick={() => handleClick('conversational')}
-			>
-				{trinaryText[dialect].conversational}
-			</button>
-			<button
-				className={dialect === 'corporate' ? 'selected' : ''}
-				aria-pressed={dialect === 'corporate'}
-				onClick={() => handleClick('corporate')}
-			>
-				{trinaryText[dialect].corporate}
-			</button>
-			<button
-				className={dialect === 'absurdist' ? 'selected' : ''}
-				aria-pressed={dialect === 'absurdist'}
-				onClick={() => handleClick('absurdist')}
-			>
-				{trinaryText[dialect]['absurdist']}
-			</button>
+		<div className={animating ? 'dialect-switch animating' : 'dialect-switch'}>
+			<div id="dialect-switcher" role="group" aria-label="Voice">
+				<div
+					id="DS_highlight-overlay"
+					className={dialect === 'conversational' ? 'left' : dialect === 'corporate' ? 'mid' : 'right'}
+				></div>
+				{dialects.map((d) => (
+					<button
+						key={d}
+						className={dialect === d ? 'selected' : ''}
+						aria-pressed={dialect === d}
+						onClick={() => handleClick(d)}
+					>
+						{trinaryText[dialect][d]}
+					</button>
+				))}
+			</div>
+			<label className="dialect-select">
+				<span className="visually-hidden">Voice</span>
+				<select value={dialect} onChange={(e) => handleClick(e.target.value as Dialect)}>
+					{dialects.map((d) => (
+						<option key={d} value={d}>
+							{trinaryText[dialect][d]}
+						</option>
+					))}
+				</select>
+			</label>
 		</div>
 	);
 };

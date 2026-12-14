@@ -50,3 +50,12 @@
 		margin-bottom: 16px;
 	}
 }
+
+// Phones: the voice dropdown gets its own line under the name, so the longest
+// label fits without truncating.
+@media (max-width: 760px) {
+	.about-mast-top {
+		flex-direction: column;
+		align-items: stretch;
+	}
+}

@@ -47,7 +47,61 @@
 		}
 	}
 
-	&.animating button {
-		filter: blur(1px);
+}
+
+.dialect-switch.animating #dialect-switcher button,
+.dialect-switch.animating select {
+	filter: blur(1px);
+}
+
+// Narrow screens: one dropdown instead of three buttons.
+.dialect-select {
+	display: none;
+	position: relative;
+
+	// The chevron.
+	&::after {
+		content: '';
+		position: absolute;
+		right: 14px;
+		top: 50%;
+		width: 6px;
+		height: 6px;
+		margin-top: -5px;
+		border-right: 1.5px solid var(--accent);
+		border-bottom: 1.5px solid var(--accent);
+		transform: rotate(45deg);
+		pointer-events: none;
+	}
+
+	select {
+		appearance: none;
+		max-width: 100%;
+		padding: 0 34px 0 14px;
+		border: 1px solid var(--accent);
+		border-radius: 999px;
+		background: var(--bg);
+		color: var(--accent);
+		font: 500 11px/30px futura, sans-serif;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		cursor: pointer;
+		transition: filter 0.3s ease;
+	}
+}
+
+@media (max-width: 760px) {
+	#dialect-switcher {
+		display: none;
+	}
+	// Full width: browsers size a select to its options' plain text, before the
+	// uppercase and letter-spacing widen it, so an auto width cuts labels off.
+	.dialect-select {
+		display: block;
+		width: 100%;
+
+		select {
+			width: 100%;
+		}
 	}
 }

@@ -152,36 +152,77 @@ export class Train {
 		return via.map((p) => this.pointOf(p)).filter((pt): pt is Point => !!pt);
 	}
 
+	/** The scrolling middle's visible window, in rail coordinates. */
+	private window(): { top: number; bottom: number; railBottom: number } {
+		const m = this.parts.middle.getBoundingClientRect();
+		const o = this.parts.root.getBoundingClientRect();
+		return { top: m.top - o.top, bottom: m.bottom - o.top, railBottom: o.bottom - o.top };
+	}
+
+	/**
+	 * Where the car may be drawn. The middle's rows that are scrolled out of view
+	 * are under the pinned rows above and below, so a car on them must not show:
+	 * 'middle' clips to the visible window, 'pages-and-middle' also allows the
+	 * pinned page stations above it, and 'all' clips nothing.
+	 */
+	private clip(to: 'all' | 'middle' | 'pages-and-middle'): void {
+		const { layer } = this.parts;
+		if (to === 'all') {
+			layer.style.clipPath = '';
+			return;
+		}
+		const w = this.window();
+		const top = to === 'middle' ? w.top : 0;
+		layer.style.clipPath = `inset(${top}px 0 ${w.railBottom - w.bottom}px 0)`;
+	}
+
+	/** Scroll the middle, instantly, so a place's row is in view. */
+	private reveal(p: Place, block: ScrollLogicalPosition = 'nearest'): void {
+		const key = p.kind === 'exit' || p.kind === 'exitCorner' || p.kind === 'entry' ? `station|${p.section}` : placeKey(p);
+		this.parts.root.querySelector(`[data-rail-place="${key}"]`)?.scrollIntoView({ block, behavior: 'instant' });
+	}
+
+	private visible(p: Place): boolean {
+		const pt = this.pointOf(p);
+		if (!pt) return false;
+		const w = this.window();
+		return pt.y >= w.top && pt.y <= w.bottom;
+	}
+
 	/** Put the car at a place with no motion, or hide it (null, or a place not on screen). */
 	private park(p: Place | null): void {
 		this.place = p;
 		this.heading = PARKED;
 		const pt = p && this.pointOf(p);
-		const { car, layer, root, middle } = this.parts;
+		const { car } = this.parts;
 		if (!pt) {
 			car.classList.remove('placed');
 			return;
 		}
 		car.style.transform = carTransform(pt, this.heading);
 		car.classList.add('placed');
-		// Parked in the scrolling middle, the car scrolls out of view with its row
-		// instead of sitting over the pinned rows above or below.
-		if (p.kind === 'page') {
-			layer.style.clipPath = '';
-		} else {
-			const m = middle.getBoundingClientRect();
-			const o = root.getBoundingClientRect();
-			layer.style.clipPath = `inset(${m.top - o.top}px 0 ${o.bottom - m.bottom}px 0)`;
-		}
+		// Parked in the scrolling middle, the car scrolls out of view with its row.
+		this.clip(p.kind === 'page' ? 'all' : 'middle');
 	}
 
 	/** Ride along places; resolves false if a newer trip cut it short. */
 	private async doRide(via: Place[], lead: Point | null, scale: number): Promise<boolean> {
 		const last = via[via.length - 1];
-		// Bring the destination into view first; geometry is measured after the scroll.
-		this.parts.root
-			.querySelector(`[data-rail-place="${placeKey(last)}"]`)
-			?.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+		const inMiddle = via.filter((p) => p.kind !== 'page');
+		const toPages = inMiddle.length > 0 && inMiddle.length < via.length;
+
+		// Scroll before measuring. A ride between a page and a section crosses into
+		// the middle at that section's station, so the station must be in view: every
+		// other place on the ride is below it, in view or hidden under the pinned
+		// rows below, never under the pages above. Prefer keeping the stop in view too.
+		if (toPages) {
+			const station = inMiddle.find((p) => p.kind === 'station') ?? inMiddle[0];
+			const stop = inMiddle.find((p) => p.kind === 'item');
+			if (stop && !this.visible(stop)) this.reveal(stop);
+			if (!this.visible(station)) this.reveal(station, 'start');
+		} else if (inMiddle.length) {
+			this.reveal(last);
+		}
 
 		const pts = this.points(via);
 		if (lead) pts.unshift(lead);
@@ -189,8 +230,12 @@ export class Train {
 			this.park(last);
 			return true;
 		}
-		this.parts.layer.style.clipPath = '';
-		const anim = this.parts.car.animate(rideKeyframes(pts, this.heading, PARKED), { duration: rideMs(pts, scale), easing: EASE, fill: 'forwards' });
+		this.clip(inMiddle.length === 0 ? 'all' : toPages ? 'pages-and-middle' : 'middle');
+		const anim = this.parts.car.animate(rideKeyframes(pts, this.heading, PARKED), {
+			duration: rideMs(pts, scale),
+			easing: EASE,
+			fill: 'forwards',
+		});
 		this.ride = { anim, points: pts, via };
 		try {
 			await anim.finished;
@@ -198,6 +243,8 @@ export class Train {
 			return false; // cancelled by a newer trip, which has taken over the car
 		}
 		this.ride = null;
+		// A long loop can leave the stop below the window; bring it up with the car.
+		if (last.kind !== 'page' && !this.visible(last)) this.reveal(last);
 		this.park(last);
 		anim.cancel();
 		return true;

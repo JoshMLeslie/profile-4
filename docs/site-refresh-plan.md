@@ -224,7 +224,7 @@ A small engine in `src/rail/train.ts` on the Web Animations API, with no new dep
 - **Each phase:** `nice npx tsc -b`, `nice npm run lint`, and `nice npx tsx scripts/check-rail.ts` once it exists.
 - **Full build:** `nice npm run build`, including the corpus sync, the local Firefox print, and `check-dist.ts`. The PDF must be at least 40,000 bytes and 2 pages.
 - **Prerendered content.** For a blog page and a case study, grep `dist` for a sentence from the body inside `<div id="root">`, not just for the inlined JSON. The title, description, and canonical must be in each route's head, and the JSON-LD must be on `/`.
-- **Rendering.** `~/.claude/bin/page-check`, one at a time under `nice`:
+- **Rendering.** `~/.claude/bin/firefox-shot`, one at a time under `nice`:
   - **Screenshots** in dark and light at 1440 and 390 wide, on `/`, `/resume`, `/calendar`, `/blog/adp`, and `/case-study/driverless-2017` (plus `/games` from phase 4).
   - **`--eval` checks:** `data-hydration-error` is absent; the Calendly iframe exists on `/calendar`.
 - **Interaction.**

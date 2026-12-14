@@ -1,10 +1,10 @@
 /**
- * Every page the build prerenders, with the name each one goes by. The
- * sidebar's lists are the source, so a role added to the corpus gets a page
- * (and a sitemap entry) without a second list to keep in step.
+ * Every page the build prerenders, with the name each one goes by. The rail
+ * is the source: every stop on it is a page, so a role added to the corpus
+ * gets a page (and a sitemap entry) without a second list to keep in step.
  */
-import { jobsSection, volunteeringSection } from '../career/sidebar.ts';
-import CaseStudySections from '../data/sidebar/sidebar-data.json';
+import { pageData } from '../initial-data.ts';
+import { rail } from '../rail/model.ts';
 
 export const SITE_ORIGIN = 'https://www.joshmleslie.com';
 
@@ -16,41 +16,25 @@ export interface SiteRoute {
 	data?: { key: string; file: string };
 }
 
-function sectionRoutes(): SiteRoute[] {
-	const seen = new Set<string>();
-	const routes: SiteRoute[] = [];
-	for (const child of [...jobsSection.children, ...volunteeringSection.children]) {
-		const path = `/blog/${child.url}`;
-		if (seen.has(path)) continue; // roles listed under both Jobs and Volunteering
-		seen.add(path);
-		routes.push({
-			path,
-			name: child.name,
-			data: { key: `blog/${child.url}`, file: `blog/${child.url}.json` },
-		});
-	}
-	for (const section of CaseStudySections) {
-		for (const child of section.children) {
-			routes.push({
-				path: `/case-study/${child.url}`,
-				name: child.name,
-				data: {
-					key: `case-study/${child.url}`,
-					file: `case-study-assets/${child.url}/${child.url}.json`,
-				},
-			});
-		}
-	}
-	return routes;
+function dataFor(path: string): SiteRoute['data'] {
+	const match = path.match(/^\/(blog|case-study)\/([^/]+)$/);
+	if (!match) return undefined;
+	const { key, url } = pageData(match[1] as 'blog' | 'case-study', match[2]);
+	return { key, file: url.slice(1) };
 }
 
-export const siteRoutes: SiteRoute[] = [
-	{ path: '/', name: 'About' },
-	{ path: '/resume', name: 'Résumé' },
-	{ path: '/calendar', name: 'Calendar' },
-	{ path: '/games', name: 'Games' },
-	...sectionRoutes(),
-];
+function buildRoutes(): SiteRoute[] {
+	const routes = new Map<string, SiteRoute>();
+	for (const stop of [...rail.pages, ...rail.sections.flatMap((s) => s.stops)]) {
+		// Game stops are /games plus a query; Pages serves them all from games.html.
+		const path = stop.href.split('?')[0];
+		// Roles listed under both Jobs and Volunteering are one page.
+		if (!routes.has(path)) routes.set(path, { path, name: stop.label, data: dataFor(path) });
+	}
+	return [...routes.values()];
+}
+
+export const siteRoutes: SiteRoute[] = buildRoutes();
 
 export function routeFor(pathname: string): SiteRoute | undefined {
 	const path = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;

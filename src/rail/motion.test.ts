@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { heading, nearestIndex, pathLength, pointAlong, rideDurations, rideKeyframes, rideMs, TIMING, tripScale } from './motion.ts';
+import { heading, nearestIndex, pathLength, pointAlong, rideKeyframes, rideMs, TIMING, tripScale } from './motion.ts';
 
 const P = (x: number, y: number) => ({ x, y });
 
@@ -10,23 +10,28 @@ describe('pathLength', () => {
 	});
 });
 
-describe('rideDurations', () => {
+describe('ride timing', () => {
+	const durations = (rides: { x: number; y: number }[][]) => {
+		const scale = tripScale(rides);
+		return rides.map((r) => rideMs(r, scale));
+	};
+
 	it('keeps one speed across rides of different lengths', () => {
-		const [a, b] = rideDurations([[P(0, 0), P(0, 180)], [P(0, 0), P(0, 360)]]);
+		const [a, b] = durations([[P(0, 0), P(0, 180)], [P(0, 0), P(0, 360)]]);
 		assert.equal(b / a, 2);
 		assert.equal(a, 180 / TIMING.speed);
 	});
 
 	it('gives a short hop a minimum duration', () => {
-		assert.deepEqual(rideDurations([[P(0, 0), P(0, 10)]]), [TIMING.minRideMs]);
+		assert.deepEqual(durations([[P(0, 0), P(0, 10)]]), [TIMING.minRideMs]);
 	});
 
 	it('spends no time on a ride that goes nowhere', () => {
-		assert.deepEqual(rideDurations([[P(5, 5), P(5, 5)]]), [0]);
+		assert.deepEqual(durations([[P(5, 5), P(5, 5)]]), [0]);
 	});
 
 	it('speeds a long trip up to fit the cap, keeping the proportions', () => {
-		const ms = rideDurations([[P(0, 0), P(0, 900)], [P(0, 0), P(0, 450)]]);
+		const ms = durations([[P(0, 0), P(0, 900)], [P(0, 0), P(0, 450)]]);
 		assert.ok(Math.abs(ms[0] + ms[1] - TIMING.maxTripMs) < 1e-9);
 		assert.ok(Math.abs(ms[0] / ms[1] - 2) < 1e-9);
 	});
@@ -101,18 +106,5 @@ describe('pointAlong', () => {
 describe('nearestIndex', () => {
 	it('picks the closest candidate', () => {
 		assert.equal(nearestIndex(P(38, 61), [P(38, 0), P(38, 60), P(38, 120)]), 1);
-	});
-});
-
-describe('tripScale and rideMs', () => {
-	it('leave a short trip at cruising speed', () => {
-		assert.equal(tripScale([[P(0, 0), P(0, 200)]]), 1);
-		assert.equal(rideMs([P(0, 0), P(0, 180)]), 200);
-	});
-	it('scale a long trip so its rides sum to the cap', () => {
-		const rides = [[P(0, 0), P(0, 900)], [P(0, 0), P(0, 900)]];
-		const scale = tripScale(rides);
-		const total = rides.reduce((sum, r) => sum + rideMs(r, scale), 0);
-		assert.ok(Math.abs(total - TIMING.maxTripMs) < 1e-9);
 	});
 });

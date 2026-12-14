@@ -9,7 +9,7 @@ export interface Point {
 	y: number;
 }
 
-export interface Timing {
+interface Timing {
 	/** Cruising speed, px per ms. */
 	speed: number;
 	/** No ride is quicker than this, so a short hop still reads as travel. */
@@ -29,24 +29,15 @@ export function pathLength(points: Point[]): number {
 }
 
 /** A ride's natural duration: length over speed, at least minRideMs; nothing for no distance. */
-export function rideMs(points: Point[], scale = 1, timing: Timing = TIMING): number {
+export function rideMs(points: Point[], scale = 1): number {
 	const len = pathLength(points);
-	return len === 0 ? 0 : Math.max(timing.minRideMs, len / timing.speed) * scale;
+	return len === 0 ? 0 : Math.max(TIMING.minRideMs, len / TIMING.speed) * scale;
 }
 
 /** The factor (at most 1) that fits a whole trip's rides into maxTripMs. */
-export function tripScale(rides: Point[][], timing: Timing = TIMING): number {
-	const total = rides.reduce((sum, pts) => sum + rideMs(pts, 1, timing), 0);
-	return total > timing.maxTripMs ? timing.maxTripMs / total : 1;
-}
-
-/**
- * How long each ride takes: one speed for all, each at least minRideMs, and
- * all of them scaled down together if the trip would run past maxTripMs.
- */
-export function rideDurations(rides: Point[][], timing: Timing = TIMING): number[] {
-	const scale = tripScale(rides, timing);
-	return rides.map((pts) => rideMs(pts, scale, timing));
+export function tripScale(rides: Point[][]): number {
+	const total = rides.reduce((sum, pts) => sum + rideMs(pts), 0);
+	return total > TIMING.maxTripMs ? TIMING.maxTripMs / total : 1;
 }
 
 /**

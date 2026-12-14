@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import AnimateHeight from 'react-animate-height';
-import { initialDataKey, readInitialData } from '../initial-data';
+import { pageData, readInitialData } from '../initial-data';
 import { routeFor } from '../seo/site-routes';
 import { useTypedParams } from '../use/use-typed-params';
 import './case-study.scss';
@@ -102,7 +102,7 @@ const CaseStudyComponent: React.FC = () => {
 	const [loaded, setLoaded] = useState<{slug: string; data: CaseStudyData | null} | null>(
 		() => {
 			const data =
-				caseName && readInitialData<CaseStudyData>(initialDataKey('case-study', caseName));
+				caseName && readInitialData<CaseStudyData>(pageData('case-study', caseName).key);
 			return data ? {slug: caseName, data} : null;
 		}
 	);
@@ -116,7 +116,7 @@ const CaseStudyComponent: React.FC = () => {
 		(async () => {
 			let data: CaseStudyData | null = null;
 			try {
-				data = await fetch(`/case-study-assets/${caseName}/${caseName}.json`).then((r) =>
+				data = await fetch(pageData('case-study', caseName).url).then((r) =>
 					r.json()
 				);
 			} catch (e) {

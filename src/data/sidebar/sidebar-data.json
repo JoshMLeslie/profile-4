@@ -1,19 +1,12 @@
 [
 	{
-		"sectionTitle": "Case Studies",
-		"initCollapsed": false,
-		"urlBase": "case-study",
-		"children": [
-			{
-				"url": "rro",
-				"name": "RRO",
-				"dateText": "2025.02"
-			},
-			{
-				"url": "driverless-2017",
-				"name": "Driverless NYC",
-				"dateText": "2017.05"
-			}
-		]
+		"url": "rro",
+		"name": "RRO",
+		"dateText": "2025.02"
+	},
+	{
+		"url": "driverless-2017",
+		"name": "Driverless NYC",
+		"dateText": "2017.05"
 	}
 ]

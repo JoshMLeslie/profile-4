@@ -1,22 +1,15 @@
 /**
- * The sidebar's Jobs and Volunteering lists, derived from the career corpus
- * instead of kept as a second copy in sidebar-data.json. Which section a role
+ * The rail's Jobs and Volunteering lists, derived from the career corpus
+ * instead of kept as a second copy. Which section a role
  * lands in, its dates, and its order all come from the corpus; this file only
  * holds presentation: short display names and the blog slugs pages live at.
  */
 import { corpus, type Experience } from './corpus.ts';
 
-interface SidebarEntry {
+export interface SidebarEntry {
 	url: string;
 	name: string;
 	dateText: string;
-}
-
-export interface SidebarSection {
-	sectionTitle: string;
-	urlBase?: string;
-	initCollapsed?: boolean;
-	children: SidebarEntry[];
 }
 
 /** Sidebar labels where the corpus org name is too long for the column. */
@@ -60,19 +53,8 @@ function entries(category: Experience['category']): SidebarEntry[] {
 		}));
 }
 
-export const jobsSection: SidebarSection = {
-	sectionTitle: 'Jobs',
-	urlBase: 'blog',
-	initCollapsed: false,
-	children: entries('professional'),
-};
-
-export const volunteeringSection: SidebarSection = {
-	sectionTitle: 'Volunteering',
-	urlBase: 'blog',
-	initCollapsed: true,
-	children: entries('volunteer'),
-};
+export const jobs: SidebarEntry[] = entries('professional');
+export const volunteering: SidebarEntry[] = entries('volunteer');
 
 const links = corpus.profile.links ?? {};
 

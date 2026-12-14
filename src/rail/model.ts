@@ -7,9 +7,9 @@
  * Nothing here is a second copy of a career fact.
  */
 import { telHref } from '../career/corpus.ts';
-import { contact, jobsSection, volunteeringSection } from '../career/sidebar.ts';
+import { contact, jobs, volunteering } from '../career/sidebar.ts';
 import GamesData from '../data/games.json';
-import CaseStudySections from '../data/sidebar/sidebar-data.json';
+import CaseStudies from '../data/sidebar/sidebar-data.json';
 import ExternalLinkData from '../data/sidebar/sidebar-external-links.json';
 
 /** A row the car can park at: a page inside this site. */
@@ -76,8 +76,7 @@ function itemStops(sectionId: SectionId, base: string, children: { url: string; 
 	}));
 }
 
-export function buildRail(): Rail {
-	const caseChildren = CaseStudySections.flatMap((s) => s.children);
+function buildRail(): Rail {
 	const sections: Section[] = [
 		{
 			id: 'games',
@@ -98,22 +97,22 @@ export function buildRail(): Rail {
 		{
 			id: 'cases',
 			label: 'Case Studies',
-			count: caseChildren.length,
-			stops: itemStops('cases', 'case-study', caseChildren),
+			count: CaseStudies.length,
+			stops: itemStops('cases', 'case-study', CaseStudies),
 			externals: [],
 		},
 		{
 			id: 'jobs',
 			label: 'Jobs',
-			count: jobsSection.children.length,
-			stops: itemStops('jobs', 'blog', jobsSection.children),
+			count: jobs.length,
+			stops: itemStops('jobs', 'blog', jobs),
 			externals: [],
 		},
 		{
 			id: 'vol',
 			label: 'Volunteering',
-			count: volunteeringSection.children.length,
-			stops: itemStops('vol', 'blog', volunteeringSection.children),
+			count: volunteering.length,
+			stops: itemStops('vol', 'blog', volunteering),
 			externals: [],
 		},
 		{
@@ -148,6 +147,6 @@ export function buildRail(): Rail {
 export const rail = buildRail();
 
 /** Every stop on the rail, pages first. */
-export function allStops(r: Rail = rail): Stop[] {
-	return [...r.pages, ...r.sections.flatMap((s) => s.stops)];
+export function allStops(): Stop[] {
+	return [...rail.pages, ...rail.sections.flatMap((s) => s.stops)];
 }

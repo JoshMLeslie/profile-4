@@ -3,7 +3,7 @@
  * aria-current. Runs during render, so the prerendered HTML and the first
  * client render agree.
  */
-import { allStops, rail as defaultRail, type Rail, type SectionId, type Stop } from './model.ts';
+import { allStops, type SectionId, type Stop } from './model.ts';
 
 export interface LocateHints {
 	/** The section open right now, if any. */
@@ -27,9 +27,9 @@ export function stopHref(pathname: string, search = ''): string {
  * then the first listing. A first render has no open section and no click, so
  * it always takes the first listing.
  */
-export function locate(pathname: string, search = '', hints: LocateHints = {}, r: Rail = defaultRail): Stop | null {
+export function locate(pathname: string, search = '', hints: LocateHints = {}): Stop | null {
 	const href = stopHref(pathname, search);
-	const matches = allStops(r).filter((s) => s.href === href);
+	const matches = allStops().filter((s) => s.href === href);
 	if (matches.length <= 1) return matches[0] ?? null;
 	return (
 		matches.find((s) => s.sectionId && s.sectionId === hints.open) ??

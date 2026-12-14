@@ -11,7 +11,17 @@ const store = new Map<string, unknown>();
 
 export type InitialData = Record<string, unknown>;
 
-export const initialDataKey = (kind: 'blog' | 'case-study', slug: string) => `${kind}/${slug}`;
+/**
+ * Where a blog post's or case study's data lives: its key in the inlined data
+ * and its URL (a file under public/). The prerender reads the file and the
+ * client fetches the URL, so both must come from here.
+ */
+export function pageData(kind: 'blog' | 'case-study', slug: string): { key: string; url: string } {
+	return {
+		key: `${kind}/${slug}`,
+		url: kind === 'blog' ? `/blog/${slug}.json` : `/case-study-assets/${slug}/${slug}.json`,
+	};
+}
 
 export function seedInitialData(entries: InitialData): void {
 	store.clear();

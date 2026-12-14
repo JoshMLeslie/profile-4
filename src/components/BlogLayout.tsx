@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { initialDataKey, readInitialData } from '../initial-data';
+import { pageData, readInitialData } from '../initial-data';
 import { useTypedParams } from '../use/use-typed-params';
 import './blog-layout.scss';
 
@@ -32,7 +32,7 @@ const BlogLayoutComponent: React.FC = () => {
 	const heroRef = useRef<null | HTMLImageElement>(null);
 	// A prerendered page starts with its post already in hand (see initial-data.ts).
 	const [loaded, setLoaded] = useState<Loaded | null>(() => {
-		const data = blogName && readInitialData<BlogProps>(initialDataKey('blog', blogName));
+		const data = blogName && readInitialData<BlogProps>(pageData('blog', blogName).key);
 		return data ? {slug: blogName, data} : null;
 	});
 	const [imgLoading, setImgLoading] = useState(true);
@@ -43,7 +43,7 @@ const BlogLayoutComponent: React.FC = () => {
 		(async () => {
 			let data: BlogProps | null = null;
 			try {
-				data = await fetch(`/blog/${blogName}.json`).then((r) => r.json());
+				data = await fetch(pageData('blog', blogName).url).then((r) => r.json());
 			} catch (e) {
 				console.warn('error retrieving blog info. ref:', blogName, e);
 				alert('broken link');

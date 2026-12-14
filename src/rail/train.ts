@@ -13,7 +13,7 @@ import type { SectionId } from './model.ts';
 import { carTransform, nearestIndex, pointAlong, rideKeyframes, rideMs, tripScale, type Point } from './motion.ts';
 import { placeAfter, type Leg, type Place } from './plan.ts';
 
-export const SWAP_MS = 240;
+const SWAP_MS = 240;
 /** Every stop sits on a vertical line, so a parked car stands upright. */
 const PARKED = 90;
 const EASE = 'cubic-bezier(0.45, 0, 0.25, 1)';
@@ -57,10 +57,6 @@ export class Train {
 
 	constructor(parts: TrainParts) {
 		this.parts = parts;
-	}
-
-	get at(): Place | null {
-		return this.place;
 	}
 
 	/** Re-measure and re-place the parked car, after a scroll, resize, or font load. */
@@ -178,7 +174,7 @@ export class Train {
 
 	/** Scroll the middle, instantly, so a place's row is in view. */
 	private reveal(p: Place, block: ScrollLogicalPosition = 'nearest'): void {
-		const key = p.kind === 'exit' || p.kind === 'exitCorner' || p.kind === 'entry' ? `station|${p.section}` : placeKey(p);
+		const key = p.kind === 'exit' || p.kind === 'exitCorner' || p.kind === 'entry' ? placeKey({ kind: 'station', section: p.section }) : placeKey(p);
 		this.parts.root.querySelector(`[data-rail-place="${key}"]`)?.scrollIntoView({ block, behavior: 'instant' });
 	}
 

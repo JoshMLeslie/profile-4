@@ -5,7 +5,7 @@ import { initialOpen, locate } from './locate.ts';
 import { rail, type ExternalItem, type Section, type SectionId, type Stop } from './model.ts';
 import { planTrip, restingPlace } from './plan.ts';
 import './rail.scss';
-import { Train } from './train.ts';
+import { placeKey, Train } from './train.ts';
 import { useHydrated } from '../use/use-hydrated.ts';
 
 /** Startup navigations (the 404 page's bounce back to the real URL) don't animate. */
@@ -26,7 +26,9 @@ const StopRow: React.FC<{ stop: Stop; current: boolean }> = ({ stop, current }) 
 			to={stop.href}
 			state={stop.sectionId ? ({ railSection: stop.sectionId } satisfies RailState) : undefined}
 			aria-current={current ? 'page' : undefined}
-			data-rail-place={stop.sectionId ? `item|${stop.sectionId}|${stop.id}` : `page|${stop.id}`}
+			data-rail-place={placeKey(
+				stop.sectionId ? { kind: 'item', section: stop.sectionId, stopId: stop.id } : { kind: 'page', stopId: stop.id },
+			)}
 		>
 			<Dot kind={stop.sectionId ? 'dot' : 'ring'} />
 			<span className="rail-label">{stop.label}</span>
@@ -66,7 +68,7 @@ const SectionBlock: React.FC<{
 			className="rail-row rail-station"
 			aria-expanded={open}
 			aria-controls={`rail-${section.id}`}
-			data-rail-place={`station|${section.id}`}
+			data-rail-place={placeKey({ kind: 'station', section: section.id })}
 			onClick={() => onToggle(section.id)}
 		>
 			<Dot kind="station-ring" />

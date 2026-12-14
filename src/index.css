@@ -1,11 +1,6 @@
 @import url('./font.css');
 
 :root {
-	--black: #11111d;
-	--white: #e2e2e2;
-	--primary: #6495ed;
-	--secondary: #262856;
-
 	/* Refresh palette (dark). Rail and new pages read these; see the light
 	   overrides below. Values come from the r7 prototype. */
 	--bg: #11111d;
@@ -84,9 +79,6 @@ button {
 
 @media (prefers-color-scheme: light) {
 	:root {
-
-		--primary: #262856;
-		--secondary: #6495ed;
 
 		--bg: #ffffff;
 		--ink: #213547;

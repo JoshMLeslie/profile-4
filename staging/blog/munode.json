@@ -1,0 +1,27 @@
+{
+	"header": {
+		"title": "muNode"
+	},
+	"content": [
+		{
+			"type": "h2",
+			"text": "Overview"
+		},
+		{
+			"type": "p",
+			"text": "Co-founded muNode, a Web3 gateway platform built around privacy and personal data ownership. The through-line was giving people a gateway to decentralized services without surrendering custody of their own data. Built with TypeScript, React, Docker, and Linux."
+		},
+		{
+			"type": "h2",
+			"text": "Projects"
+		},
+		{
+			"type": "h3",
+			"text": "Gateway Architecture"
+		},
+		{
+			"type": "p",
+			"text": "Architected blockchain integration across Ethereum networks, with µDNS resolving µDomains, Solid Pods for user-owned data management, and decentralized µApplications running against them."
+		}
+	]
+}

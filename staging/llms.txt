@@ -1,0 +1,31 @@
+# Joshua M. Leslie
+
+> Senior Fullstack Engineer. Fullstack product engineer with an industrial design background. Takes public-facing software from concept through launch and handoff, including a year building interfaces for policymakers and the public at the Federal Reserve Bank of New York, with civic tech on the side.
+
+## Career data
+
+- [MCP server](https://www.joshmleslie.com/mcp): query this career history with the Model Context Protocol
+- [Career corpus](https://www.joshmleslie.com/mcp/corpus): the whole history as one JSON document, the same data this site and its résumé are built from
+- [Résumé (PDF)](https://www.joshmleslie.com/josh-leslie-resume.pdf)
+
+## Pages
+
+- [About](https://www.joshmleslie.com/)
+- [Résumé](https://www.joshmleslie.com/resume)
+- [Calendar](https://www.joshmleslie.com/calendar)
+- [All games](https://www.joshmleslie.com/games)
+- [RRO](https://www.joshmleslie.com/case-study/rro)
+- [Driverless NYC](https://www.joshmleslie.com/case-study/driverless-2017)
+- [Opendoor](https://www.joshmleslie.com/blog/opendoor)
+- [Shop Quinky](https://www.joshmleslie.com/blog/quinky)
+- [Fashionphile](https://www.joshmleslie.com/blog/fashionphile)
+- [Gather Flora](https://www.joshmleslie.com/blog/gather-flora)
+- [Ace Makerspace](https://www.joshmleslie.com/blog/amt)
+- [Dynepic](https://www.joshmleslie.com/blog/dynepic)
+- [muNode](https://www.joshmleslie.com/blog/munode)
+- [OSMS](https://www.joshmleslie.com/blog/osms)
+- [Fed. Reserve](https://www.joshmleslie.com/blog/ny-fed)
+- [ADP](https://www.joshmleslie.com/blog/adp)
+- [Digital Minion](https://www.joshmleslie.com/blog/digital-minion)
+- [PCW](https://www.joshmleslie.com/blog/pcw)
+- [Punks With Lunch](https://www.joshmleslie.com/blog/pwl)

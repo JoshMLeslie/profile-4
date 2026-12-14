@@ -1,0 +1,254 @@
+{
+	"description": "In spring 2017 I entered the Driverless Future Challenge, run by Blank Space with the City of New York, with a May 18 deadline. My entry skipped the gadget, the app, and the poster. It proposed PAX, one transportation department for the whole four-state metro area, on the bet that once the region runs as one system, driverless vehicles are the easy part.",
+	"urlTitle": "https://www.archdaily.com/805948/driverless-future-a-challenge-to-shape-the-impact-of-autonomous-transportation-in-partnership-with-the-city-of-new-york",
+	"examination": [
+		{
+			"type": "image",
+			"fileName": "csa.jpg",
+			"text": "CSA map",
+			"expanded": true
+		},
+		{
+			"type": "h2",
+			"text": "The wall"
+		},
+		{
+			"type": "p",
+			"text": "I worked it out over about seven weeks on letter-size sheets: a values sheet, a census map of the region, and a route map for each borough. The evening before the deadline I pinned them to a black wall in rough geographic order and photographed it."
+		},
+		{
+			"type": "image",
+			"fileName": "wall.jpg",
+			"text": "wall"
+		},
+		{
+			"type": "p",
+			"text": "In the write-up I called it a mountain I'd only scratched the top of. What follows is the part that made it onto the wall."
+		},
+		{
+			"type": "h2",
+			"text": "One region, not five boroughs"
+		},
+		{
+			"type": "p",
+			"text": "Commutes don't stop at the city line, so I started with the Census Bureau's Combined Statistical Area, which spans New York, New Jersey, Connecticut, and Pennsylvania. I drew it county by county and copied 2015 census figures down the side."
+		},
+		{
+			"type": "list",
+			"text": [
+				"23,723,696 people over 13,853 square miles.",
+				"Brooklyn, Queens, the Bronx, and Staten Island had the longest average commutes, 41.7 to 43 minutes, against 31.1 in Manhattan and 25.9 nationally.",
+				"Household income in Brooklyn, Queens, and the Bronx was about $32,000 to $34,000, against about $73,000 in Manhattan."
+			]
+		},
+		{
+			"type": "p",
+			"text": "In Brooklyn, Queens, and the Bronx, the longest rides went with the lowest incomes. And no single agency covers the whole map."
+		},
+		{
+			"type": "h2",
+			"text": "How transit talks to riders"
+		},
+		{
+			"type": "p",
+			"text": "The other half was communication. I went through the reader comments on a December 2016 DNAinfo story about 'slow turn boxes'. The ones that stuck were about information, not traffic:"
+		},
+		{
+			"type": "list",
+			"text": [
+				"'No one explains how costly improvements will be, durations, or revenue sources!'",
+				"One reader said the DoT 'sincerely stinks' at getting information to the public.",
+				"My note under them: explain how much a project costs, how long it may take, and where the money is coming from."
+			]
+		},
+		{
+			"type": "p",
+			"text": "Then I marked up a real notice. In May 2017 the MTA shut the L between 8 Av and Broadway Junction for two weekends and posted 11x17 'Planned Service Changes' sheets about it. It puts a lot on one page: a banner, a big L bullet, 'WEEKENDS' in a box, two date ranges, the headline, a line of alternate routes, a two-column list of transfers and shuttle buses, a route map with a schedule table in one corner, an ADA notice in another, and a 'Planned Work / Track Maintenance' strip. I went over a printed copy in pen:"
+		},
+		{
+			"type": "list",
+			"text": [
+				"Beside the L bullet, the banner, and 'WEEKENDS': 'Graphical vs Informational Hierarchy ratio here is wrong.'",
+				"On the map's caption bar: 'Too small, See above.' On the map itself: 'Too small!'",
+				"On the schedule table: 'Why does this take up so much space + not talked about?'",
+				"The 'Take…' line of alternatives, and the track maintenance strip: 'Redundant,' twice.",
+				"The ADA notice: struck 'service change', 'accessible', 'with planning your trip', and 'use your preferred relay service provider or'."
+			]
+		},
+		{
+			"type": "image",
+			"fileName": "mta-notice.jpg",
+			"text": "annotated MTA notice"
+		},
+		{
+			"type": "h2",
+			"text": "Process"
+		},
+		{
+			"type": "p",
+			"text": "Every sheet is dated, YYMMDD. The notebook goes back to March 28. Brooklyn, Queens, and Manhattan came on April 5, 6, and 7; the census map the same week, revised on the 18th; a second pass on the Bronx and Staten Island on April 20; the logo sheet on May 17. Changes went on yellow Post-its rather than new sheets: the A extended to Marble Hill, Jamaica Station redrawn, a connector across the Verrazzano, and a note on how to roll out autonomous cabs."
+		}
+	],
+	"suggestion": [
+		{
+			"type": "h2",
+			"text": "PAX"
+		},
+		{
+			"type": "p",
+			"text": "The core proposal was a regional department of transportation for the whole CSA, one that focuses on design in a way no transit agency had. I called it PAX. A tab in the notebook still calls it 'Tri-State DoT'."
+		},
+		{
+			"type": "p",
+			"text": "Its values went on one sheet:"
+		},
+		{
+			"type": "list",
+			"text": [
+				"Growth: get bigger, and better serve the growing community.",
+				"Equity: increase financial security and reduce or eliminate debts, through a PAX tax pooled across the states in the region.",
+				"Prosperity, which replaced 'Sustainability': 'Don't aim to break even, aim to give; for surplus.'",
+				"Resilience: redundant safety nets for maintenance downtime, storms, and customer needs."
+			]
+		},
+		{
+			"type": "image",
+			"fileName": "ethics.jpg",
+			"text": "values sheet"
+		},
+		{
+			"type": "h2",
+			"text": "PAX W"
+		},
+		{
+			"type": "p",
+			"text": "The backbone was an orbital line, PAX W, that links Brooklyn, Queens, and the Bronx without going through Manhattan, mostly on track that already exists."
+		},
+		{
+			"type": "list",
+			"text": [
+				"From DeKalb down 4th Ave, then onto the Bay Ridge freight line, crossing the F, Q, and 2/5 on the way to New Lots.",
+				"Some of the L repurposed into PAX W, especially after its planned 2019 closure, out to Broadway Station.",
+				"North on freight track through Queens to Ditmars, over to the 6 just south of E 143rd St, and on to the end of the line at E 180th St."
+			]
+		},
+		{
+			"type": "p",
+			"text": "I also checked whether one fleet could share the tracks: numbered-line cars run about 8.6 by 51 feet, lettered-line cars 9.75 to 10 by 60 to 75."
+		},
+		{
+			"type": "image",
+			"fileName": "brooklyn.jpg",
+			"text": "Brooklyn sheet"
+		},
+		{
+			"type": "image",
+			"fileName": "manhattan-bronx-nj.jpg",
+			"text": "regional map"
+		},
+		{
+			"type": "h2",
+			"text": "Borough by borough"
+		},
+		{
+			"type": "list",
+			"text": [
+				"Staten Island. First note on the sheet: 'There really should be more connection to ST.' Extend the R from 95th St across the Verrazzano to the Staten Island Railway at Grasmere, about three miles (attempted in 1923), run rail up Route 78 in New Jersey to the Bayonne Bridge, and put at least four autonomous-vehicle hubs on the island.",
+				"JFK. 'So the Air Train is useless!' Run a JFK express from Lex Ave and 53rd St in Midtown to Broadway Station, then Jamaica Station, then the airport.",
+				"New Jersey. A tunnel under the Hudson from North Bergen to the 103rd St station, built for autonomous cabs. My estimate was about $250 million."
+			]
+		},
+		{
+			"type": "h2",
+			"text": "Driverless as a feeder"
+		},
+		{
+			"type": "p",
+			"text": "Autonomous vehicles show up on the maps as feeders to rail, not replacements for it: hubs at Jamaica Station, Broadway Station, and across Staten Island. The rollout starts small, on fixed routes like a dedicated autonomous-cab line from Ditmars to LaGuardia, so people feel some 'Control'."
+		},
+		{
+			"type": "h3",
+			"text": "Olli"
+		},
+		{
+			"type": "p",
+			"text": "For a vehicle, I sketched Local Motors' Olli shuttle from an MIT Technology Review piece: $250,000, or $10,000 to $12,000 a month to lease, a top speed of about 35 mph, and aimed at disabled and elderly riders. A real vehicle with a price, as a candidate for the hubs."
+		},
+		{
+			"type": "image",
+			"fileName": "olli.jpg",
+			"text": "Olli sketch"
+		},
+		{
+			"type": "h2",
+			"text": "A name"
+		},
+		{
+			"type": "p",
+			"text": "The day before the deadline I filled a sheet with wordmarks: PAX over NYC, NYC over PAX, a NEW YORK CITY PAX in the striped style of the city's DOT logo, and variants for other cities, PAX LA and PAX CHI. One line sums up the agency: 'CSA DoT = PAX'. The note at the top sums up the sheet: 'Hire a graphic Artist. Always.'"
+		},
+		{
+			"type": "image",
+			"fileName": "logo-studies.jpg",
+			"text": "logo studies"
+		},
+		{
+			"type": "h2",
+			"text": "The L notice, redone"
+		},
+		{
+			"type": "p",
+			"text": "The challenge also sent me back to that L notice. On August 2, 2017, I rebuilt it in one InDesign session: a single Letter-size page in Helvetica Neue, with a pair of MTA blues."
+		},
+		{
+			"type": "list",
+			"text": [
+				"'Planned Service Changes' and 'WEEKENDS' became one header, 'Weekend Change', next to the MTA mark.",
+				"The ADA notice moved from the corner of the map to directly under the header, cut to 'This affects at least one ADA station. Need help? Please call 511 toll free. If deaf or hard of hearing, dial 711.'",
+				"The two date ranges became a start and end table, next to a clock icon.",
+				"The L bullet shrank to sit beside the headline, now 'No service between 8 Ave and Broadway Junction.'",
+				"Alternate trains got a labeled row of route bullets, and buses got their own section: the M14A/D along 14th St. and the three Brooklyn shuttle segments.",
+				"The map, the schedule table, the track maintenance strip, and the mta.info line are gone."
+			]
+		},
+		{
+			"type": "image",
+			"fileName": "mta-redo.jpg",
+			"text": "redo"
+		},
+		{
+			"type": "p",
+			"text": "That's InDesign's own 256-pixel page preview, pulled out of the file. The last save is 11:03 that night, with a 'keep working here' note still on the page."
+		},
+		{
+			"type": "h2",
+			"text": "PAX, put together"
+		},
+		{
+			"type": "p",
+			"text": "The three-minute pitch put it into one system. PAX, slang for passenger and Latin for peace, would sit over the region's existing transit authorities with two jobs: unify and guide them so the region runs as one network, and set and hold the funding for all of it."
+		},
+		{
+			"type": "list",
+			"text": [
+				"Who it serves: the whole CSA. 23.7 million people, including 70% of New Jersey, 54% of Connecticut, 45% of New York State, and 7% of Pennsylvania.",
+				"Money: one pooled tax across the region, banded by household income. My rough models put it at $17 to $50 billion a year, run for surplus rather than break-even.",
+				"Network: PAX W and the cross-border links stitch the boroughs and the neighboring states into one map.",
+				"Driverless: autonomous cabs and shuttles feed the rail hubs, phased in on fixed routes.",
+				"Riders: one name, and notices that put the information first. The logo studies and the L notice redo were where that started."
+			]
+		},
+		{
+			"type": "p",
+			"text": "In the write-up I said the biggest problem PAX would face wasn't funding or train delays. It was the stigma of automated transit."
+		},
+		{
+			"type": "p",
+			"text": "Blank Space picked four finalists to pitch the city that July. The prize went to Public Square by FXFOWLE Architects and Sam Schwartz Engineering, a plug-and-play system for giving street space back to pedestrians."
+		},
+		{
+			"type": "p",
+			"text": "Nearly a decade later, the driverless future is closer, but it still isn't really here."
+		}
+	]
+}

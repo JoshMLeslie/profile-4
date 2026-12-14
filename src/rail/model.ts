@@ -32,6 +32,9 @@ export interface ExternalItem {
 
 export type SectionId = 'games' | 'cases' | 'jobs' | 'vol' | 'links';
 
+/** Top to bottom down the rail. The trip planner reads it to tell north from south. */
+export const SECTION_ORDER: readonly SectionId[] = ['games', 'cases', 'jobs', 'vol', 'links'];
+
 export interface Section {
 	id: SectionId;
 	label: string;

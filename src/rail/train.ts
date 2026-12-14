@@ -5,8 +5,9 @@
  * things.
  *
  * Geometry is read from the DOM every time, never cached across a swap or a
- * scroll: each row's dot ([data-rail-dot]) is the truth, and the loop corner
- * sits --rail-jog below its station at --rail-loop-x.
+ * scroll: each row's dot ([data-rail-dot]) is the truth. A loop's top corner
+ * sits --rail-jog below its station at --rail-loop-x; its bottom junction is
+ * the bottom of its container, with the bottom corner --rail-jog above that.
  */
 import type { SectionId } from './model.ts';
 import { carTransform, nearestIndex, pointAlong, rideKeyframes, rideMs, tripScale, type Point } from './motion.ts';
@@ -125,12 +126,20 @@ export class Train {
 	}
 
 	private pointOf(p: Place): Point | null {
-		if (p.kind === 'entry') {
+		if (p.kind === 'entry' || p.kind === 'exit' || p.kind === 'exitCorner') {
 			const station = this.pointOf({ kind: 'station', section: p.section });
 			if (!station) return null;
 			const css = getComputedStyle(this.parts.root);
 			const num = (name: string) => parseFloat(css.getPropertyValue(name)) || 0;
-			return { x: station.x + num('--rail-loop-x') - num('--rail-trunk-x'), y: station.y + num('--rail-jog') };
+			const jog = num('--rail-jog');
+			const loopX = station.x + num('--rail-loop-x') - num('--rail-trunk-x');
+			if (p.kind === 'entry') return { x: loopX, y: station.y + jog };
+			// The bottom junction is where the loop's container ends (rail.scss .rail-jog-out);
+			// a closed loop has no height, so it sits just under the station.
+			const loop = this.parts.root.querySelector(`[data-subrail="${p.section}"]`);
+			if (!loop) return null;
+			const bottom = loop.getBoundingClientRect().bottom - this.parts.root.getBoundingClientRect().top;
+			return p.kind === 'exit' ? { x: station.x, y: bottom } : { x: loopX, y: bottom - jog };
 		}
 		const dot = this.parts.root.querySelector(`[data-rail-place="${placeKey(p)}"] [data-rail-dot]`);
 		if (!dot) return null;

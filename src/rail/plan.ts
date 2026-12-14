@@ -2,22 +2,32 @@
  * Trip planning for the rail's car, as pure functions over named places. The
  * engine (train.ts) turns places into measured points and animates them.
  *
+ * Each loop joins the trunk at both ends: at the top through its station, and
+ * at the bottom through the exit back onto the trunk. The car always takes the
+ * end that faces where it's going, so a trip only ever runs one way, north or
+ * south, and never overshoots a stop to come back to it.
+ *
  * The order is fixed, and the car and the accordion never move together:
- *   1. If the car is in a loop it's leaving, it rides back up to that
- *      section's station.
- *   2. It rides the trunk to where it waits: the target page, or the station
- *      of the section it is heading into.
+ *   1. If the car is in a loop it's leaving, it rides to that loop's end that
+ *      faces the destination.
+ *   2. It rides the trunk to where it waits: the target page, or the end of
+ *      the loop it is heading into that faces it.
  *   3. The accordion swaps (one section closes, another opens), if it changes.
- *   4. The car rides down into the open loop to its stop.
+ *   4. The car rides into the open loop to its stop.
  */
-import type { SectionId, Stop } from './model.ts';
+import { SECTION_ORDER, type SectionId, type Stop } from './model.ts';
 
 export type Place =
 	| { kind: 'page'; stopId: string }
+	/** The section's station on the trunk: the loop's top junction. */
 	| { kind: 'station'; section: SectionId }
-	/** The corner where a loop leaves the trunk at 45° and turns down. */
+	/** The top corner, where the loop leaves the station at 45° and turns down. */
 	| { kind: 'entry'; section: SectionId }
-	| { kind: 'item'; section: SectionId; stopId: string };
+	| { kind: 'item'; section: SectionId; stopId: string }
+	/** The bottom corner, where the loop turns back toward the trunk at 45°. */
+	| { kind: 'exitCorner'; section: SectionId }
+	/** The loop's bottom junction, on the trunk below it. */
+	| { kind: 'exit'; section: SectionId };
 
 export type Leg =
 	| { type: 'ride'; via: Place[] }
@@ -38,9 +48,20 @@ export function samePlace(a: Place | null, b: Place | null): boolean {
 	}
 }
 
-/** The section whose loop a place sits in, if any. */
+/** The section whose loop a place sits on, if any (junctions are on the trunk). */
 const loopOf = (p: Place | null): SectionId | null =>
-	p && (p.kind === 'item' || p.kind === 'entry') ? p.section : null;
+	p && (p.kind === 'item' || p.kind === 'entry' || p.kind === 'exitCorner') ? p.section : null;
+
+const order = (s: SectionId) => SECTION_ORDER.indexOf(s);
+
+/**
+ * Where a trunk place sits, top to bottom: pages above every section, and a
+ * loop's exit between its station and the next section's.
+ */
+function trunkRank(p: Place): number {
+	if (p.kind === 'page') return -1;
+	return order(p.section) + (p.kind === 'exit' ? 0.5 : 0);
+}
 
 /**
  * Where the car ends up: on its stop when the stop's section is open, on that
@@ -73,9 +94,6 @@ export function planTrip({ car, target, open, nextOpen }: TripInput): Leg[] {
 		return [...swap, ...(samePlace(car, end) ? [] : [{ type: 'jump' as const, to: end }])];
 	}
 
-	const legs: Leg[] = [];
-	const via: Place[] = [car];
-	let at: Place = car;
 	const carLoop = loopOf(car);
 
 	// Within one open loop, ride straight along it.
@@ -83,15 +101,31 @@ export function planTrip({ car, target, open, nextOpen }: TripInput): Leg[] {
 		return samePlace(car, end) ? [] : [{ type: 'ride', via: [car, end] }];
 	}
 
-	// 1. Out of the current loop, back up to its station.
+	const legs: Leg[] = [];
+	const via: Place[] = [car];
+	let at: Place = car;
+
+	// 1. Out of the current loop, by the end that faces the destination.
 	if (carLoop) {
-		if (car.kind === 'item') via.push({ kind: 'entry', section: carLoop });
-		at = { kind: 'station', section: carLoop };
-		via.push(at);
+		const south = end.kind !== 'page' && order(end.section) > order(carLoop);
+		const [corner, junction]: Place[] = south
+			? [{ kind: 'exitCorner', section: carLoop }, { kind: 'exit', section: carLoop }]
+			: [{ kind: 'entry', section: carLoop }, { kind: 'station', section: carLoop }];
+		if (!samePlace(car, corner)) via.push(corner);
+		via.push(junction);
+		at = junction;
 	}
 
-	// 2. Along the trunk to the page, or to the station the car waits at.
-	const wait: Place = end.kind === 'item' ? { kind: 'station', section: end.section } : end;
+	// 2. Along the trunk to the page, or to the end of the next loop that faces the car.
+	let into: Place[] = [];
+	let wait: Place = end;
+	if (end.kind === 'item') {
+		const fromAbove = trunkRank(at) <= order(end.section);
+		wait = fromAbove ? { kind: 'station', section: end.section } : { kind: 'exit', section: end.section };
+		into = fromAbove
+			? [wait, { kind: 'entry', section: end.section }, end]
+			: [wait, { kind: 'exitCorner', section: end.section }, end];
+	}
 	if (!samePlace(at, wait)) {
 		via.push(wait);
 		at = wait;
@@ -101,10 +135,8 @@ export function planTrip({ car, target, open, nextOpen }: TripInput): Leg[] {
 	// 3. The accordion, while the car waits.
 	legs.push(...swap);
 
-	// 4. Down into the loop.
-	if (end.kind === 'item') {
-		legs.push({ type: 'ride', via: [at, { kind: 'entry', section: end.section }, end] });
-	}
+	// 4. Into the loop.
+	if (into.length) legs.push({ type: 'ride', via: into });
 	return legs;
 }
 

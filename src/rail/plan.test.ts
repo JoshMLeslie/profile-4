@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { locate } from './locate.ts';
-import type { SectionId } from './model.ts';
+import { allStops, rail, SECTION_ORDER, type SectionId } from './model.ts';
 import { placeAfter, planTrip, restingPlace, type Leg, type Place } from './plan.ts';
 
 const stop = (path: string, search = '', open: SectionId | null = null) => locate(path, search, { open })!;
@@ -39,17 +39,18 @@ describe('planTrip', () => {
 		assert.deepEqual(describeLegs(legs), ['ride page:about > station:jobs', 'ride station:jobs > entry:jobs > item:jobs:adp']);
 	});
 
-	it('item to item across sections: out, along, swap, in', () => {
+	it('item to a section above: out the top, into the bottom', () => {
 		const legs = planTrip({
 			car: item('/blog/adp'),
 			target: stop('/case-study/driverless-2017'),
 			open: 'jobs',
 			nextOpen: 'cases',
 		});
+		// Case Studies is above Jobs: up out of Jobs' top, into Case Studies' bottom.
 		assert.deepEqual(describeLegs(legs), [
-			'ride item:jobs:adp > entry:jobs > station:jobs > station:cases',
+			'ride item:jobs:adp > entry:jobs > station:jobs > exit:cases',
 			'swap cases',
-			'ride station:cases > entry:cases > item:cases:driverless-2017',
+			'ride exit:cases > exitCorner:cases > item:cases:driverless-2017',
 		]);
 	});
 
@@ -97,8 +98,9 @@ describe('planTrip', () => {
 	it('a duplicated stop goes into the section it was clicked from', () => {
 		const target = stop('/blog/amt', '', 'vol');
 		const legs = planTrip({ car: item('/blog/adp'), target, open: 'jobs', nextOpen: 'vol' });
+		// Volunteering is below Jobs: down out of Jobs' bottom, into Volunteering's top.
 		assert.deepEqual(describeLegs(legs), [
-			'ride item:jobs:adp > entry:jobs > station:jobs > station:vol',
+			'ride item:jobs:adp > exitCorner:jobs > exit:jobs > station:vol',
 			'swap vol',
 			'ride station:vol > entry:vol > item:vol:amt',
 		]);
@@ -124,8 +126,66 @@ describe('planTrip', () => {
 		assert.deepEqual(describeLegs(legs), ['swap none', 'jump nowhere']);
 	});
 
+	it('leaving a loop southward takes its bottom exit', () => {
+		const legs = planTrip({ car: item('/blog/adp'), target: stop('/blog/pcw', '', 'vol'), open: 'jobs', nextOpen: 'vol' });
+		assert.equal(describeLegs(legs)[0], 'ride item:jobs:adp > exitCorner:jobs > exit:jobs > station:vol');
+	});
+
+	it('entering a loop from below comes up through its bottom', () => {
+		const legs = planTrip({ car: item('/blog/pcw', 'vol'), target: stop('/blog/adp'), open: 'vol', nextOpen: 'jobs' });
+		assert.deepEqual(describeLegs(legs), [
+			'ride item:vol:pcw > entry:vol > station:vol > exit:jobs',
+			'swap jobs',
+			'ride exit:jobs > exitCorner:jobs > item:jobs:adp',
+		]);
+	});
+
 	it('a game stop rides into Games like any item', () => {
 		const legs = planTrip({ car: page('/'), target: stop('/games', '?play=gravediner'), open: null, nextOpen: 'games' });
 		assert.equal(describeLegs(legs).at(-1), 'ride station:games > entry:games > item:games:gravediner');
 	});
 });
+
+/**
+ * Every place's height on the rail, top to bottom, for checking that a trip
+ * only ever runs one way. Pages sit above the sections; within a section the
+ * station, the top corner, the stops in order, the bottom corner, the exit.
+ */
+function height(p: Place): number {
+	if (p.kind === 'page') return rail.pages.findIndex((s) => s.id === p.stopId) - 10;
+	const base = SECTION_ORDER.indexOf(p.section) * 100;
+	switch (p.kind) {
+		case 'station':
+			return base;
+		case 'entry':
+			return base + 1;
+		case 'item':
+			return base + 2 + rail.sections.find((s) => s.id === p.section)!.stops.findIndex((s) => s.id === p.stopId);
+		case 'exitCorner':
+			return base + 98;
+		case 'exit':
+			return base + 99;
+	}
+}
+
+describe('planTrip never doubles back', () => {
+	const stops = allStops();
+	for (const from of stops) {
+		for (const to of stops) {
+			const open = initialOpenFor(from);
+			const nextOpen = to.sectionId ?? null;
+			const car = restingPlace(from, open)!;
+			it(`${from.id} → ${to.id}`, () => {
+				const legs = planTrip({ car, target: to, open, nextOpen });
+				const heights = legs.flatMap((l) => (l.type === 'ride' ? l.via.map(height) : []));
+				const deltas = heights.slice(1).map((h, i) => Math.sign(h - heights[i])).filter(Boolean);
+				assert.ok(deltas.every((d) => d === deltas[0]), `${describeLegs(legs).join(' | ')}`);
+			});
+		}
+	}
+});
+
+/** A stop's own section is open while the car sits at it; pages have none. */
+function initialOpenFor(stop: { sectionId?: SectionId }): SectionId | null {
+	return stop.sectionId ?? null;
+}

@@ -8,5 +8,15 @@
 			"square": "/image/games/gravediner-square.png",
 			"wide": "/image/games/gravediner-wide.png"
 		}
+	},
+	{
+		"slug": "iron-heart",
+		"title": "Iron Heart",
+		"url": "/games/iron-heart/",
+		"hook": "One room, one stove, one winter night. If the fire goes out, so do the lights.",
+		"art": {
+			"square": "/image/games/iron-heart-square.png",
+			"wide": "/image/games/iron-heart-wide.png"
+		}
 	}
 ]

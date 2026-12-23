@@ -59,7 +59,7 @@
 		"slug": "mta-open-data-2024",
 		"title": "MTA Ridership and COVID-19",
 		"url": "/apps/mta-open-data-2024/",
-		"hook": "MTA ridership set against COVID-19 rates, from the MTA's open data.",
+		"hook": "MTA ridership set against COVID-19 rates, from the NYC Department of Health and the MTA.",
 		"added": "2026-12-23"
 	},
 	{

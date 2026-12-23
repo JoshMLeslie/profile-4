@@ -4,6 +4,7 @@
 		"title": "Gravediner",
 		"url": "/games/gravediner/",
 		"hook": "A diner on cemetery land, open dusk to dawn. The living come in for pancakes, and the dead come in for the one meal they died missing.",
+		"added": "2026-12-14",
 		"art": {
 			"square": "/image/games/gravediner-square.png",
 			"wide": "/image/games/gravediner-wide.png"
@@ -14,6 +15,7 @@
 		"title": "Iron Heart",
 		"url": "/games/iron-heart/",
 		"hook": "One room, one stove, one winter night. If the fire goes out, so do the lights.",
+		"added": "2026-12-22",
 		"art": {
 			"square": "/image/games/iron-heart-square.png",
 			"wide": "/image/games/iron-heart-wide.png"

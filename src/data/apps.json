@@ -3,36 +3,42 @@
 		"slug": "mta-bus-lane-violation-map",
 		"title": "Bus Lane Violations",
 		"url": "/apps/mta-bus-lane-violation-map/",
-		"hook": "A heat map of the last month's bus-lane camera tickets across New York City, from the MTA's open data."
+		"hook": "A heat map of the last month's bus-lane camera tickets across New York City, from the MTA's open data.",
+		"added": "2026-12-23"
 	},
 	{
 		"slug": "americas-high-speed-rail",
 		"title": "Americas High-Speed Rail",
 		"url": "/apps/americas-high-speed-rail/",
-		"hook": "A working proposal for one high-speed rail network from Canada to South America, with freight paying the way."
+		"hook": "A working proposal for one high-speed rail network from Canada to South America, with freight paying the way.",
+		"added": "2026-12-23"
 	},
 	{
 		"slug": "reddit-to-markdown",
 		"title": "Reddit to Markdown",
 		"url": "/apps/reddit-to-markdown/",
-		"hook": "Exports a Reddit post and its comments as Markdown."
+		"hook": "Exports a Reddit post and its comments as Markdown.",
+		"added": "2026-12-23"
 	},
 	{
 		"slug": "remove-bg-clone",
 		"title": "Background Remover",
 		"url": "/apps/remove-bg-clone/",
-		"hook": "Cuts the background out of an image without uploading it. The model runs in your browser."
+		"hook": "Cuts the background out of an image without uploading it. The model runs in your browser.",
+		"added": "2026-12-23"
 	},
 	{
 		"slug": "dnd5e-quickref",
 		"title": "D&D 5e Quick Reference",
 		"url": "/apps/dnd5e-quickref/",
-		"hook": "A quick reference sheet for Dungeons & Dragons, 5th edition."
+		"hook": "A quick reference sheet for Dungeons & Dragons, 5th edition.",
+		"added": "2026-12-23"
 	},
 	{
 		"slug": "mta-value-lookup",
 		"title": "MTA Value Lookup",
 		"url": "/apps/mta-value-lookup/",
-		"hook": "A mock app for checking what's left on an MTA card."
+		"hook": "A mock app for checking what's left on an MTA card.",
+		"added": "2026-12-23"
 	}
 ]

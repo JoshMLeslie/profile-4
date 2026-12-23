@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { describe, it } from 'node:test';
 import { siteRoutes } from '../seo/site-routes.ts';
-import { allStops, rail, SECTION_ORDER, shelfHref, shelves } from './model.ts';
+import { allStops, isNew, NEW_FOR_DAYS, rail, SECTION_ORDER, shelfHref, shelves } from './model.ts';
 
 const shelfList = Object.values(shelves);
 const shelfIds = new Set<string>(Object.keys(shelves));
@@ -48,6 +48,30 @@ describe('rail model', () => {
 		assert.deepEqual(titles, [...titles].sort((a, b) => a.localeCompare(b, 'en', { numeric: true, sensitivity: 'base' })));
 		const section = rail.sections.find((s) => s.id === 'apps');
 		if (section) assert.deepEqual(section.stops.slice(1).map((s) => s.label), titles);
+	});
+
+	it('dates every game and app with a real day', () => {
+		for (const item of shelfList.flatMap((s) => s.items)) {
+			assert.match(item.added, /^\d{4}-\d{2}-\d{2}$/, item.slug);
+			assert.ok(!Number.isNaN(Date.parse(item.added)), item.slug);
+		}
+	});
+
+	it("marks a shelf with its newest item's date", () => {
+		for (const shelf of shelfList.filter((s) => s.items.length > 0)) {
+			const section = rail.sections.find((s) => s.id === shelf.id)!;
+			assert.equal(section.newest, shelf.items.map((i) => i.added).sort().at(-1));
+		}
+		assert.ok(rail.sections.filter((s) => !shelfIds.has(s.id)).every((s) => s.newest === undefined));
+	});
+
+	it(`counts something as new for ${NEW_FOR_DAYS} days from the day it was added`, () => {
+		const day = (d: string) => Date.parse(`${d}T12:00:00Z`);
+		assert.equal(isNew('2026-12-01', day('2026-12-01')), true);
+		assert.equal(isNew('2026-12-01', day('2026-12-30')), true);
+		assert.equal(isNew('2026-12-01', day('2026-12-31')), false);
+		assert.equal(isNew('2026-12-01', day('2026-11-30')), false);
+		assert.equal(isNew(undefined, day('2026-12-01')), false);
 	});
 
 	it('never links a shelf stop straight to the item', () => {

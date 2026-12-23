@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { Link, useLocation, useNavigationType } from 'react-router';
 import { initialOpen, locate } from './locate.ts';
-import { rail, type ExternalItem, type Section, type SectionId, type Stop } from './model.ts';
+import { isNew, rail, type ExternalItem, type Section, type SectionId, type Stop } from './model.ts';
 import { planTrip, restingPlace } from './plan.ts';
 import './rail.scss';
 import { placeKey, Train } from './train.ts';
@@ -61,48 +61,54 @@ const SectionBlock: React.FC<{
 	open: boolean;
 	current: string | null;
 	onToggle: (id: SectionId) => void;
-}> = ({ section, open, current, onToggle }) => (
-	<section className={open ? 'rail-section open' : 'rail-section'}>
-		<button
-			type="button"
-			className="rail-row rail-station"
-			aria-expanded={open}
-			aria-controls={`rail-${section.id}`}
-			data-rail-place={placeKey({ kind: 'station', section: section.id })}
-			onClick={() => onToggle(section.id)}
-		>
-			<Dot kind="station-ring" />
-			<span className="rail-label">
-				{section.label}
-				<span className="rail-count">· {section.count}</span>
-				{section.tag && <span className="rail-tag">{section.tag}</span>}
-			</span>
-			<span className="rail-toggle" aria-hidden="true">
-				<svg viewBox="0 0 10 10">
-					<path d={open ? 'M1 5h8' : 'M1 5h8M5 1v8'} />
+}> = ({ section, open, current, onToggle }) => {
+	// "New" depends on today, so it waits for the browser: the prerendered HTML
+	// can't know the day it's read, and rendering it there would go stale
+	// until the next deploy.
+	const isFresh = useHydrated() && isNew(section.newest, Date.now());
+	return (
+		<section className={open ? 'rail-section open' : 'rail-section'}>
+			<button
+				type="button"
+				className="rail-row rail-station"
+				aria-expanded={open}
+				aria-controls={`rail-${section.id}`}
+				data-rail-place={placeKey({ kind: 'station', section: section.id })}
+				onClick={() => onToggle(section.id)}
+			>
+				<Dot kind="station-ring" />
+				<span className="rail-label">
+					{section.label}
+					<span className="rail-count">· {section.count}</span>
+					{isFresh && <span className="rail-tag">New</span>}
+				</span>
+				<span className="rail-toggle" aria-hidden="true">
+					<svg viewBox="0 0 10 10">
+						<path d={open ? 'M1 5h8' : 'M1 5h8M5 1v8'} />
+					</svg>
+				</span>
+			</button>
+			{/* Closed sub-rails stay in the HTML, so crawlers see every link, but out of
+			    the tab order and the accessibility tree. */}
+			<div id={`rail-${section.id}`} className="rail-loop" data-subrail={section.id} inert={!open}>
+				<svg className="rail-jog rail-jog-in" viewBox="0 0 24 24" aria-hidden="true">
+					<path d="M0 0L24 24" />
 				</svg>
-			</span>
-		</button>
-		{/* Closed sub-rails stay in the HTML, so crawlers see every link, but out of
-		    the tab order and the accessibility tree. */}
-		<div id={`rail-${section.id}`} className="rail-loop" data-subrail={section.id} inert={!open}>
-			<svg className="rail-jog rail-jog-in" viewBox="0 0 24 24" aria-hidden="true">
-				<path d="M0 0L24 24" />
-			</svg>
-			<ul>
-				{section.stops.map((stop) => (
-					<StopRow key={stop.id} stop={stop} current={stop.id === current} />
-				))}
-				{section.externals.map((item) => (
-					<ExternalRow key={item.id} item={item} />
-				))}
-			</ul>
-			<svg className="rail-jog rail-jog-out" viewBox="0 0 24 24" aria-hidden="true">
-				<path d="M24 0L0 24" />
-			</svg>
-		</div>
-	</section>
-);
+				<ul>
+					{section.stops.map((stop) => (
+						<StopRow key={stop.id} stop={stop} current={stop.id === current} />
+					))}
+					{section.externals.map((item) => (
+						<ExternalRow key={item.id} item={item} />
+					))}
+				</ul>
+				<svg className="rail-jog rail-jog-out" viewBox="0 0 24 24" aria-hidden="true">
+					<path d="M24 0L0 24" />
+				</svg>
+			</div>
+		</section>
+	);
+};
 
 /**
  * The site's navigation: a subway line. Pages are pinned stations at the top,

@@ -40,8 +40,8 @@ export const SECTION_ORDER: readonly SectionId[] = ['games', 'apps', 'cases', 'j
 export interface Section {
 	id: SectionId;
 	label: string;
-	/** Small badge beside the label, e.g. "New". */
-	tag?: string;
+	/** When its newest item was added (YYYY-MM-DD), for the "New" badge. Shelves only. */
+	newest?: string;
 	/** How many things the section holds; a shelf's "All" stop isn't one. */
 	count: number;
 	stops: Stop[];
@@ -55,8 +55,20 @@ export interface ShelfItem {
 	/** Where it's served (a separate Worker, outside this app). */
 	url: string;
 	hook: string;
+	/** The day it went live on the site (YYYY-MM-DD). Its section reads "New" for NEW_FOR_DAYS after. */
+	added: string;
 	/** Square for the card and launch screen, wide for link previews. Without art the card is text only. */
 	art?: { square?: string; wide?: string };
+}
+
+/** How long a newly added game or app marks its section "New". */
+export const NEW_FOR_DAYS = 30;
+
+/** Whether something added on `added` (YYYY-MM-DD) still counts as new at `now` (ms). */
+export function isNew(added: string | undefined, now: number): boolean {
+	if (!added) return false;
+	const age = now - Date.parse(`${added}T00:00:00Z`);
+	return age >= 0 && age < NEW_FOR_DAYS * 86_400_000;
 }
 
 /**
@@ -73,7 +85,6 @@ export interface Shelf {
 	param: string;
 	/** The button on a card: "Play", "Open". */
 	verb: string;
-	tag?: string;
 	items: ShelfItem[];
 }
 
@@ -83,9 +94,9 @@ function byTitle(items: ShelfItem[]): ShelfItem[] {
 }
 
 export const shelves: Record<ShelfId, Shelf> = {
-	games: { id: 'games', label: 'Games', path: '/games', param: 'play', verb: 'Play', tag: 'New', items: GamesData },
+	games: { id: 'games', label: 'Games', path: '/games', param: 'play', verb: 'Play', items: GamesData },
 	// Apps run A to Z by title; games keep the order games.json lists them in.
-	apps: { id: 'apps', label: 'Apps', path: '/apps', param: 'open', verb: 'Open', tag: 'New', items: byTitle(AppsData) },
+	apps: { id: 'apps', label: 'Apps', path: '/apps', param: 'open', verb: 'Open', items: byTitle(AppsData) },
 };
 
 export const shelfHref = (shelf: Shelf, slug: string) => `${shelf.path}?${shelf.param}=${encodeURIComponent(slug)}`;
@@ -107,7 +118,7 @@ function shelfSection(shelf: Shelf): Section[] {
 		{
 			id: shelf.id,
 			label: shelf.label,
-			tag: shelf.tag,
+			newest: shelf.items.map((i) => i.added).sort().at(-1),
 			count: shelf.items.length,
 			stops: [
 				{ id: `item:${shelf.id}:all`, label: shelfIndexLabel(shelf), href: shelf.path, sectionId: shelf.id },

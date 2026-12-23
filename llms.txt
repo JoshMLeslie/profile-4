@@ -14,6 +14,8 @@
 - [Résumé](https://www.joshmleslie.com/resume)
 - [Calendar](https://www.joshmleslie.com/calendar)
 - [All games](https://www.joshmleslie.com/games)
+- [All apps](https://www.joshmleslie.com/apps)
+- [All muNode apps](https://www.joshmleslie.com/munode/apps)
 - [RRO](https://www.joshmleslie.com/case-study/rro)
 - [Driverless NYC](https://www.joshmleslie.com/case-study/driverless-2017)
 - [Opendoor](https://www.joshmleslie.com/blog/opendoor)

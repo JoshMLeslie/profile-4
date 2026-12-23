@@ -40,5 +40,47 @@
 		"url": "/apps/mta-value-lookup/",
 		"hook": "A mock app for checking what's left on an MTA card.",
 		"added": "2026-12-23"
+	},
+	{
+		"slug": "american-history",
+		"title": "American History",
+		"url": "/apps/american-history/",
+		"hook": "Charts of US tax rates, wealth, and income, set against who was president at the time.",
+		"added": "2026-12-23"
+	},
+	{
+		"slug": "bridge-fireworks",
+		"title": "Seattle Bridge Openings",
+		"url": "/apps/bridge-fireworks/",
+		"hook": "Seattle's drawbridge openings, replayed day by day as fireworks over a map of the city.",
+		"added": "2026-12-23"
+	},
+	{
+		"slug": "mta-open-data-2024",
+		"title": "MTA Ridership and COVID-19",
+		"url": "/apps/mta-open-data-2024/",
+		"hook": "MTA ridership set against COVID-19 rates, from the MTA's open data.",
+		"added": "2026-12-23"
+	},
+	{
+		"slug": "opti-load",
+		"title": "OptiLoad",
+		"url": "/apps/opti-load/",
+		"hook": "Packs containers and parcels in 3D.",
+		"added": "2026-12-23"
+	},
+	{
+		"slug": "topo-slicer",
+		"title": "TopoSlicer",
+		"url": "/apps/topo-slicer/",
+		"hook": "Draw a line on a map and see its elevation profile.",
+		"added": "2026-12-23"
+	},
+	{
+		"slug": "wcc",
+		"title": "World Clock Calculator",
+		"url": "/apps/wcc/",
+		"hook": "Clocks for the time zones you pick, and a planner for meeting times across them.",
+		"added": "2026-12-23"
 	}
 ]

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useNavigationType, useSearchParams } from 'react-router';
-import { shelfHref, shelves, type Shelf, type ShelfId, type ShelfItem } from '../rail/model.ts';
+import { shelfHref, shelves, STATUS_LABEL, STATUSES, type Shelf, type ShelfId, type ShelfItem, type Status } from '../rail/model.ts';
 import { useHydrated } from '../use/use-hydrated.ts';
 import './shelf.scss';
 
@@ -15,6 +15,24 @@ const Art: React.FC<{ item: ShelfItem; className: string; alt: string; lazy?: bo
 	item.art?.square ? (
 		<img className={className} src={item.art.square} alt={alt} width={1200} height={1200} loading={lazy ? 'lazy' : undefined} />
 	) : null;
+
+/** How finished an item is: one segment per step from Idea to Stable, filled up to its own, with the step named. */
+const StatusBar: React.FC<{ status: Status }> = ({ status }) => {
+	const step = STATUSES.indexOf(status);
+	return (
+		<span className="shelf-status">
+			<span className="shelf-status-bar" aria-hidden="true">
+				{STATUSES.map((s, n) => (
+					<span key={s} className={n <= step ? 'on' : undefined} />
+				))}
+			</span>
+			<span className="shelf-status-label">
+				<span className="visually-hidden">Status: </span>
+				{STATUS_LABEL[status]}
+			</span>
+		</span>
+	);
+};
 
 /**
  * An item's stop on the rail: its art and "Now loading…", then the item opens
@@ -80,7 +98,10 @@ const ShelfPage: React.FC<{ id: ShelfId }> = ({ id }) => {
 							<span className="shelf-card-text">
 								<span className="shelf-card-title">{i.title}</span>
 								<span className="shelf-card-hook">{i.hook}</span>
-								<span className="shelf-go">{shelf.verb}</span>
+								<span className="shelf-card-foot">
+									<span className="shelf-go">{shelf.verb}</span>
+									{i.status && <StatusBar status={i.status} />}
+								</span>
 							</span>
 						</Link>
 					</li>

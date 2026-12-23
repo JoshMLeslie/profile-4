@@ -58,9 +58,16 @@ export interface ShelfItem {
 	hook: string;
 	/** The day it went live on the site (YYYY-MM-DD). Its section reads "New" for NEW_FOR_DAYS after. */
 	added: string;
+	/** How finished it is. Cards without one show no status bar. */
+	status?: Status;
 	/** Square for the card and launch screen, wide for link previews. Without art the card is text only. */
 	art?: { square?: string; wide?: string };
 }
+
+/** How finished a game or app is, least to most; each card's status bar fills to its step. */
+export const STATUSES = ['idea', 'wip', 'alpha', 'beta', 'stable'] as const;
+export type Status = (typeof STATUSES)[number];
+export const STATUS_LABEL: Record<Status, string> = { idea: 'Idea', wip: 'WIP', alpha: 'Alpha', beta: 'Beta', stable: 'Stable' };
 
 /** How long a newly added game or app marks its section "New". */
 export const NEW_FOR_DAYS = 30;
@@ -101,8 +108,8 @@ function byTitle(items: ShelfItem[]): ShelfItem[] {
 
 // Apps run A to Z by title; games keep the order games.json lists them in.
 export const shelves: Record<ShelfId, Shelf> = {
-	games: { id: 'games', label: 'Games', indexLabel: 'All games', path: '/games', param: 'play', verb: 'Play', items: GamesData },
-	apps: { id: 'apps', label: 'Apps', indexLabel: 'All apps', path: '/apps', param: 'open', verb: 'Open', items: byTitle(AppsData) },
+	games: { id: 'games', label: 'Games', indexLabel: 'All games', path: '/games', param: 'play', verb: 'Play', items: GamesData as ShelfItem[] },
+	apps: { id: 'apps', label: 'Apps', indexLabel: 'All apps', path: '/apps', param: 'open', verb: 'Open', items: byTitle(AppsData as ShelfItem[]) },
 	munode: {
 		id: 'munode',
 		label: 'muNode',
@@ -112,7 +119,7 @@ export const shelves: Record<ShelfId, Shelf> = {
 		path: '/munode/apps',
 		param: 'open',
 		verb: 'Open',
-		items: byTitle(MunodeData),
+		items: byTitle(MunodeData as ShelfItem[]),
 	},
 };
 

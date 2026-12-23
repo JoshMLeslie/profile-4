@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { describe, it } from 'node:test';
 import { siteRoutes } from '../seo/site-routes.ts';
-import { allStops, isNew, NEW_FOR_DAYS, rail, SECTION_ORDER, shelfHref, shelves } from './model.ts';
+import { allStops, isNew, NEW_FOR_DAYS, rail, SECTION_ORDER, shelfHref, shelves, STATUSES } from './model.ts';
 
 const shelfList = Object.values(shelves);
 const shelfIds = new Set<string>(Object.keys(shelves));
@@ -51,6 +51,12 @@ describe('rail model', () => {
 			if (section) assert.deepEqual(section.stops.slice(1).map((s) => s.label), titles);
 		});
 	}
+
+	it('only uses the five statuses, Idea to Stable', () => {
+		for (const item of shelfList.flatMap((s) => s.items)) {
+			if (item.status !== undefined) assert.ok((STATUSES as readonly string[]).includes(item.status), `${item.slug}: ${item.status}`);
+		}
+	});
 
 	it('dates every game and app with a real day', () => {
 		for (const item of shelfList.flatMap((s) => s.items)) {

@@ -5,7 +5,7 @@
 		"url": "/munode/apps/hats/",
 		"hook": "Health records that belong to the patient. Patients hold their records, and institutions ask for what they need.",
 		"added": "2026-12-23",
-		"status": "beta"
+		"status": "alpha"
 	},
 	{
 		"slug": "whereat",
@@ -13,6 +13,6 @@
 		"url": "/munode/apps/whereat/",
 		"hook": "Your saved places, on your own atproto account.",
 		"added": "2026-12-23",
-		"status": "beta"
+		"status": "alpha"
 	}
 ]

@@ -52,7 +52,7 @@
 		"slug": "bridge-fireworks",
 		"title": "Seattle Bridge Openings",
 		"url": "/apps/bridge-fireworks/",
-		"hook": "Seattle's drawbridge openings, replayed day by day as fireworks over a map of the city.",
+		"hook": "Seattle's drawbridge openings, replayed day by day as fireworks on a map of the city.",
 		"added": "2026-12-23"
 	},
 	{

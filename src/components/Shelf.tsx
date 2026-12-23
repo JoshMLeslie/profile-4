@@ -53,7 +53,7 @@ const Launcher: React.FC<{ shelf: Shelf; item: ShelfItem }> = ({ shelf, item }) 
 			<a className="shelf-go" href={item.url} target="_blank" rel="noopener">
 				{shelf.verb} {item.title} →
 			</a>
-			<Link className="shelf-launch-back" to={shelf.path}>
+			<Link className="page-button" to={shelf.path}>
 				{shelf.indexLabel}
 			</Link>
 		</div>

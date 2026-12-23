@@ -12,6 +12,11 @@ describe('stopHref', () => {
 		assert.equal(stopHref('/games', '?utm=x'), '/games');
 		assert.equal(stopHref('/resume', '?play=gravediner'), '/resume');
 	});
+	it("keeps each shelf's own query only", () => {
+		assert.equal(stopHref('/apps/', '?open=wcc'), '/apps?open=wcc');
+		assert.equal(stopHref('/apps', '?play=wcc'), '/apps');
+		assert.equal(stopHref('/games', '?open=gravediner'), '/games');
+	});
 });
 
 describe('locate', () => {

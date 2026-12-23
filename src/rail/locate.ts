@@ -3,7 +3,7 @@
  * aria-current. Runs during render, so the prerendered HTML and the first
  * client render agree.
  */
-import { allStops, type SectionId, type Stop } from './model.ts';
+import { allStops, shelves, type SectionId, type Stop } from './model.ts';
 
 export interface LocateHints {
 	/** The section open right now, if any. */
@@ -12,11 +12,12 @@ export interface LocateHints {
 	from?: SectionId | null;
 }
 
-/** "/blog/adp/" and "/blog/adp" are one page; a play query is part of a game stop. */
+/** "/blog/adp/" and "/blog/adp" are one page; a shelf's own query (?play= on /games) is part of its item's stop. */
 export function stopHref(pathname: string, search = ''): string {
 	const path = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
-	const play = new URLSearchParams(search).get('play');
-	return play && path === '/games' ? `${path}?play=${encodeURIComponent(play)}` : path;
+	const shelf = Object.values(shelves).find((s) => s.path === path);
+	const slug = shelf && new URLSearchParams(search).get(shelf.param);
+	return shelf && slug ? `${path}?${shelf.param}=${encodeURIComponent(slug)}` : path;
 }
 
 /**

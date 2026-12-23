@@ -5,7 +5,7 @@
  * app updates the title and canonical on client-side navigation.
  */
 import { corpus } from '../career/corpus.ts';
-import { games } from '../rail/model.ts';
+import { shelves } from '../rail/model.ts';
 import { routeFor, SITE_ORIGIN } from './site-routes.ts';
 
 export const SITE_NAME = 'Josh M Leslie';
@@ -70,12 +70,13 @@ export function headFor(pathname: string, data?: unknown): Head {
 			canonical,
 		};
 	}
-	if (route.path === '/games') {
+	const shelf = Object.values(shelves).find((s) => s.path === route.path);
+	if (shelf) {
 		return {
-			title: `Games · ${SITE_NAME}`,
-			description: clip(`Games by ${SITE_NAME}: ${games.map((g) => `${g.title}. ${g.hook}`).join(' ')}`),
+			title: `${shelf.label} · ${SITE_NAME}`,
+			description: clip(`${shelf.label} by ${SITE_NAME}: ${shelf.items.map((i) => `${i.title}. ${i.hook}`).join(' ')}`),
 			canonical,
-			image: games[0]?.art.wide,
+			image: shelf.items.find((i) => i.art?.wide)?.art?.wide,
 		};
 	}
 	if (route.path === '/calendar') {

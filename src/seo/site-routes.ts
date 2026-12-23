@@ -26,7 +26,7 @@ function dataFor(path: string): SiteRoute['data'] {
 function buildRoutes(): SiteRoute[] {
 	const routes = new Map<string, SiteRoute>();
 	for (const stop of [...rail.pages, ...rail.sections.flatMap((s) => s.stops)]) {
-		// Game stops are /games plus a query; Pages serves them all from games.html.
+		// Shelf stops are /games or /apps plus a query; Pages serves each shelf from one file.
 		const path = stop.href.split('?')[0];
 		// Roles listed under both Jobs and Volunteering are one page.
 		if (!routes.has(path)) routes.set(path, { path, name: stop.label, data: dataFor(path) });

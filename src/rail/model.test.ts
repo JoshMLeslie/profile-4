@@ -1,13 +1,22 @@
 import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
 import { describe, it } from 'node:test';
 import { siteRoutes } from '../seo/site-routes.ts';
-import { allStops, gameHref, games, rail } from './model.ts';
+import { allStops, rail, SECTION_ORDER, shelfHref, shelves } from './model.ts';
+
+const shelfList = Object.values(shelves);
+const shelfIds = new Set<string>(Object.keys(shelves));
 
 describe('rail model', () => {
-	it('lists the sections in the agreed order', () => {
+	it('lists the sections in the agreed order, leaving out empty shelves', () => {
+		const expected = SECTION_ORDER.filter((id) => !shelfIds.has(id) || shelves[id as keyof typeof shelves].items.length > 0);
 		assert.deepEqual(
-			rail.sections.map((s) => s.label),
-			['Games', 'Case Studies', 'Jobs', 'Volunteering', 'External Links'],
+			rail.sections.map((s) => s.id),
+			expected,
+		);
+		assert.deepEqual(
+			rail.sections.filter((s) => !shelfIds.has(s.id)).map((s) => s.label),
+			['Case Studies', 'Jobs', 'Volunteering', 'External Links'],
 		);
 	});
 
@@ -22,17 +31,41 @@ describe('rail model', () => {
 		);
 	});
 
-	it('starts Games with the index, then one stop per game', () => {
-		const stops = rail.sections.find((s) => s.id === 'games')!.stops;
-		assert.equal(stops[0].href, '/games');
-		assert.deepEqual(
-			stops.slice(1).map((s) => s.href),
-			games.map((g) => gameHref(g.slug)),
-		);
+	it('starts each shelf with its index, then one stop per item', () => {
+		for (const shelf of shelfList.filter((s) => s.items.length > 0)) {
+			const stops = rail.sections.find((s) => s.id === shelf.id)!.stops;
+			assert.equal(stops[0].href, shelf.path);
+			assert.equal(stops[0].label, `All ${shelf.label.toLowerCase()}`);
+			assert.deepEqual(
+				stops.slice(1).map((s) => s.href),
+				shelf.items.map((i) => shelfHref(shelf, i.slug)),
+			);
+		}
 	});
 
-	it('never links a game stop straight to the game', () => {
-		for (const stop of allStops()) assert.ok(!stop.href.startsWith('/games/'), stop.href);
+	it('never links a shelf stop straight to the item', () => {
+		for (const shelf of shelfList) {
+			for (const stop of allStops()) assert.ok(!stop.href.startsWith(`${shelf.path}/`), stop.href);
+		}
+	});
+
+	it('serves every item from under its shelf, where the shelf Worker routes it', () => {
+		for (const shelf of shelfList) {
+			for (const item of shelf.items) {
+				assert.match(item.url, new RegExp(`^${shelf.path}/${item.slug}/$`), item.url);
+				assert.match(item.slug, /^[a-z0-9-]+$/, item.slug);
+			}
+		}
+	});
+
+	it('only points art at files that exist', () => {
+		for (const shelf of shelfList) {
+			for (const item of shelf.items) {
+				for (const path of [item.art?.square, item.art?.wide].filter(Boolean) as string[]) {
+					assert.ok(existsSync(new URL(`../../public${path}`, import.meta.url)), path);
+				}
+			}
+		}
 	});
 
 	it('gives every stop a unique id', () => {
@@ -42,7 +75,7 @@ describe('rail model', () => {
 
 	it('counts what a section holds, not its index stop', () => {
 		for (const section of rail.sections) {
-			const things = section.id === 'games' ? section.stops.length - 1 : section.stops.length + section.externals.length;
+			const things = shelfIds.has(section.id) ? section.stops.length - 1 : section.stops.length + section.externals.length;
 			assert.equal(section.count, things, section.id);
 		}
 	});

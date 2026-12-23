@@ -3,11 +3,12 @@
  * collapsible sections in the middle, Contact and the MCP stop at the bottom.
  *
  * Built from the same sources the old sidebar read: the career corpus (Jobs,
- * Volunteering), the case-study list, the external links, and the games list.
- * Nothing here is a second copy of a career fact.
+ * Volunteering), the case-study list, the external links, and the games and
+ * apps lists. Nothing here is a second copy of a career fact.
  */
 import { telHref } from '../career/corpus.ts';
 import { contact, jobs, volunteering } from '../career/sidebar.ts';
+import AppsData from '../data/apps.json';
 import GamesData from '../data/games.json';
 import CaseStudies from '../data/sidebar/sidebar-data.json';
 import ExternalLinkData from '../data/sidebar/sidebar-external-links.json';
@@ -17,7 +18,7 @@ export interface Stop {
 	/** Unique across the rail, e.g. "page:about" or "item:jobs:adp". */
 	id: string;
 	label: string;
-	/** Router path, with the query for game stops ("/games?play=gravediner"). */
+	/** Router path, with the query for shelf stops ("/games?play=gravediner"). */
 	href: string;
 	date?: string;
 	sectionId?: SectionId;
@@ -30,30 +31,61 @@ export interface ExternalItem {
 	href: string;
 }
 
-export type SectionId = 'games' | 'cases' | 'jobs' | 'vol' | 'links';
+export type ShelfId = 'games' | 'apps';
+export type SectionId = ShelfId | 'cases' | 'jobs' | 'vol' | 'links';
 
 /** Top to bottom down the rail. The trip planner reads it to tell north from south. */
-export const SECTION_ORDER: readonly SectionId[] = ['games', 'cases', 'jobs', 'vol', 'links'];
+export const SECTION_ORDER: readonly SectionId[] = ['games', 'apps', 'cases', 'jobs', 'vol', 'links'];
 
 export interface Section {
 	id: SectionId;
 	label: string;
 	/** Small badge beside the label, e.g. "New". */
 	tag?: string;
-	/** How many things the section holds; the Games "All" stop isn't one. */
+	/** How many things the section holds; a shelf's "All" stop isn't one. */
 	count: number;
 	stops: Stop[];
 	externals: ExternalItem[];
 }
 
-export interface Game {
+/** One game or app: a card on its shelf's page, and a stop on the rail. */
+export interface ShelfItem {
 	slug: string;
 	title: string;
-	/** Where the game itself is served (a separate Worker, outside the app). */
+	/** Where it's served (a separate Worker, outside this app). */
 	url: string;
 	hook: string;
-	art: { square: string; wide: string };
+	/** Square for the card and launch screen, wide for link previews. Without art the card is text only. */
+	art?: { square?: string; wide?: string };
 }
+
+/**
+ * A page of things that open in their own tab, like /games. Each item's stop
+ * is the shelf page plus a query (/games?play=gravediner), which shows a
+ * loading screen and then opens the item.
+ */
+export interface Shelf {
+	id: ShelfId;
+	/** Section and page heading: "Games". */
+	label: string;
+	path: `/${ShelfId}`;
+	/** The query that names an item. */
+	param: string;
+	/** The button on a card: "Play", "Open". */
+	verb: string;
+	tag?: string;
+	items: ShelfItem[];
+}
+
+export const shelves: Record<ShelfId, Shelf> = {
+	games: { id: 'games', label: 'Games', path: '/games', param: 'play', verb: 'Play', tag: 'New', items: GamesData },
+	apps: { id: 'apps', label: 'Apps', path: '/apps', param: 'open', verb: 'Open', tag: 'New', items: AppsData },
+};
+
+export const shelfHref = (shelf: Shelf, slug: string) => `${shelf.path}?${shelf.param}=${encodeURIComponent(slug)}`;
+
+/** The shelf page's own stop label: "All games". */
+export const shelfIndexLabel = (shelf: Shelf) => `All ${shelf.label.toLowerCase()}`;
 
 export interface Rail {
 	pages: Stop[];
@@ -62,9 +94,28 @@ export interface Rail {
 	mcp: { href: string; label: string };
 }
 
-export const games = GamesData as Game[];
-
-export const gameHref = (slug: string) => `/games?play=${encodeURIComponent(slug)}`;
+/** A shelf's section: its index stop, then one stop per item. Empty shelves stay off the rail. */
+function shelfSection(shelf: Shelf): Section[] {
+	if (shelf.items.length === 0) return [];
+	return [
+		{
+			id: shelf.id,
+			label: shelf.label,
+			tag: shelf.tag,
+			count: shelf.items.length,
+			stops: [
+				{ id: `item:${shelf.id}:all`, label: shelfIndexLabel(shelf), href: shelf.path, sectionId: shelf.id },
+				...shelf.items.map((item) => ({
+					id: `item:${shelf.id}:${item.slug}`,
+					label: item.title,
+					href: shelfHref(shelf, item.slug),
+					sectionId: shelf.id,
+				})),
+			],
+			externals: [],
+		},
+	];
+}
 
 function itemStops(sectionId: SectionId, base: string, children: { url: string; name: string; dateText?: string }[]): Stop[] {
 	return children.map((child) => ({
@@ -78,22 +129,8 @@ function itemStops(sectionId: SectionId, base: string, children: { url: string; 
 
 function buildRail(): Rail {
 	const sections: Section[] = [
-		{
-			id: 'games',
-			label: 'Games',
-			tag: 'New',
-			count: games.length,
-			stops: [
-				{ id: 'item:games:all', label: 'All games', href: '/games', sectionId: 'games' },
-				...games.map((g) => ({
-					id: `item:games:${g.slug}`,
-					label: g.title,
-					href: gameHref(g.slug),
-					sectionId: 'games' as const,
-				})),
-			],
-			externals: [],
-		},
+		...shelfSection(shelves.games),
+		...shelfSection(shelves.apps),
 		{
 			id: 'cases',
 			label: 'Case Studies',

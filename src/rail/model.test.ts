@@ -35,7 +35,7 @@ describe('rail model', () => {
 		for (const shelf of shelfList.filter((s) => s.items.length > 0)) {
 			const stops = rail.sections.find((s) => s.id === shelf.id)!.stops;
 			assert.equal(stops[0].href, shelf.path);
-			assert.equal(stops[0].label, `All ${shelf.label.toLowerCase()}`);
+			assert.equal(stops[0].label, shelf.indexLabel);
 			assert.deepEqual(
 				stops.slice(1).map((s) => s.href),
 				shelf.items.map((i) => shelfHref(shelf, i.slug)),
@@ -43,12 +43,14 @@ describe('rail model', () => {
 		}
 	});
 
-	it('lists apps A to Z by title, on the rail and the page', () => {
-		const titles = shelves.apps.items.map((i) => i.title);
-		assert.deepEqual(titles, [...titles].sort((a, b) => a.localeCompare(b, 'en', { numeric: true, sensitivity: 'base' })));
-		const section = rail.sections.find((s) => s.id === 'apps');
-		if (section) assert.deepEqual(section.stops.slice(1).map((s) => s.label), titles);
-	});
+	for (const id of ['apps', 'munode'] as const) {
+		it(`lists ${id} A to Z by title, on the rail and the page`, () => {
+			const titles = shelves[id].items.map((i) => i.title);
+			assert.deepEqual(titles, [...titles].sort((a, b) => a.localeCompare(b, 'en', { numeric: true, sensitivity: 'base' })));
+			const section = rail.sections.find((s) => s.id === id);
+			if (section) assert.deepEqual(section.stops.slice(1).map((s) => s.label), titles);
+		});
+	}
 
 	it('dates every game and app with a real day', () => {
 		for (const item of shelfList.flatMap((s) => s.items)) {

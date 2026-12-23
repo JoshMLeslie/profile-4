@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useNavigationType, useSearchParams } from 'react-router';
-import { shelfHref, shelfIndexLabel, shelves, type Shelf, type ShelfId, type ShelfItem } from '../rail/model.ts';
+import { shelfHref, shelves, type Shelf, type ShelfId, type ShelfItem } from '../rail/model.ts';
 import { useHydrated } from '../use/use-hydrated.ts';
 import './shelf.scss';
 
@@ -54,7 +54,7 @@ const Launcher: React.FC<{ shelf: Shelf; item: ShelfItem }> = ({ shelf, item }) 
 				{shelf.verb} {item.title} →
 			</a>
 			<Link className="shelf-launch-back" to={shelf.path}>
-				{shelfIndexLabel(shelf)}
+				{shelf.indexLabel}
 			</Link>
 		</div>
 	);
@@ -71,7 +71,7 @@ const ShelfPage: React.FC<{ id: ShelfId }> = ({ id }) => {
 
 	return (
 		<div className="shelf" data-shelf={shelf.id}>
-			<h1>{shelf.label}</h1>
+			<h1>{shelf.heading ?? shelf.label}</h1>
 			<ul className="shelf-grid">
 				{shelf.items.map((i) => (
 					<li key={i.slug} className="shelf-card">

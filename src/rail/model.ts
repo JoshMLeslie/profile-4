@@ -3,13 +3,14 @@
  * collapsible sections in the middle, Contact and the MCP stop at the bottom.
  *
  * Built from the same sources the old sidebar read: the career corpus (Jobs,
- * Volunteering), the case-study list, the external links, and the games and
- * apps lists. Nothing here is a second copy of a career fact.
+ * Volunteering), the case-study list, the external links, and the games,
+ * apps, and muNode lists. Nothing here is a second copy of a career fact.
  */
 import { telHref } from '../career/corpus.ts';
 import { contact, jobs, volunteering } from '../career/sidebar.ts';
 import AppsData from '../data/apps.json';
 import GamesData from '../data/games.json';
+import MunodeData from '../data/munode-apps.json';
 import CaseStudies from '../data/sidebar/sidebar-data.json';
 import ExternalLinkData from '../data/sidebar/sidebar-external-links.json';
 
@@ -31,11 +32,11 @@ export interface ExternalItem {
 	href: string;
 }
 
-export type ShelfId = 'games' | 'apps';
+export type ShelfId = 'games' | 'apps' | 'munode';
 export type SectionId = ShelfId | 'cases' | 'jobs' | 'vol' | 'links';
 
 /** Top to bottom down the rail. The trip planner reads it to tell north from south. */
-export const SECTION_ORDER: readonly SectionId[] = ['games', 'apps', 'cases', 'jobs', 'vol', 'links'];
+export const SECTION_ORDER: readonly SectionId[] = ['games', 'apps', 'munode', 'cases', 'jobs', 'vol', 'links'];
 
 export interface Section {
 	id: SectionId;
@@ -78,9 +79,14 @@ export function isNew(added: string | undefined, now: number): boolean {
  */
 export interface Shelf {
 	id: ShelfId;
-	/** Section and page heading: "Games". */
+	/** The rail section: "Games". */
 	label: string;
-	path: `/${ShelfId}`;
+	/** The page's heading and title, when the section name alone would clash with another page's. */
+	heading?: string;
+	/** The shelf page's own stop, and the way back from a launch screen: "All games". */
+	indexLabel: string;
+	/** The shelf page; its items are served under it (/games/gravediner/). */
+	path: string;
 	/** The query that names an item. */
 	param: string;
 	/** The button on a card: "Play", "Open". */
@@ -93,16 +99,24 @@ function byTitle(items: ShelfItem[]): ShelfItem[] {
 	return [...items].sort((a, b) => a.title.localeCompare(b.title, 'en', { numeric: true, sensitivity: 'base' }));
 }
 
+// Apps run A to Z by title; games keep the order games.json lists them in.
 export const shelves: Record<ShelfId, Shelf> = {
-	games: { id: 'games', label: 'Games', path: '/games', param: 'play', verb: 'Play', items: GamesData },
-	// Apps run A to Z by title; games keep the order games.json lists them in.
-	apps: { id: 'apps', label: 'Apps', path: '/apps', param: 'open', verb: 'Open', items: byTitle(AppsData) },
+	games: { id: 'games', label: 'Games', indexLabel: 'All games', path: '/games', param: 'play', verb: 'Play', items: GamesData },
+	apps: { id: 'apps', label: 'Apps', indexLabel: 'All apps', path: '/apps', param: 'open', verb: 'Open', items: byTitle(AppsData) },
+	munode: {
+		id: 'munode',
+		label: 'muNode',
+		// /blog/munode, the muNode job, is already titled "muNode".
+		heading: 'muNode apps',
+		indexLabel: 'All muNode apps',
+		path: '/munode/apps',
+		param: 'open',
+		verb: 'Open',
+		items: byTitle(MunodeData),
+	},
 };
 
 export const shelfHref = (shelf: Shelf, slug: string) => `${shelf.path}?${shelf.param}=${encodeURIComponent(slug)}`;
-
-/** The shelf page's own stop label: "All games". */
-export const shelfIndexLabel = (shelf: Shelf) => `All ${shelf.label.toLowerCase()}`;
 
 export interface Rail {
 	pages: Stop[];
@@ -121,7 +135,7 @@ function shelfSection(shelf: Shelf): Section[] {
 			newest: shelf.items.map((i) => i.added).sort().at(-1),
 			count: shelf.items.length,
 			stops: [
-				{ id: `item:${shelf.id}:all`, label: shelfIndexLabel(shelf), href: shelf.path, sectionId: shelf.id },
+				{ id: `item:${shelf.id}:all`, label: shelf.indexLabel, href: shelf.path, sectionId: shelf.id },
 				...shelf.items.map((item) => ({
 					id: `item:${shelf.id}:${item.slug}`,
 					label: item.title,
@@ -148,6 +162,7 @@ function buildRail(): Rail {
 	const sections: Section[] = [
 		...shelfSection(shelves.games),
 		...shelfSection(shelves.apps),
+		...shelfSection(shelves.munode),
 		{
 			id: 'cases',
 			label: 'Case Studies',

@@ -73,8 +73,8 @@ export function headFor(pathname: string, data?: unknown): Head {
 	const shelf = Object.values(shelves).find((s) => s.path === route.path);
 	if (shelf) {
 		return {
-			title: `${shelf.label} · ${SITE_NAME}`,
-			description: clip(`${shelf.label} by ${SITE_NAME}: ${shelf.items.map((i) => `${i.title}. ${i.hook}`).join(' ')}`),
+			title: `${shelf.heading ?? shelf.label} · ${SITE_NAME}`,
+			description: clip(`${shelf.heading ?? shelf.label} by ${SITE_NAME}:${shelf.items.map((i) => `${i.title}. ${i.hook}`).join(' ')}`),
 			canonical,
 			image: shelf.items.find((i) => i.art?.wide)?.art?.wide,
 		};

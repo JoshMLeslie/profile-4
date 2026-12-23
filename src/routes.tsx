@@ -18,6 +18,7 @@ const AppRoutes: React.FC = () => (
 			<Route path="resume" element={<ResumeComponent />} />
 			<Route path="games" element={<ShelfPage id="games" />} />
 			<Route path="apps" element={<ShelfPage id="apps" />} />
+			<Route path="munode/apps" element={<ShelfPage id="munode" />} />
 			<Route path="blog/:blogName" element={<BlogLayoutComponent />} />
 			<Route path="case-study/:caseName" element={<CaseStudyComponent />} />
 			<Route path="*" element={<HomeComponent />} />

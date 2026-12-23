@@ -16,6 +16,7 @@ describe('stopHref', () => {
 		assert.equal(stopHref('/apps/', '?open=wcc'), '/apps?open=wcc');
 		assert.equal(stopHref('/apps', '?play=wcc'), '/apps');
 		assert.equal(stopHref('/games', '?open=gravediner'), '/games');
+		assert.equal(stopHref('/munode/apps/', '?open=hats'), '/munode/apps?open=hats');
 	});
 });
 

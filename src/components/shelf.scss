@@ -10,6 +10,7 @@ $gd-cream: #e9e2cc;
 	--card-ink: var(--head);
 	--card-soft: var(--body);
 	--card-border: var(--hair);
+	--hook-style: normal;
 	--go-bg: var(--accent);
 	--go-ink: var(--on-accent);
 }
@@ -19,6 +20,7 @@ $gd-cream: #e9e2cc;
 	--card-ink: #{$gd-cream};
 	--card-soft: #{$gd-cream};
 	--card-border: transparent;
+	--hook-style: italic;
 	--go-bg: #{$gd-gold};
 	--go-ink: #{$gd-navy};
 }
@@ -79,7 +81,7 @@ $gd-cream: #e9e2cc;
 }
 
 .shelf-card-hook {
-	font: italic 400 17px/22px garamond, serif;
+	font: var(--hook-style) 400 17px/22px garamond, serif;
 	color: var(--card-soft);
 }
 

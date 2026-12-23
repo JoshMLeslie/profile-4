@@ -5,7 +5,7 @@
 		"url": "/apps/mta-bus-lane-violation-map/",
 		"hook": "A heat map of the last month's bus-lane camera tickets across New York City, from the MTA's open data.",
 		"added": "2026-12-23",
-		"status": "beta"
+		"status": "stable"
 	},
 	{
 		"slug": "americas-high-speed-rail",
@@ -13,7 +13,7 @@
 		"url": "/apps/americas-high-speed-rail/",
 		"hook": "A working proposal for one high-speed rail network from Canada to South America, with freight paying the way.",
 		"added": "2026-12-23",
-		"status": "beta"
+		"status": "alpha"
 	},
 	{
 		"slug": "reddit-to-markdown",
@@ -21,7 +21,7 @@
 		"url": "/apps/reddit-to-markdown/",
 		"hook": "Exports a Reddit post and its comments as Markdown.",
 		"added": "2026-12-23",
-		"status": "beta"
+		"status": "stable"
 	},
 	{
 		"slug": "remove-bg-clone",
@@ -29,7 +29,7 @@
 		"url": "/apps/remove-bg-clone/",
 		"hook": "Cuts the background out of an image without uploading it. The model runs in your browser.",
 		"added": "2026-12-23",
-		"status": "beta"
+		"status": "stable"
 	},
 	{
 		"slug": "dnd5e-quickref",
@@ -37,7 +37,7 @@
 		"url": "/apps/dnd5e-quickref/",
 		"hook": "A quick reference sheet for Dungeons & Dragons, 5th edition.",
 		"added": "2026-12-23",
-		"status": "beta"
+		"status": "stable"
 	},
 	{
 		"slug": "mta-value-lookup",
@@ -45,7 +45,7 @@
 		"url": "/apps/mta-value-lookup/",
 		"hook": "A mock app for checking what's left on an MTA card.",
 		"added": "2026-12-23",
-		"status": "beta"
+		"status": "idea"
 	},
 	{
 		"slug": "american-history",
@@ -53,7 +53,7 @@
 		"url": "/apps/american-history/",
 		"hook": "Charts of US tax rates, wealth, and income, set against who was president at the time.",
 		"added": "2026-12-23",
-		"status": "beta"
+		"status": "stable"
 	},
 	{
 		"slug": "bridge-fireworks",
@@ -61,7 +61,7 @@
 		"url": "/apps/bridge-fireworks/",
 		"hook": "Seattle's drawbridge openings, replayed day by day as fireworks on a map of the city.",
 		"added": "2026-12-23",
-		"status": "beta"
+		"status": "stable"
 	},
 	{
 		"slug": "mta-open-data-2024",
@@ -69,7 +69,7 @@
 		"url": "/apps/mta-open-data-2024/",
 		"hook": "MTA ridership set against COVID-19 rates, from the NYC Department of Health and the MTA.",
 		"added": "2026-12-23",
-		"status": "beta"
+		"status": "stable"
 	},
 	{
 		"slug": "opti-load",
@@ -77,7 +77,7 @@
 		"url": "/apps/opti-load/",
 		"hook": "Packs containers and parcels in 3D.",
 		"added": "2026-12-23",
-		"status": "beta"
+		"status": "alpha"
 	},
 	{
 		"slug": "topo-slicer",
@@ -85,7 +85,7 @@
 		"url": "/apps/topo-slicer/",
 		"hook": "Draw a line on a map and see its elevation profile.",
 		"added": "2026-12-23",
-		"status": "beta"
+		"status": "stable"
 	},
 	{
 		"slug": "wcc",
@@ -93,6 +93,6 @@
 		"url": "/apps/wcc/",
 		"hook": "Clocks for the time zones you pick, and a planner for meeting times across them.",
 		"added": "2026-12-23",
-		"status": "beta"
+		"status": "stable"
 	}
 ]

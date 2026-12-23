@@ -77,9 +77,15 @@ export interface Shelf {
 	items: ShelfItem[];
 }
 
+/** A to Z, ignoring case, with numbers in number order ("App 2" before "App 10"). */
+function byTitle(items: ShelfItem[]): ShelfItem[] {
+	return [...items].sort((a, b) => a.title.localeCompare(b.title, 'en', { numeric: true, sensitivity: 'base' }));
+}
+
 export const shelves: Record<ShelfId, Shelf> = {
 	games: { id: 'games', label: 'Games', path: '/games', param: 'play', verb: 'Play', tag: 'New', items: GamesData },
-	apps: { id: 'apps', label: 'Apps', path: '/apps', param: 'open', verb: 'Open', tag: 'New', items: AppsData },
+	// Apps run A to Z by title; games keep the order games.json lists them in.
+	apps: { id: 'apps', label: 'Apps', path: '/apps', param: 'open', verb: 'Open', tag: 'New', items: byTitle(AppsData) },
 };
 
 export const shelfHref = (shelf: Shelf, slug: string) => `${shelf.path}?${shelf.param}=${encodeURIComponent(slug)}`;

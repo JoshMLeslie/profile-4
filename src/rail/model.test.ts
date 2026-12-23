@@ -43,6 +43,13 @@ describe('rail model', () => {
 		}
 	});
 
+	it('lists apps A to Z by title, on the rail and the page', () => {
+		const titles = shelves.apps.items.map((i) => i.title);
+		assert.deepEqual(titles, [...titles].sort((a, b) => a.localeCompare(b, 'en', { numeric: true, sensitivity: 'base' })));
+		const section = rail.sections.find((s) => s.id === 'apps');
+		if (section) assert.deepEqual(section.stops.slice(1).map((s) => s.label), titles);
+	});
+
 	it('never links a shelf stop straight to the item', () => {
 		for (const shelf of shelfList) {
 			for (const stop of allStops()) assert.ok(!stop.href.startsWith(`${shelf.path}/`), stop.href);

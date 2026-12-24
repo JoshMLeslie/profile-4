@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useNavigationType, useSearchParams } from 'react-router';
-import { shelfHref, shelves, STATUS_LABEL, STATUSES, type Shelf, type ShelfId, type ShelfItem, type Status } from '../rail/model.ts';
+import { byCompletion, shelfHref, shelves, STATUS_LABEL, STATUSES, type Shelf, type ShelfId, type ShelfItem, type Status } from '../rail/model.ts';
 import { useHydrated } from '../use/use-hydrated.ts';
 import './shelf.scss';
 
@@ -78,6 +78,13 @@ const Launcher: React.FC<{ shelf: Shelf; item: ShelfItem }> = ({ shelf, item }) 
 	);
 };
 
+/** The page's card orders. The shelf's own order is already A to Z. */
+const SORTS = {
+	az: { label: 'A–Z', order: (items: ShelfItem[]) => items },
+	status: { label: 'Completion', order: byCompletion },
+};
+type SortKey = keyof typeof SORTS;
+
 /** /games and /apps: a grid of cards, or one item's launch screen when the query names it. */
 const ShelfPage: React.FC<{ id: ShelfId }> = ({ id }) => {
 	const shelf = shelves[id];
@@ -85,13 +92,26 @@ const ShelfPage: React.FC<{ id: ShelfId }> = ({ id }) => {
 	// The prerendered page can't see the query (see useHydrated).
 	const slug = useHydrated() ? params.get(shelf.param) : null;
 	const item = slug ? shelf.items.find((i) => i.slug === slug) : undefined;
+	const [sort, setSort] = useState<SortKey>('az');
 	if (item) return <Launcher key={item.slug} shelf={shelf} item={item} />;
 
 	return (
 		<div className="shelf" data-shelf={shelf.id}>
-			<h1>{shelf.heading ?? shelf.label}</h1>
+			<div className="shelf-head">
+				<h1>{shelf.heading ?? shelf.label}</h1>
+				<label className="shelf-sort">
+					<span>Sort</span>
+					<select value={sort} onChange={(e) => setSort(e.target.value as SortKey)}>
+						{(Object.keys(SORTS) as SortKey[]).map((key) => (
+							<option key={key} value={key}>
+								{SORTS[key].label}
+							</option>
+						))}
+					</select>
+				</label>
+			</div>
 			<ul className="shelf-grid">
-				{shelf.items.map((i) => (
+				{SORTS[sort].order(shelf.items).map((i) => (
 					<li key={i.slug} className="shelf-card">
 						<Link to={shelfHref(shelf, i.slug)} state={{ railSection: shelf.id }}>
 							<Art item={i} className="shelf-card-art" alt="" lazy />

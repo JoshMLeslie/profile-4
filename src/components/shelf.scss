@@ -25,12 +25,65 @@ $gd-cream: #e9e2cc;
 	--go-ink: #{$gd-navy};
 }
 
-.shelf h1 {
+// The page title, with the sort on the same line at the right.
+.shelf-head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px 20px;
 	margin: 24px 0 20px;
 	padding-bottom: 16px;
 	border-bottom: 1px solid var(--hair);
-	font: 700 34px/1 futura, sans-serif;
-	color: var(--head);
+
+	h1 {
+		margin: 0;
+		font: 700 34px/1 futura, sans-serif;
+		color: var(--head);
+	}
+}
+
+// Same pill as the About page's voice select.
+.shelf-sort {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	font: 500 11px/1 futura, sans-serif;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--muted);
+	position: relative;
+
+	// The chevron, at the select's right end (the select is the label's last child).
+	&::after {
+		content: '';
+		position: absolute;
+		right: 14px;
+		top: 50%;
+		width: 6px;
+		height: 6px;
+		margin-top: -5px;
+		border-right: 1.5px solid var(--accent);
+		border-bottom: 1.5px solid var(--accent);
+		transform: rotate(45deg);
+		pointer-events: none;
+	}
+
+	// A set width: browsers size a select to its options' plain text, before
+	// the uppercase and letter-spacing widen it, which cuts "Completion" off.
+	select {
+		appearance: none;
+		width: 150px;
+		padding: 0 34px 0 14px;
+		border: 1px solid var(--accent);
+		border-radius: 999px;
+		background: var(--bg);
+		color: var(--accent);
+		font: 500 11px/30px futura, sans-serif;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		cursor: pointer;
+	}
 }
 
 .shelf-grid {

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { describe, it } from 'node:test';
 import { siteRoutes } from '../seo/site-routes.ts';
-import { allStops, isNew, NEW_FOR_DAYS, rail, SECTION_ORDER, shelfHref, shelves, STATUSES } from './model.ts';
+import { allStops, byCompletion, byTitle, isNew, NEW_FOR_DAYS, rail, SECTION_ORDER, shelfHref, shelves, STATUSES, type Status } from './model.ts';
 
 const shelfList = Object.values(shelves);
 const shelfIds = new Set<string>(Object.keys(shelves));
@@ -51,6 +51,19 @@ describe('rail model', () => {
 			if (section) assert.deepEqual(section.stops.slice(1).map((s) => s.label), titles);
 		});
 	}
+
+	it('sorts by completion, most finished first, A to Z within a step, unrated last', () => {
+		const item = (title: string, status?: Status) => ({ slug: title, title, url: '', hook: '', added: '2026-12-01', status });
+		const sorted = byCompletion([item('b', 'alpha'), item('z'), item('c', 'stable'), item('a', 'alpha'), item('d', 'idea')]);
+		assert.deepEqual(
+			sorted.map((i) => i.title),
+			['c', 'a', 'b', 'd', 'z'],
+		);
+	});
+
+	it('runs every shelf A to Z by default', () => {
+		for (const shelf of shelfList) assert.deepEqual(shelf.items, byTitle(shelf.items), shelf.id);
+	});
 
 	it('only uses the five statuses, Idea to Stable', () => {
 		for (const item of shelfList.flatMap((s) => s.items)) {

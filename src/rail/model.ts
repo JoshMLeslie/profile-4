@@ -101,14 +101,22 @@ export interface Shelf {
 	items: ShelfItem[];
 }
 
+const titleOrder = (a: ShelfItem, b: ShelfItem) => a.title.localeCompare(b.title, 'en', { numeric: true, sensitivity: 'base' });
+
 /** A to Z, ignoring case, with numbers in number order ("App 2" before "App 10"). */
-function byTitle(items: ShelfItem[]): ShelfItem[] {
-	return [...items].sort((a, b) => a.title.localeCompare(b.title, 'en', { numeric: true, sensitivity: 'base' }));
+export function byTitle(items: ShelfItem[]): ShelfItem[] {
+	return [...items].sort(titleOrder);
 }
 
-// Apps run A to Z by title; games keep the order games.json lists them in.
+/** Most finished first (Stable down to Idea), A to Z within a step; items without a status last. */
+export function byCompletion(items: ShelfItem[]): ShelfItem[] {
+	const rank = (i: ShelfItem) => (i.status ? STATUSES.indexOf(i.status) : -1);
+	return [...items].sort((a, b) => rank(b) - rank(a) || titleOrder(a, b));
+}
+
+// Every shelf runs A to Z by title, on the rail and as its page's default order.
 export const shelves: Record<ShelfId, Shelf> = {
-	games: { id: 'games', label: 'Games', indexLabel: 'All games', path: '/games', param: 'play', verb: 'Play', items: GamesData as ShelfItem[] },
+	games: { id: 'games', label: 'Games', indexLabel: 'All games', path: '/games', param: 'play', verb: 'Play', items: byTitle(GamesData as ShelfItem[]) },
 	apps: { id: 'apps', label: 'Apps', indexLabel: 'All apps', path: '/apps', param: 'open', verb: 'Open', items: byTitle(AppsData as ShelfItem[]) },
 	munode: {
 		id: 'munode',

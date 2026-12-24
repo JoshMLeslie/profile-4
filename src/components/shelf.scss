@@ -69,19 +69,19 @@ $gd-cream: #e9e2cc;
 		pointer-events: none;
 	}
 
-	// A set width: browsers size a select to its options' plain text, before
-	// the uppercase and letter-spacing widen it, which cuts "Completion" off.
+	// Options in sentence case ("Completion"), at a set width so the select
+	// doesn't change size with the option chosen.
 	select {
 		appearance: none;
-		width: 150px;
+		width: 136px;
 		padding: 0 34px 0 14px;
 		border: 1px solid var(--accent);
 		border-radius: 999px;
 		background: var(--bg);
 		color: var(--accent);
-		font: 500 11px/30px futura, sans-serif;
-		letter-spacing: 0.12em;
-		text-transform: uppercase;
+		font: 500 13px/30px futura, sans-serif;
+		letter-spacing: 0.02em;
+		text-transform: none;
 		cursor: pointer;
 	}
 }
